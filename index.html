@@ -3,75 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FireArena Esports — Minecraft & Free Fire Tournament Hub</title>
+  <title>FireArena Esports — Minecraft & Free Fire</title>
   <style>
-    /* ==================== FIRE THEME COLOR TOKENS ==================== */
     :root {
       --bg-main: #0c0506;
       --bg-card: #19090b;
       --bg-card-soft: #260d10;
       --bg-input: #120608;
-      --bg-elevated: #2e0f13;
       --text-main: #fff7f7;
       --text-muted: #c9a3a6;
-      --text-soft: #e6c5c8;
       --fire-red: #dc2626;
       --fire-bright: #ef4444;
-      --fire-dark: #991b1b;
       --fire-orange: #f97316;
-      --fire-ember: #fb923c;
       --fire-glow: rgba(239, 68, 68, 0.45);
-      --fire-glow-soft: rgba(249, 115, 22, 0.22);
       --border-fire: #471419;
-      --border-bright: #7f1d1d;
-      --green: #22c55e;
-      --amber: #f59e0b;
       --radius-lg: 16px;
       --radius-md: 12px;
       --radius-sm: 8px;
-      --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.55);
-      --shadow-fire: 0 8px 22px rgba(220, 38, 38, 0.35);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       min-height: 100%;
       background:
-        radial-gradient(circle at 12% 10%, rgba(220, 38, 38, 0.22), transparent 42%),
-        radial-gradient(circle at 88% 85%, rgba(249, 115, 22, 0.16), transparent 45%),
-        radial-gradient(circle at 50% 0%, rgba(153, 27, 27, 0.18), transparent 55%),
+        radial-gradient(circle at 15% 10%, rgba(220, 38, 38, 0.2), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(249, 115, 22, 0.14), transparent 45%),
         var(--bg-main);
       color: var(--text-main);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.55;
+      line-height: 1.5;
       overflow-x: hidden;
     }
-        button, input, select, textarea {
-      font-family: inherit;
-      color: inherit;
-    }
+
+    button, input, select { font-family: inherit; color: inherit; }
 
     button {
       cursor: pointer;
       border: none;
       background: transparent;
-      transition: transform 0.12s ease, filter 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.12s ease, filter 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    button:active {
-      transform: scale(0.98);
-    }
+    button:active { transform: scale(0.98); }
+    .hidden { display: none !important; }
 
-    .hidden {
-      display: none !important;
-    }
-
-    /* ==================== AUTH SCREEN ==================== */
     .auth-screen {
       min-height: 100vh;
       display: flex;
@@ -82,49 +58,31 @@
 
     .auth-box {
       width: 100%;
-      max-width: 450px;
-      background: linear-gradient(180deg, rgba(31, 10, 13, 0.98), rgba(20, 7, 9, 0.98));
+      max-width: 440px;
+      background: var(--bg-card);
       border: 1px solid var(--border-fire);
       border-radius: var(--radius-lg);
       padding: 26px 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 32px rgba(220, 38, 38, 0.16);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65), 0 0 30px rgba(220, 38, 38, 0.15);
     }
 
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
+    .brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 
     .fire-logo {
       width: 48px;
       height: 48px;
       border-radius: 14px;
-      background: linear-gradient(145deg, #fb923c, #ef4444 55%, #7f1d1d);
+      background: linear-gradient(145deg, #f97316, #dc2626 65%, #7f1d1d);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 24px var(--fire-glow);
+      box-shadow: 0 0 22px var(--fire-glow);
       flex-shrink: 0;
     }
 
-    .fire-logo svg {
-      width: 26px;
-      height: 26px;
-      fill: #fff7ed;
-    }
-
-    .brand-title {
-      font-size: 1.42rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-sub {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
+    .fire-logo svg { width: 26px; height: 26px; fill: #fff7ed; }
+    .brand-title { font-size: 1.4rem; font-weight: 900; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.8rem; color: var(--text-muted); }
 
     .auth-switch-bar {
       display: grid;
@@ -143,32 +101,17 @@
       font-weight: 800;
       font-size: 0.95rem;
       color: var(--text-muted);
-      background: transparent;
     }
 
     .auth-mode-btn.active {
       background: linear-gradient(135deg, #ef4444, #b91c1c);
       color: #ffffff;
-      box-shadow: 0 4px 16px rgba(239, 68, 68, 0.42);
+      box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4);
     }
 
-    .field {
-      margin-bottom: 14px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #fecaca;
-      margin-bottom: 5px;
-    }
-
-    .optional-tag {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 700; color: #fecaca; margin-bottom: 5px; }
+    .optional-tag { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
 
     .input {
       width: 100%;
@@ -182,8 +125,22 @@
 
     .input:focus {
       border-color: var(--fire-bright);
-      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
     }
+
+    .forgot-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+
+    .forgot-btn {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #fdba74;
+    }
+
+    .forgot-btn:hover { text-decoration: underline; }
 
     .btn-red {
       width: 100%;
@@ -193,12 +150,10 @@
       color: #ffffff;
       font-weight: 800;
       font-size: 0.96rem;
-      box-shadow: var(--shadow-fire);
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.35);
     }
 
-    .btn-red:hover {
-      filter: brightness(1.08);
-    }
+    .btn-red:hover { filter: brightness(1.08); }
 
     .btn-dark {
       width: 100%;
@@ -211,19 +166,15 @@
       font-size: 0.9rem;
     }
 
-    .btn-dark:hover {
-      border-color: var(--fire-bright);
-      background: var(--bg-elevated);
-    }
-        /* ==================== TOPBAR & DRAWER ==================== */
-    .topbar {
+    .btn-dark:hover { border-color: var(--fire-bright); }
+        .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
       height: 64px;
       padding: 0 14px;
-      background: rgba(16, 6, 8, 0.94);
-      backdrop-filter: blur(12px);
+      background: rgba(16, 6, 8, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-fire);
       display: flex;
       align-items: center;
@@ -231,11 +182,7 @@
       gap: 10px;
     }
 
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
 
     .three-dot-btn {
       width: 42px;
@@ -250,28 +197,16 @@
       gap: 4px;
     }
 
-    .three-dot-btn:hover {
-      border-color: var(--fire-bright);
-    }
-
-    .three-dot-btn span {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #fca5a5;
-    }
-
-    .topbar-title {
-      font-weight: 900;
-      font-size: 1.06rem;
-    }
+    .three-dot-btn:hover { border-color: var(--fire-bright); }
+    .three-dot-btn span { width: 5px; height: 5px; border-radius: 50%; background: #fca5a5; }
+    .topbar-title { font-weight: 900; font-size: 1.05rem; }
 
     .role-badge {
       font-size: 0.72rem;
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(239, 68, 68, 0.22);
+      background: rgba(239, 68, 68, 0.2);
       color: #fca5a5;
       border: 1px solid rgba(239, 68, 68, 0.45);
       margin-left: 6px;
@@ -287,71 +222,42 @@
       color: #fdba74;
     }
 
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      z-index: 60;
-    }
+    .backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 60; }
 
     .drawer {
       position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 280px;
-      max-width: 85vw;
+      top: 0; left: 0; bottom: 0;
+      width: 280px; max-width: 85vw;
       background: #140709;
       border-right: 1px solid var(--border-fire);
       z-index: 70;
       padding: 18px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      display: flex; flex-direction: column; gap: 6px;
       transform: translateX(-100%);
       transition: transform 0.22s ease;
       overflow-y: auto;
     }
 
-    .drawer.open {
-      transform: translateX(0);
-    }
+    .drawer.open { transform: translateX(0); }
 
     .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 12px; margin-bottom: 8px;
       border-bottom: 1px solid var(--border-fire);
     }
 
     .menu-label {
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      padding: 8px 10px 4px;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-muted); padding: 8px 10px 4px;
     }
 
     .drawer-btn {
-      width: 100%;
-      text-align: left;
-      padding: 11px 12px;
-      border-radius: var(--radius-sm);
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: #f5d0d3;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      width: 100%; text-align: left; padding: 11px 12px;
+      border-radius: var(--radius-sm); font-weight: 700; font-size: 0.92rem;
+      color: #f5d0d3; display: flex; align-items: center; justify-content: space-between;
     }
 
-    .drawer-btn:hover {
-      background: var(--bg-card-soft);
-      color: #ffffff;
-    }
+    .drawer-btn:hover { background: var(--bg-card-soft); color: #ffffff; }
 
     .drawer-btn.active {
       background: linear-gradient(135deg, rgba(239, 68, 68, 0.28), rgba(185, 28, 28, 0.2));
@@ -360,360 +266,158 @@
     }
 
     .count-pill {
-      background: var(--fire-bright);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
+      background: var(--fire-bright); color: #fff;
+      font-size: 0.72rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
     }
 
-    .main {
-      width: 100%;
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 20px 14px 96px;
-    }
+    .main { width: 100%; max-width: 1040px; margin: 0 auto; padding: 20px 14px 96px; }
 
     .banner {
-      background: linear-gradient(135deg, rgba(220, 38, 38, 0.22), rgba(25, 9, 11, 0.96));
-      border: 1px solid var(--border-fire);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: var(--shadow-card);
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.2), rgba(25, 9, 11, 0.95));
+      border: 1px solid var(--border-fire); border-radius: var(--radius-lg);
+      padding: 18px; margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
 
-    .banner h1 {
-      font-size: 1.32rem;
-      font-weight: 900;
-    }
-
-    .banner p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .banner h1 { font-size: 1.3rem; font-weight: 900; }
+    .banner p { font-size: 0.88rem; color: var(--text-muted); margin-top: 2px; }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-fire);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      box-shadow: var(--shadow-card);
-    }
-        .game-choice-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 18px;
+      background: var(--bg-card); border: 1px solid var(--border-fire);
+      border-radius: var(--radius-lg); padding: 18px;
     }
 
+    .game-choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+
     .game-choice-btn {
-      background: var(--bg-card);
-      border: 2px solid var(--border-fire);
-      border-radius: var(--radius-lg);
-      padding: 18px 14px;
-      text-align: left;
+      background: var(--bg-card); border: 2px solid var(--border-fire);
+      border-radius: var(--radius-lg); padding: 18px 14px; text-align: left;
     }
 
     .game-choice-btn.active {
       border-color: var(--fire-bright);
-      background: linear-gradient(145deg, rgba(239, 68, 68, 0.22), var(--bg-card-soft));
-      box-shadow: 0 0 22px rgba(239, 68, 68, 0.24);
+      background: linear-gradient(145deg, rgba(239, 68, 68, 0.2), var(--bg-card-soft));
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.22);
     }
 
-    .sub-tabs {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
+    .sub-tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
 
     .sub-tab {
-      padding: 9px 16px;
-      border-radius: 999px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-fire);
-      font-weight: 800;
-      font-size: 0.88rem;
-      color: var(--text-muted);
+      padding: 9px 16px; border-radius: 999px; background: var(--bg-card);
+      border: 1px solid var(--border-fire); font-weight: 800; font-size: 0.88rem; color: var(--text-muted);
     }
 
-    .sub-tab.active {
-      background: var(--fire-bright);
-      border-color: var(--fire-bright);
-      color: #ffffff;
-    }
+    .sub-tab.active { background: var(--fire-bright); border-color: var(--fire-bright); color: #ffffff; }
 
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 16px;
-    }
-
-    .t-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .t-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .t-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .t-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
     .tag-red {
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(239, 68, 68, 0.2);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
+      font-size: 0.74rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4);
     }
 
     .tag-done {
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.16);
-      color: #cbd5e1;
-      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 0.74rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35);
     }
 
-    .prize-label {
-      font-weight: 900;
-      color: #fdba74;
-      font-size: 0.92rem;
-    }
+    .prize-label { font-weight: 900; color: #fdba74; font-size: 0.92rem; }
 
     .info-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--bg-input);
-      border: 1px solid rgba(71, 20, 25, 0.75);
-      border-radius: var(--radius-sm);
-      padding: 11px;
-      font-size: 0.84rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: var(--bg-input); border: 1px solid rgba(71, 20, 25, 0.75);
+      border-radius: var(--radius-sm); padding: 11px; font-size: 0.84rem;
     }
 
     .group-box {
-      background: rgba(34, 197, 94, 0.1);
-      border: 1px solid rgba(34, 197, 94, 0.42);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 0.83rem;
-      color: #dcfce7;
+      background: rgba(34, 197, 94, 0.09); border: 1px solid rgba(34, 197, 94, 0.4);
+      border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.83rem; color: #dcfce7;
     }
 
-    .wallet-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    .balance-big {
-      font-size: 2rem;
-      font-weight: 900;
-      color: #ffffff;
-      margin-top: 6px;
-    }
-
-    .wallet-action-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .method-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 12px 0 14px;
-    }
+    .wallet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .balance-big { font-size: 2rem; font-weight: 900; color: #ffffff; margin-top: 6px; }
+    .wallet-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .method-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 14px; }
 
     .method-btn {
-      padding: 12px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-input);
-      border: 2px solid var(--border-fire);
-      font-weight: 800;
-      font-size: 0.95rem;
+      padding: 12px; border-radius: var(--radius-sm); background: var(--bg-input);
+      border: 2px solid var(--border-fire); font-weight: 800; font-size: 0.95rem;
     }
 
     .method-btn.active {
-      border-color: var(--fire-orange);
-      background: rgba(249, 115, 22, 0.15);
-      color: #fed7aa;
+      border-color: var(--fire-orange); background: rgba(249, 115, 22, 0.14); color: #fed7aa;
     }
 
     .pay-number-card {
-      background: #140507;
-      border: 1.5px solid var(--fire-bright);
-      border-radius: var(--radius-md);
-      padding: 16px 12px;
-      text-align: center;
-      margin-bottom: 14px;
+      background: #140507; border: 1.5px solid var(--fire-bright);
+      border-radius: var(--radius-md); padding: 16px 12px; text-align: center; margin-bottom: 14px;
     }
 
     .pay-big-num {
-      font-size: clamp(1.6rem, 6vw, 2.35rem);
-      font-weight: 900;
-      letter-spacing: 0.05em;
-      color: #ffffff;
-      user-select: all;
-      margin: 6px 0 10px;
+      font-size: clamp(1.6rem, 6vw, 2.35rem); font-weight: 900;
+      letter-spacing: 0.05em; color: #ffffff; user-select: all; margin: 6px 0 10px;
     }
 
     .copy-pill-btn {
-      padding: 8px 16px;
-      border-radius: var(--radius-sm);
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.86rem;
+      padding: 8px 16px; border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #ef4444, #b91c1c); color: #ffffff;
+      font-weight: 800; font-size: 0.86rem;
     }
 
     .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border-fire);
-      border-radius: var(--radius-lg);
+      width: 100%; overflow-x: auto; background: var(--bg-card);
+      border: 1px solid var(--border-fire); border-radius: var(--radius-lg);
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 600px;
-    }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(71, 20, 25, 0.65); font-size: 0.86rem; }
+    th { background: #220b0e; color: #fecaca; font-weight: 800; }
 
-    th, td {
-      padding: 12px 14px;
-      text-align: left;
-      border-bottom: 1px solid rgba(71, 20, 25, 0.65);
-      font-size: 0.86rem;
-    }
-
-    th {
-      background: #220b0e;
-      color: #fecaca;
-      font-weight: 800;
-    }
-
-    .status-pill {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      display: inline-block;
-    }
-
+    .status-pill { padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; display: inline-block; }
     .st-pending { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
     .st-approved { background: rgba(34, 197, 94, 0.18); color: #86efac; }
     .st-rejected { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
 
-    .btn-sm-approve {
-      padding: 6px 10px;
-      border-radius: 6px;
-      background: #16a34a;
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.78rem;
-      margin-right: 6px;
-    }
-
-    .btn-sm-reject {
-      padding: 6px 10px;
-      border-radius: 6px;
-      background: #dc2626;
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.78rem;
-    }
+    .btn-sm-approve { padding: 6px 10px; border-radius: 6px; background: #16a34a; color: #fff; font-weight: 700; font-size: 0.78rem; margin-right: 6px; }
+    .btn-sm-reject { padding: 6px 10px; border-radius: 6px; background: #dc2626; color: #fff; font-weight: 700; font-size: 0.78rem; }
 
     .floating-support {
-      position: fixed;
-      right: 18px;
-      bottom: 20px;
-      z-index: 80;
-      padding: 11px 16px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #f97316, #dc2626);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.88rem;
+      position: fixed; right: 18px; bottom: 20px; z-index: 80;
+      padding: 11px 16px; border-radius: 999px;
+      background: linear-gradient(135deg, #f97316, #dc2626); color: #ffffff;
+      font-weight: 800; font-size: 0.88rem;
       box-shadow: 0 10px 26px rgba(220, 38, 38, 0.45);
       border: 1px solid rgba(254, 215, 170, 0.45);
-      touch-action: none;
-      user-select: none;
-      cursor: grab;
+      touch-action: none; user-select: none; cursor: grab;
     }
 
     .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 90;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 90;
     }
 
     .modal-box {
-      width: 100%;
-      max-width: 390px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-fire);
-      border-radius: var(--radius-lg);
-      padding: 20px;
+      width: 100%; max-width: 390px; background: var(--bg-card);
+      border: 1px solid var(--border-fire); border-radius: var(--radius-lg); padding: 20px;
     }
 
     .support-item {
-      display: block;
-      text-decoration: none;
-      background: var(--bg-input);
-      border: 1px solid var(--border-fire);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      margin-top: 10px;
+      display: block; text-decoration: none; background: var(--bg-input);
+      border: 1px solid var(--border-fire); border-radius: var(--radius-md); padding: 12px; margin-top: 10px;
     }
 
     .support-item:hover { border-color: var(--fire-bright); }
 
     .toasts {
-      position: fixed;
-      top: 74px;
-      right: 14px;
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-width: 320px;
+      position: fixed; top: 74px; right: 14px; z-index: 100;
+      display: flex; flex-direction: column; gap: 8px; max-width: 320px;
     }
 
     .toast {
-      background: #24090c;
-      border: 1px solid var(--fire-bright);
-      color: #fff;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 0.85rem;
-      font-weight: 700;
+      background: #24090c; border: 1px solid var(--fire-bright); color: #fff;
+      padding: 10px 14px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 700;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
     }
   </style>
@@ -721,7 +425,6 @@
 <body>
   <div id="toastWrap" class="toasts" aria-live="polite"></div>
 
-  <!-- ==================== AUTH SECTION (LOGIN & REGISTER TOGETHER) ==================== -->
   <section id="authSection" class="auth-screen">
     <div class="auth-box">
       <div class="brand-row">
@@ -749,6 +452,9 @@
         <div class="field">
           <label for="loginPassword">Password</label>
           <input type="password" id="loginPassword" class="input" placeholder="Enter your password" required />
+        </div>
+        <div class="forgot-row">
+          <button type="button" id="forgotPasswordBtn" class="forgot-btn">Forgot Password?</button>
         </div>
         <button type="submit" class="btn-red">Login</button>
       </form>
@@ -779,14 +485,11 @@
     </div>
   </section>
 
-  <!-- ==================== MAIN APP ==================== -->
   <div id="mainApp" class="hidden">
     <header class="topbar">
       <div class="topbar-left">
         <button type="button" id="openDrawerBtn" class="three-dot-btn" aria-label="Open menu">
-          <span></span>
-          <span></span>
-          <span></span>
+          <span></span><span></span><span></span>
         </button>
         <div class="fire-logo" style="width:34px;height:34px;border-radius:10px;" aria-hidden="true">
           <svg viewBox="0 0 24 24" style="width:19px;height:19px;">
@@ -799,9 +502,7 @@
         </div>
       </div>
 
-      <button type="button" id="topWalletChip" class="topbar-wallet-chip">
-        Balance: Rs. 0
-      </button>
+      <button type="button" id="topWalletChip" class="topbar-wallet-chip">Balance: Rs. 0</button>
     </header>
 
     <div id="drawerBackdrop" class="backdrop hidden"></div>
@@ -834,7 +535,6 @@
       </div>
     </aside>
         <main class="main">
-      <!-- HOME PAGE -->
       <section id="page-home" class="page-view">
         <div class="banner">
           <div>
@@ -867,7 +567,6 @@
         </div>
       </section>
 
-      <!-- TOURNAMENTS PAGE -->
       <section id="page-tournaments" class="page-view hidden">
         <div class="banner">
           <div>
@@ -896,7 +595,6 @@
         <div id="tournamentListGrid" class="cards-grid"></div>
       </section>
 
-      <!-- PROFILE PAGE -->
       <section id="page-profile" class="page-view hidden">
         <div class="banner">
           <div>
@@ -927,7 +625,7 @@
           </form>
         </div>
       </section>
-            <!-- WALLET PAGE -->
+
       <section id="page-wallet" class="page-view hidden">
         <div class="banner">
           <div>
@@ -940,7 +638,6 @@
           <div class="card">
             <div style="font-size:0.84rem;color:var(--text-muted);">Wallet Balance</div>
             <div id="walletBalBig" class="balance-big">Rs. 0</div>
-
             <div class="wallet-action-row">
               <button type="button" id="openDepositBtn" class="btn-red">Deposit</button>
               <button type="button" id="openWithdrawBtn" class="btn-dark">Withdraw</button>
@@ -959,12 +656,10 @@
 
         <div id="depositBox" class="card" style="margin-bottom:18px;">
           <h2 style="font-size:1.1rem;font-weight:900;">Deposit (eSewa / Khalti)</h2>
-
           <div class="method-row">
             <button type="button" id="payMethodEsewa" class="method-btn active">eSewa</button>
             <button type="button" id="payMethodKhalti" class="method-btn">Khalti</button>
           </div>
-
           <div class="pay-number-card">
             <div id="payNumberCaption" style="font-size:0.84rem;color:#fca5a5;font-weight:700;">
               Send payment to eSewa Number:
@@ -972,7 +667,6 @@
             <div id="payTargetNumber" class="pay-big-num">9747904676</div>
             <button type="button" id="copyPayNumberBtn" class="copy-pill-btn">Copy Number</button>
           </div>
-
           <form id="depositReqForm">
             <div class="field">
               <label for="depAmount">Amount (Rs.)</label>
@@ -1025,7 +719,6 @@
         </div>
       </section>
 
-      <!-- ADMIN REQUESTS PAGE -->
       <section id="page-admin-requests" class="page-view hidden">
         <div class="banner">
           <div>
@@ -1051,7 +744,6 @@
         </div>
       </section>
 
-      <!-- ADMIN CREATE TOURNAMENT PAGE -->
       <section id="page-admin-create" class="page-view hidden">
         <div class="banner">
           <div>
@@ -1110,7 +802,31 @@
     </main>
   </div>
 
-  <!-- SUPPORT FLOATING BUTTON & MODAL -->
+  <!-- Forgot Password Modal -->
+  <div id="forgotModal" class="modal-bg hidden">
+    <div class="modal-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <h2 style="font-size:1.05rem;font-weight:900;">Forgot Password</h2>
+        <button type="button" id="closeForgotBtn" style="font-size:1.2rem;padding:2px 8px;">✕</button>
+      </div>
+      <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:12px;">
+        Enter your registered email and set a new password.
+      </p>
+      <form id="forgotPasswordForm">
+        <div class="field">
+          <label for="forgotEmail">Registered Email ID</label>
+          <input type="email" id="forgotEmail" class="input" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="forgotNewPass">New Password</label>
+          <input type="password" id="forgotNewPass" class="input" placeholder="Enter new password" required />
+        </div>
+        <button type="submit" class="btn-red">Reset Password</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Support Modal -->
   <button type="button" id="supportBtn" class="floating-support">Support</button>
 
   <div id="supportModal" class="modal-bg hidden">
@@ -1134,7 +850,7 @@
     (function () {
       const ADMIN_EMAIL = "dattbhattram2@gmail.com";
       const PAY_NUMBER = "9747904676";
-      const STORAGE_KEY = "firearena_esports_v3";
+      const STORAGE_KEY = "firearena_esports_forgot_v1";
 
       const initialData = {
         currentUserEmail: null,
@@ -1153,56 +869,26 @@
             freeFireId: "999888777"
           }
         },
-        balances: {
-          [ADMIN_EMAIL]: 500
-        },
+        balances: { [ADMIN_EMAIL]: 500 },
         tournaments: [
           {
-            id: "mc-1",
-            title: "Minecraft BedWars Rush",
-            game: "Minecraft",
-            status: "Active",
-            days: 3,
-            entryFee: 40,
-            prize: "Rs. 1,500",
-            maxPlayers: 32,
-            joined: [],
+            id: "mc-1", title: "Minecraft BedWars Rush", game: "Minecraft", status: "Active",
+            days: 3, entryFee: 40, prize: "Rs. 1,500", maxPlayers: 32, joined: [],
             groupLink: "https://chat.whatsapp.com/MCBedWarsGroup"
           },
           {
-            id: "mc-old",
-            title: "Minecraft SkyWars Open",
-            game: "Minecraft",
-            status: "Finished",
-            days: 2,
-            entryFee: 20,
-            prize: "Rs. 800",
-            maxPlayers: 24,
-            joined: [],
+            id: "mc-old", title: "Minecraft SkyWars Open", game: "Minecraft", status: "Finished",
+            days: 2, entryFee: 20, prize: "Rs. 800", maxPlayers: 24, joined: [],
             groupLink: "https://chat.whatsapp.com/MCSkyWarsGroup"
           },
           {
-            id: "ff-1",
-            title: "Free Fire Inferno Squad",
-            game: "Free Fire",
-            status: "Active",
-            days: 2,
-            entryFee: 50,
-            prize: "Rs. 2,500",
-            maxPlayers: 48,
-            joined: [],
+            id: "ff-1", title: "Free Fire Inferno Squad", game: "Free Fire", status: "Active",
+            days: 2, entryFee: 50, prize: "Rs. 2,500", maxPlayers: 48, joined: [],
             groupLink: "https://chat.whatsapp.com/FFInfernoGroup"
           },
           {
-            id: "ff-old",
-            title: "Free Fire Clash Masters",
-            game: "Free Fire",
-            status: "Finished",
-            days: 1,
-            entryFee: 30,
-            prize: "Rs. 1,000",
-            maxPlayers: 48,
-            joined: [],
+            id: "ff-old", title: "Free Fire Clash Masters", game: "Free Fire", status: "Finished",
+            days: 1, entryFee: 30, prize: "Rs. 1,000", maxPlayers: 48, joined: [],
             groupLink: "https://chat.whatsapp.com/FFMastersGroup"
           }
         ],
@@ -1227,9 +913,7 @@
 
       let db = loadStore();
 
-      function saveStore() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-      }
+      function saveStore() { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
 
       function toast(msg) {
         const wrap = document.getElementById("toastWrap");
@@ -1241,19 +925,11 @@
       }
 
       function isAdmin() {
-        return Boolean(
-          db.currentUserEmail &&
-          db.currentUserEmail.toLowerCase() === ADMIN_EMAIL.toLowerCase()
-        );
+        return Boolean(db.currentUserEmail && db.currentUserEmail.toLowerCase() === ADMIN_EMAIL.toLowerCase());
       }
 
-      function getCurrentUser() {
-        return db.currentUserEmail ? db.users[db.currentUserEmail] : null;
-      }
-
-      function getBalance(email) {
-        return typeof db.balances[email] === "number" ? db.balances[email] : 0;
-      }
+      function getCurrentUser() { return db.currentUserEmail ? db.users[db.currentUserEmail] : null; }
+      function getBalance(email) { return typeof db.balances[email] === "number" ? db.balances[email] : 0; }
 
       const modeLoginBtn = document.getElementById("modeLoginBtn");
       const modeRegisterBtn = document.getElementById("modeRegisterBtn");
@@ -1273,6 +949,38 @@
       modeLoginBtn.addEventListener("click", () => setAuthMode("login"));
       modeRegisterBtn.addEventListener("click", () => setAuthMode("register"));
 
+      // Forgot Password Modal Handlers
+      const forgotModal = document.getElementById("forgotModal");
+      document.getElementById("forgotPasswordBtn").addEventListener("click", () => {
+        const currentLoginEmail = document.getElementById("loginEmail").value.trim();
+        if (currentLoginEmail) document.getElementById("forgotEmail").value = currentLoginEmail;
+        forgotModal.classList.remove("hidden");
+      });
+
+      document.getElementById("closeForgotBtn").addEventListener("click", () => {
+        forgotModal.classList.add("hidden");
+      });
+
+      forgotModal.addEventListener("click", (e) => {
+        if (e.target === forgotModal) forgotModal.classList.add("hidden");
+      });
+
+      document.getElementById("forgotPasswordForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("forgotEmail").value.trim().toLowerCase();
+        const newPass = document.getElementById("forgotNewPass").value;
+        if (!db.users[email]) {
+          toast("Email not found.");
+          return;
+        }
+        db.users[email].password = newPass;
+        saveStore();
+        forgotModal.classList.add("hidden");
+        document.getElementById("forgotPasswordForm").reset();
+        document.getElementById("loginEmail").value = email;
+        toast("Password updated! Please login.");
+      });
+
       registerForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const name = document.getElementById("regName").value.trim();
@@ -1280,7 +988,6 @@
         const password = document.getElementById("regPassword").value;
         const minecraftId = document.getElementById("regMinecraftId").value.trim();
         const freeFireId = document.getElementById("regFreeFireId").value.trim();
-
         if (!name || !email || !password) return;
 
         if (db.users[email]) {
@@ -1291,9 +998,7 @@
         }
 
         db.users[email] = { name, email, password, minecraftId, freeFireId };
-        if (typeof db.balances[email] !== "number") {
-          db.balances[email] = 0;
-        }
+        if (typeof db.balances[email] !== "number") db.balances[email] = 0;
         db.currentUserEmail = email;
         db.page = "home";
         saveStore();
@@ -1306,13 +1011,11 @@
         e.preventDefault();
         const email = document.getElementById("loginEmail").value.trim().toLowerCase();
         const password = document.getElementById("loginPassword").value;
-
         const user = db.users[email];
         if (!user || user.password !== password) {
           toast("Invalid Email ID or Password.");
           return;
         }
-
         db.currentUserEmail = email;
         db.page = "home";
         saveStore();
@@ -1329,18 +1032,12 @@
         render();
         toast("Logged out.");
       });
-            const drawer = document.getElementById("drawer");
+
+      const drawer = document.getElementById("drawer");
       const drawerBackdrop = document.getElementById("drawerBackdrop");
 
-      function openDrawer() {
-        drawer.classList.add("open");
-        drawerBackdrop.classList.remove("hidden");
-      }
-
-      function closeDrawer() {
-        drawer.classList.remove("open");
-        drawerBackdrop.classList.add("hidden");
-      }
+      function openDrawer() { drawer.classList.add("open"); drawerBackdrop.classList.remove("hidden"); }
+      function closeDrawer() { drawer.classList.remove("open"); drawerBackdrop.classList.add("hidden"); }
 
       document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
       document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
@@ -1361,49 +1058,31 @@
       });
 
       document.getElementById("topWalletChip").addEventListener("click", () => {
-        db.page = "wallet";
-        saveStore();
-        render();
+        db.page = "wallet"; saveStore(); render();
       });
 
       document.getElementById("homeGoMinecraft").addEventListener("click", () => {
-        db.selectedGame = "Minecraft";
-        db.selectedStatus = "Active";
-        db.page = "tournaments";
-        saveStore();
-        render();
+        db.selectedGame = "Minecraft"; db.selectedStatus = "Active"; db.page = "tournaments"; saveStore(); render();
       });
 
       document.getElementById("homeGoFreeFire").addEventListener("click", () => {
-        db.selectedGame = "Free Fire";
-        db.selectedStatus = "Active";
-        db.page = "tournaments";
-        saveStore();
-        render();
+        db.selectedGame = "Free Fire"; db.selectedStatus = "Active"; db.page = "tournaments"; saveStore(); render();
       });
 
       document.getElementById("tabGameMinecraft").addEventListener("click", () => {
-        db.selectedGame = "Minecraft";
-        saveStore();
-        renderTournaments();
+        db.selectedGame = "Minecraft"; saveStore(); renderTournaments();
       });
 
       document.getElementById("tabGameFreeFire").addEventListener("click", () => {
-        db.selectedGame = "Free Fire";
-        saveStore();
-        renderTournaments();
+        db.selectedGame = "Free Fire"; saveStore(); renderTournaments();
       });
 
       document.getElementById("tabStatusActive").addEventListener("click", () => {
-        db.selectedStatus = "Active";
-        saveStore();
-        renderTournaments();
+        db.selectedStatus = "Active"; saveStore(); renderTournaments();
       });
 
       document.getElementById("tabStatusFinished").addEventListener("click", () => {
-        db.selectedStatus = "Finished";
-        saveStore();
-        renderTournaments();
+        db.selectedStatus = "Finished"; saveStore(); renderTournaments();
       });
 
       window.joinTournamentGroup = function (tId) {
@@ -1411,24 +1090,11 @@
         if (!user) return;
         const t = db.tournaments.find((item) => item.id === tId);
         if (!t) return;
-
-        if (t.status !== "Active") {
-          toast("This tournament is already finished.");
-          return;
-        }
-        if (t.joined.includes(user.email)) {
-          toast("You are already in this tournament group.");
-          return;
-        }
-        if (t.joined.length >= t.maxPlayers) {
-          toast("Tournament slots are full.");
-          return;
-        }
+        if (t.status !== "Active") { toast("This tournament is already finished."); return; }
+        if (t.joined.includes(user.email)) { toast("You are already in this tournament group."); return; }
+        if (t.joined.length >= t.maxPlayers) { toast("Tournament slots are full."); return; }
         const bal = getBalance(user.email);
-        if (bal < t.entryFee) {
-          toast("Insufficient balance. Please Deposit first.");
-          return;
-        }
+        if (bal < t.entryFee) { toast("Insufficient balance. Please Deposit first."); return; }
 
         db.balances[user.email] = bal - t.entryFee;
         t.joined.push(user.email);
@@ -1499,14 +1165,8 @@
         if (!amount || amount <= 0 || !code) return;
 
         db.requests.unshift({
-          id: "r-" + Date.now(),
-          email: user.email,
-          type: "Deposit",
-          method: db.payMethod,
-          amount,
-          detail: code,
-          status: "Pending",
-          credited: false
+          id: "r-" + Date.now(), email: user.email, type: "Deposit", method: db.payMethod,
+          amount, detail: code, status: "Pending", credited: false
         });
         document.getElementById("depAmount").value = "";
         document.getElementById("depTxCode").value = "";
@@ -1523,23 +1183,13 @@
         const account = document.getElementById("wdAccount").value.trim();
         const amount = Number(document.getElementById("wdAmount").value);
         const bal = getBalance(user.email);
-
         if (!account || !amount || amount <= 0) return;
-        if (bal < amount) {
-          toast("Not enough balance in wallet.");
-          return;
-        }
+        if (bal < amount) { toast("Not enough balance in wallet."); return; }
 
         db.balances[user.email] = bal - amount;
         db.requests.unshift({
-          id: "r-" + Date.now(),
-          email: user.email,
-          type: "Withdraw",
-          method,
-          amount,
-          detail: account,
-          status: "Pending",
-          credited: false
+          id: "r-" + Date.now(), email: user.email, type: "Withdraw", method,
+          amount, detail: account, status: "Pending", credited: false
         });
         document.getElementById("wdAccount").value = "";
         document.getElementById("wdAmount").value = "";
@@ -1547,7 +1197,8 @@
         render();
         toast("Withdraw request submitted.");
       });
-            window.decideRequest = function (reqId, status) {
+
+      window.decideRequest = function (reqId, status) {
         if (!isAdmin()) return;
         const req = db.requests.find((item) => item.id === reqId);
         if (!req || req.status !== "Pending") return;
@@ -1559,9 +1210,7 @@
             req.credited = true;
           }
         } else if (status === "Rejected") {
-          if (req.type === "Withdraw") {
-            db.balances[req.email] = getBalance(req.email) + Number(req.amount);
-          }
+          if (req.type === "Withdraw") db.balances[req.email] = getBalance(req.email) + Number(req.amount);
           req.status = "Rejected";
         }
         saveStore();
@@ -1602,9 +1251,7 @@
         document.getElementById("tabStatusFinished").classList.toggle("active", db.selectedStatus === "Finished");
 
         const grid = document.getElementById("tournamentListGrid");
-        const items = db.tournaments.filter(
-          (t) => t.game === db.selectedGame && t.status === db.selectedStatus
-        );
+        const items = db.tournaments.filter((t) => t.game === db.selectedGame && t.status === db.selectedStatus);
 
         if (items.length === 0) {
           grid.innerHTML = `<div class="card">No ${db.selectedStatus.toLowerCase()} ${db.selectedGame} tournaments.</div>`;
@@ -1612,58 +1259,47 @@
         }
 
         const email = db.currentUserEmail || "";
+        grid.innerHTML = items.map((t) => {
+          const isMember = t.joined.includes(email);
+          const isFull = t.joined.length >= t.maxPlayers;
 
-        grid.innerHTML = items
-          .map((t) => {
-            const isMember = t.joined.includes(email);
-            const isFull = t.joined.length >= t.maxPlayers;
+          const groupSection = isMember
+            ? `<div class="group-box"><div style="font-weight:800;margin-bottom:3px;">Joined — Tournament Group</div><div style="word-break:break-all;">${t.groupLink}</div></div>`
+            : `<div style="font-size:0.78rem;color:var(--text-muted);">Pay entry fee (Rs. ${t.entryFee}) to join the tournament group.</div>`;
 
-            const groupSection = isMember
-              ? `
-                <div class="group-box">
-                  <div style="font-weight:800;margin-bottom:3px;">Joined — Tournament Group</div>
-                  <div style="word-break:break-all;">${t.groupLink}</div>
+          let actionBtn = "";
+          if (t.status === "Finished") {
+            actionBtn = `<button type="button" class="btn-dark" disabled style="opacity:0.65;cursor:default;">Finished</button>`;
+          } else if (isMember) {
+            actionBtn = `<button type="button" class="btn-dark" disabled style="opacity:0.85;cursor:default;">In Group ✓</button>`;
+          } else if (isFull) {
+            actionBtn = `<button type="button" class="btn-dark" disabled style="opacity:0.65;cursor:not-allowed;">Full</button>`;
+          } else {
+            actionBtn = `<button type="button" class="btn-red" onclick="joinTournamentGroup('${t.id}')">Pay &amp; Join Group (Rs. ${t.entryFee})</button>`;
+          }
+
+          return `
+            <article class="card t-card">
+              <div>
+                <div class="t-top">
+                  <span class="${t.status === "Active" ? "tag-red" : "tag-done"}">${t.game} • ${t.status}</span>
+                  <span class="prize-label">Prize: ${t.prize}</span>
                 </div>
-              `
-              : `<div style="font-size:0.78rem;color:var(--text-muted);">Pay entry fee (Rs. ${t.entryFee}) to join the tournament group.</div>`;
-
-            let actionBtn = "";
-            if (t.status === "Finished") {
-              actionBtn = `<button type="button" class="btn-dark" disabled style="opacity:0.65;cursor:default;">Finished</button>`;
-            } else if (isMember) {
-              actionBtn = `<button type="button" class="btn-dark" disabled style="opacity:0.85;cursor:default;">In Group ✓</button>`;
-            } else if (isFull) {
-              actionBtn = `<button type="button" class="btn-dark" disabled style="opacity:0.65;cursor:not-allowed;">Full</button>`;
-            } else {
-              actionBtn = `<button type="button" class="btn-red" onclick="joinTournamentGroup('${t.id}')">Pay &amp; Join Group (Rs. ${t.entryFee})</button>`;
-            }
-
-            return `
-              <article class="card t-card">
-                <div>
-                  <div class="t-top">
-                    <span class="${t.status === "Active" ? "tag-red" : "tag-done"}">${t.game} • ${t.status}</span>
-                    <span class="prize-label">Prize: ${t.prize}</span>
-                  </div>
-                  <h3 style="font-size:1.05rem;font-weight:900;margin-top:10px;">${t.title}</h3>
-                </div>
-
-                <div class="info-grid">
-                  <div><strong>Duration:</strong> ${t.days} Days</div>
-                  <div><strong>Entry Fee:</strong> Rs. ${t.entryFee}</div>
-                  <div><strong>Players:</strong> ${t.joined.length} / ${t.maxPlayers}</div>
-                  <div><strong>Status:</strong> ${t.status}</div>
-                </div>
-
-                ${groupSection}
-                ${actionBtn}
-              </article>
-            `;
-          })
-          .join("");
+                <h3 style="font-size:1.05rem;font-weight:900;margin-top:10px;">${t.title}</h3>
+              </div>
+              <div class="info-grid">
+                <div><strong>Duration:</strong> ${t.days} Days</div>
+                <div><strong>Entry Fee:</strong> Rs. ${t.entryFee}</div>
+                <div><strong>Players:</strong> ${t.joined.length} / ${t.maxPlayers}</div>
+                <div><strong>Status:</strong> ${t.status}</div>
+              </div>
+              ${groupSection}
+              ${actionBtn}
+            </article>
+          `;
+        }).join("");
       }
-
-      function renderWallet() {
+function renderWallet() {
         const email = db.currentUserEmail;
         if (!email) return;
         const bal = getBalance(email);
@@ -1694,21 +1330,18 @@
           return;
         }
 
-        tbody.innerHTML = mine
-          .map((r) => {
-            const stClass =
-              r.status === "Approved" ? "st-approved" : r.status === "Rejected" ? "st-rejected" : "st-pending";
-            return `
-              <tr>
-                <td><strong>${r.type}</strong></td>
-                <td>${r.method}</td>
-                <td>Rs. ${r.amount}</td>
-                <td><code>${r.detail}</code></td>
-                <td><span class="status-pill ${stClass}">${r.status}</span></td>
-              </tr>
-            `;
-          })
-          .join("");
+        tbody.innerHTML = mine.map((r) => {
+          const stClass = r.status === "Approved" ? "st-approved" : r.status === "Rejected" ? "st-rejected" : "st-pending";
+          return `
+            <tr>
+              <td><strong>${r.type}</strong></td>
+              <td>${r.method}</td>
+              <td>Rs. ${r.amount}</td>
+              <td><code>${r.detail}</code></td>
+              <td><span class="status-pill ${stClass}">${r.status}</span></td>
+            </tr>
+          `;
+        }).join("");
       }
 
       function renderAdminRequests() {
@@ -1721,30 +1354,23 @@
           return;
         }
 
-        tbody.innerHTML = db.requests
-          .map((r) => {
-            const stClass =
-              r.status === "Approved" ? "st-approved" : r.status === "Rejected" ? "st-rejected" : "st-pending";
-            const actions =
-              r.status === "Pending"
-                ? `
-                  <button type="button" class="btn-sm-approve" onclick="decideRequest('${r.id}', 'Approved')">Approve</button>
-                  <button type="button" class="btn-sm-reject" onclick="decideRequest('${r.id}', 'Rejected')">Reject</button>
-                `
-                : `<span style="color:var(--text-muted);font-size:0.78rem;">Done</span>`;
-            return `
-              <tr>
-                <td>${r.email}</td>
-                <td><strong>${r.type}</strong></td>
-                <td>${r.method}</td>
-                <td>Rs. ${r.amount}</td>
-                <td><code>${r.detail}</code></td>
-                <td><span class="status-pill ${stClass}">${r.status}</span></td>
-                <td>${actions}</td>
-              </tr>
-            `;
-          })
-          .join("");
+        tbody.innerHTML = db.requests.map((r) => {
+          const stClass = r.status === "Approved" ? "st-approved" : r.status === "Rejected" ? "st-rejected" : "st-pending";
+          const actions = r.status === "Pending"
+            ? `<button type="button" class="btn-sm-approve" onclick="decideRequest('${r.id}', 'Approved')">Approve</button><button type="button" class="btn-sm-reject" onclick="decideRequest('${r.id}', 'Rejected')">Reject</button>`
+            : `<span style="color:var(--text-muted);font-size:0.78rem;">Done</span>`;
+          return `
+            <tr>
+              <td>${r.email}</td>
+              <td><strong>${r.type}</strong></td>
+              <td>${r.method}</td>
+              <td>Rs. ${r.amount}</td>
+              <td><code>${r.detail}</code></td>
+              <td><span class="status-pill ${stClass}">${r.status}</span></td>
+              <td>${actions}</td>
+            </tr>
+          `;
+        }).join("");
       }
 
       function render() {
@@ -1776,9 +1402,7 @@
         document.getElementById("profMcId").value = user.minecraftId || "";
         document.getElementById("profFfId").value = user.freeFireId || "";
 
-        if ((db.page === "admin-requests" || db.page === "admin-create") && !admin) {
-          db.page = "home";
-        }
+        if ((db.page === "admin-requests" || db.page === "admin-create") && !admin) db.page = "home";
 
         document.querySelectorAll(".page-view").forEach((sec) => sec.classList.add("hidden"));
         const activeSec = document.getElementById("page-" + db.page);
@@ -1795,11 +1419,7 @@
 
       const supportBtn = document.getElementById("supportBtn");
       const supportModal = document.getElementById("supportModal");
-
-      let dragging = false;
-      let moved = false;
-      let dx = 0;
-      let dy = 0;
+      let dragging = false, moved = false, dx = 0, dy = 0;
 
       function beginMove(x, y) {
         const rect = supportBtn.getBoundingClientRect();
@@ -1807,10 +1427,8 @@
         supportBtn.style.top = rect.top + "px";
         supportBtn.style.right = "auto";
         supportBtn.style.bottom = "auto";
-        dx = x - rect.left;
-        dy = y - rect.top;
-        dragging = true;
-        moved = false;
+        dx = x - rect.left; dy = y - rect.top;
+        dragging = true; moved = false;
       }
 
       function stepMove(x, y) {
@@ -1822,46 +1440,23 @@
         supportBtn.style.top = Math.min(Math.max(8, y - dy), maxY) + "px";
       }
 
-      function stopMove() {
-        dragging = false;
-      }
+      function stopMove() { dragging = false; }
 
-      supportBtn.addEventListener("mousedown", (e) => {
-        if (e.button === 0) beginMove(e.clientX, e.clientY);
-      });
+      supportBtn.addEventListener("mousedown", (e) => { if (e.button === 0) beginMove(e.clientX, e.clientY); });
       window.addEventListener("mousemove", (e) => stepMove(e.clientX, e.clientY));
       window.addEventListener("mouseup", stopMove);
 
-      supportBtn.addEventListener(
-        "touchstart",
-        (e) => {
-          if (e.touches.length === 1) beginMove(e.touches[0].clientX, e.touches[0].clientY);
-        },
-        { passive: true }
-      );
-      window.addEventListener(
-        "touchmove",
-        (e) => {
-          if (e.touches.length === 1) stepMove(e.touches[0].clientX, e.touches[0].clientY);
-        },
-        { passive: true }
-      );
+      supportBtn.addEventListener("touchstart", (e) => { if (e.touches.length === 1) beginMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      window.addEventListener("touchmove", (e) => { if (e.touches.length === 1) stepMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
       window.addEventListener("touchend", stopMove);
 
       supportBtn.addEventListener("click", () => {
-        if (moved) {
-          moved = false;
-          return;
-        }
+        if (moved) { moved = false; return; }
         supportModal.classList.remove("hidden");
       });
 
-      document.getElementById("closeSupportBtn").addEventListener("click", () => {
-        supportModal.classList.add("hidden");
-      });
-      supportModal.addEventListener("click", (e) => {
-        if (e.target === supportModal) supportModal.classList.add("hidden");
-      });
+      document.getElementById("closeSupportBtn").addEventListener("click", () => supportModal.classList.add("hidden"));
+      supportModal.addEventListener("click", (e) => { if (e.target === supportModal) supportModal.classList.add("hidden"); });
 
       render();
     })();
