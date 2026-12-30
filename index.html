@@ -1,27 +1,36 @@
 <!DOCTYPE html>
-<html lang="ne">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArenaX Esports — Minecraft & Free Fire Tournaments</title>
+  <title>FireArena Esports — Minecraft & Free Fire Tournament Hub</title>
   <style>
+    /* ==================== FIRE THEME COLOR TOKENS ==================== */
     :root {
-      --bg-main: #070b14;
-      --bg-card: #0e1626;
-      --bg-card-soft: #142036;
-      --bg-input: #09101d;
-      --text-main: #f3f6fc;
-      --text-muted: #94a3b8;
-      --accent-blue: #1d70ff;
-      --accent-blue-bright: #388bff;
-      --accent-blue-glow: rgba(56, 139, 255, 0.45);
-      --accent-green: #16a34a;
-      --accent-red: #dc2626;
-      --accent-amber: #d97706;
-      --border-color: #1e2d48;
+      --bg-main: #0c0506;
+      --bg-card: #19090b;
+      --bg-card-soft: #260d10;
+      --bg-input: #120608;
+      --bg-elevated: #2e0f13;
+      --text-main: #fff7f7;
+      --text-muted: #c9a3a6;
+      --text-soft: #e6c5c8;
+      --fire-red: #dc2626;
+      --fire-bright: #ef4444;
+      --fire-dark: #991b1b;
+      --fire-orange: #f97316;
+      --fire-ember: #fb923c;
+      --fire-glow: rgba(239, 68, 68, 0.45);
+      --fire-glow-soft: rgba(249, 115, 22, 0.22);
+      --border-fire: #471419;
+      --border-bright: #7f1d1d;
+      --green: #22c55e;
+      --amber: #f59e0b;
       --radius-lg: 16px;
       --radius-md: 12px;
       --radius-sm: 8px;
+      --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.55);
+      --shadow-fire: 0 8px 22px rgba(220, 38, 38, 0.35);
     }
 
     * {
@@ -32,14 +41,17 @@
 
     html, body {
       min-height: 100%;
-      background-color: var(--bg-main);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(220, 38, 38, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(249, 115, 22, 0.16), transparent 45%),
+        radial-gradient(circle at 50% 0%, rgba(153, 27, 27, 0.18), transparent 55%),
+        var(--bg-main);
       color: var(--text-main);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.55;
       overflow-x: hidden;
     }
-
-    button, input, select, textarea {
+        button, input, select, textarea {
       font-family: inherit;
       color: inherit;
     }
@@ -48,7 +60,7 @@
       cursor: pointer;
       border: none;
       background: transparent;
-      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.12s ease, filter 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     button:active {
@@ -59,147 +71,170 @@
       display: none !important;
     }
 
-    /* ==================== AUTHENTICATION SCREEN ==================== */
-    .auth-wrapper {
+    /* ==================== AUTH SCREEN ==================== */
+    .auth-screen {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background:
-        radial-gradient(circle at 18% 15%, rgba(29, 112, 255, 0.18), transparent 42%),
-        radial-gradient(circle at 85% 80%, rgba(14, 165, 233, 0.12), transparent 45%),
-        var(--bg-main);
     }
 
-    .auth-card {
+    .auth-box {
       width: 100%;
-      max-width: 440px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      max-width: 450px;
+      background: linear-gradient(180deg, rgba(31, 10, 13, 0.98), rgba(20, 7, 9, 0.98));
+      border: 1px solid var(--border-fire);
       border-radius: var(--radius-lg);
-      padding: 28px 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      padding: 26px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 32px rgba(220, 38, 38, 0.16);
     }
 
-    .auth-brand {
+    .brand-row {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
-    .brand-badge {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #1d70ff, #06b6d4);
+    .fire-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #fb923c, #ef4444 55%, #7f1d1d);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: #ffffff;
-      box-shadow: 0 8px 24px rgba(29, 112, 255, 0.35);
+      box-shadow: 0 0 24px var(--fire-glow);
+      flex-shrink: 0;
     }
 
-    .auth-title {
-      font-size: 1.45rem;
-      font-weight: 800;
+    .fire-logo svg {
+      width: 26px;
+      height: 26px;
+      fill: #fff7ed;
+    }
+
+    .brand-title {
+      font-size: 1.42rem;
+      font-weight: 900;
       letter-spacing: -0.02em;
     }
 
-    .auth-subtitle {
+    .brand-sub {
+      font-size: 0.82rem;
       color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-bottom: 22px;
     }
 
-    .form-group {
-      margin-bottom: 16px;
+    .auth-switch-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0 20px;
+      background: var(--bg-input);
+      padding: 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-fire);
     }
 
-    .form-label {
+    .auth-mode-btn {
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      background: transparent;
+    }
+
+    .auth-mode-btn.active {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(239, 68, 68, 0.42);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
       display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      margin-bottom: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fecaca;
+      margin-bottom: 5px;
     }
 
-    .form-control {
+    .optional-tag {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .input {
       width: 100%;
       background: var(--bg-input);
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-fire);
       border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      font-size: 0.96rem;
-      color: var(--text-main);
+      padding: 11px 13px;
+      font-size: 0.95rem;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .form-control:focus {
-      border-color: var(--accent-blue-bright);
-      box-shadow: 0 0 0 3px rgba(56, 139, 255, 0.18);
+    .input:focus {
+      border-color: var(--fire-bright);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22);
     }
 
-    .btn-primary {
+    .btn-red {
       width: 100%;
-      padding: 13px 18px;
+      padding: 12px 16px;
       border-radius: var(--radius-sm);
-      background: linear-gradient(135deg, #2563eb, #1d70ff);
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
       color: #ffffff;
-      font-weight: 700;
-      font-size: 0.98rem;
-      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35);
+      font-weight: 800;
+      font-size: 0.96rem;
+      box-shadow: var(--shadow-fire);
     }
 
-    .btn-primary:hover {
+    .btn-red:hover {
       filter: brightness(1.08);
     }
 
-    .btn-secondary {
+    .btn-dark {
       width: 100%;
       padding: 11px 16px;
       border-radius: var(--radius-sm);
       background: var(--bg-card-soft);
-      border: 1px solid var(--border-color);
-      color: #dbeafe;
-      font-weight: 600;
+      border: 1px solid var(--border-fire);
+      color: #fee2e2;
+      font-weight: 700;
       font-size: 0.9rem;
-      margin-top: 10px;
     }
 
-    .btn-secondary:hover {
-      border-color: var(--accent-blue-bright);
+    .btn-dark:hover {
+      border-color: var(--fire-bright);
+      background: var(--bg-elevated);
     }
-          /* ==================== TOP NAVBAR (POST-LOGIN ONLY) ==================== */
-    .app-shell {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
+        /* ==================== TOPBAR & DRAWER ==================== */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      height: 66px;
-      padding: 0 16px;
-      background: rgba(9, 15, 29, 0.92);
+      height: 64px;
+      padding: 0 14px;
+      background: rgba(16, 6, 8, 0.94);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-fire);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .three-dot-btn {
@@ -207,7 +242,7 @@
       height: 42px;
       border-radius: 10px;
       background: var(--bg-card-soft);
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-fire);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -216,478 +251,422 @@
     }
 
     .three-dot-btn:hover {
-      border-color: var(--accent-blue-bright);
-      background: #1a2b48;
+      border-color: var(--fire-bright);
     }
 
-    .dot {
+    .three-dot-btn span {
       width: 5px;
       height: 5px;
       border-radius: 50%;
-      background: #e2e8f0;
+      background: #fca5a5;
     }
 
-    .app-brand-name {
-      font-weight: 800;
-      font-size: 1.08rem;
-      letter-spacing: -0.01em;
+    .topbar-title {
+      font-weight: 900;
+      font-size: 1.06rem;
     }
 
-    .role-pill {
+    .role-badge {
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(56, 139, 255, 0.16);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 139, 255, 0.35);
+      background: rgba(239, 68, 68, 0.22);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
       margin-left: 6px;
     }
 
-    .role-pill.admin {
-      background: rgba(234, 179, 8, 0.18);
-      color: #fde047;
-      border-color: rgba(234, 179, 8, 0.45);
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    /* Bright glowing blue Profile button shown immediately after login */
-    .shining-profile-btn {
-      padding: 10px 18px;
+    .topbar-wallet-chip {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-fire);
+      padding: 7px 12px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 55%, #1d4ed8 100%);
-      color: #ffffff;
+      font-size: 0.85rem;
       font-weight: 800;
-      font-size: 0.92rem;
-      letter-spacing: 0.01em;
-      box-shadow:
-        0 0 18px var(--accent-blue-glow),
-        0 0 34px rgba(37, 99, 235, 0.45),
-        inset 0 1px 1px rgba(255, 255, 255, 0.45);
-      border: 1px solid rgba(186, 230, 253, 0.55);
-      animation: bluePulse 2.4s infinite ease-in-out;
+      color: #fdba74;
     }
 
-    .shining-profile-btn:hover {
-      filter: brightness(1.12);
-      box-shadow:
-        0 0 24px rgba(56, 189, 248, 0.75),
-        0 0 42px rgba(37, 99, 235, 0.65);
-    }
-
-    @keyframes bluePulse {
-      0%, 100% {
-        box-shadow: 0 0 16px rgba(56, 189, 248, 0.5), 0 0 28px rgba(37, 99, 235, 0.35);
-      }
-      50% {
-        box-shadow: 0 0 24px rgba(56, 189, 248, 0.8), 0 0 42px rgba(37, 99, 235, 0.6);
-      }
-    }
-
-    /* ==================== SIDEBAR DRAWER ==================== */
-    .drawer-backdrop {
+    .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 15, 0.72);
-      backdrop-filter: blur(3px);
+      background: rgba(0, 0, 0, 0.72);
       z-index: 60;
     }
 
-    .sidebar {
+    .drawer {
       position: fixed;
       top: 0;
       left: 0;
       bottom: 0;
-      width: 290px;
+      width: 280px;
       max-width: 85vw;
-      background: #0b1220;
-      border-right: 1px solid var(--border-color);
+      background: #140709;
+      border-right: 1px solid var(--border-fire);
       z-index: 70;
-      padding: 20px 16px;
+      padding: 18px 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       transform: translateX(-100%);
-      transition: transform 0.24s ease;
+      transition: transform 0.22s ease;
       overflow-y: auto;
     }
 
-    .sidebar.open {
+    .drawer.open {
       transform: translateX(0);
     }
 
-    .sidebar-header {
+    .drawer-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 14px;
+      padding-bottom: 12px;
       margin-bottom: 8px;
-      border-bottom: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-fire);
     }
 
-    .sidebar-section-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
+    .menu-label {
+      font-size: 0.72rem;
+      font-weight: 800;
       letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--text-muted);
-      padding: 10px 10px 4px;
+      padding: 8px 10px 4px;
     }
 
-    .nav-item {
+    .drawer-btn {
       width: 100%;
       text-align: left;
-      padding: 11px 13px;
+      padding: 11px 12px;
       border-radius: var(--radius-sm);
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: #cbd5e1;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #f5d0d3;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .nav-item:hover {
+    .drawer-btn:hover {
       background: var(--bg-card-soft);
       color: #ffffff;
     }
 
-    .nav-item.active {
-      background: rgba(37, 99, 235, 0.22);
-      color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.45);
+    .drawer-btn.active {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.28), rgba(185, 28, 28, 0.2));
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #ffffff;
     }
 
-    .badge-count {
-      background: var(--accent-red);
+    .count-pill {
+      background: var(--fire-bright);
       color: #fff;
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-size: 0.72rem;
+      font-weight: 800;
       padding: 2px 7px;
       border-radius: 999px;
     }
 
-    /* ==================== MAIN CONTENT ==================== */
-    .main-container {
+    .main {
       width: 100%;
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 24px 16px 96px;
-      flex: 1;
+      padding: 20px 14px 96px;
     }
 
-    .section-banner {
-      background: linear-gradient(135deg, rgba(29, 112, 255, 0.14), rgba(15, 23, 42, 0.9));
-      border: 1px solid var(--border-color);
+    .banner {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.22), rgba(25, 9, 11, 0.96));
+      border: 1px solid var(--border-fire);
       border-radius: var(--radius-lg);
-      padding: 20px;
-      margin-bottom: 22px;
+      padding: 18px;
+      margin-bottom: 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
     }
 
-    .section-title {
-      font-size: 1.35rem;
-      font-weight: 800;
+    .banner h1 {
+      font-size: 1.32rem;
+      font-weight: 900;
     }
 
-    .section-desc {
+    .banner p {
+      font-size: 0.88rem;
       color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-top: 3px;
-    }
-
-    .game-tabs {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      padding: 10px 18px;
-      border-radius: 999px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .tab-btn.active {
-      background: var(--accent-blue);
-      border-color: var(--accent-blue-bright);
-      color: #ffffff;
-    }
-
-    .grid-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-      gap: 16px;
+      margin-top: 2px;
     }
 
     .card {
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-fire);
       border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+        .game-choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
-    .tournament-card {
+    .game-choice-btn {
+      background: var(--bg-card);
+      border: 2px solid var(--border-fire);
+      border-radius: var(--radius-lg);
+      padding: 18px 14px;
+      text-align: left;
+    }
+
+    .game-choice-btn.active {
+      border-color: var(--fire-bright);
+      background: linear-gradient(145deg, rgba(239, 68, 68, 0.22), var(--bg-card-soft));
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.24);
+    }
+
+    .sub-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .sub-tab {
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-fire);
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .sub-tab.active {
+      background: var(--fire-bright);
+      border-color: var(--fire-bright);
+      color: #ffffff;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .t-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .t-header {
+    .t-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .game-tag {
-      font-size: 0.75rem;
+    .tag-red {
+      font-size: 0.74rem;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(56, 139, 255, 0.16);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 139, 255, 0.35);
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
     }
 
-    .prize-text {
+    .tag-done {
+      font-size: 0.74rem;
       font-weight: 800;
-      color: #4ade80;
-      font-size: 0.95rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.35);
     }
 
-    .meta-list {
+    .prize-label {
+      font-weight: 900;
+      color: #fdba74;
+      font-size: 0.92rem;
+    }
+
+    .info-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      font-size: 0.86rem;
-      color: #cbd5e1;
       background: var(--bg-input);
-      padding: 12px;
+      border: 1px solid rgba(71, 20, 25, 0.75);
       border-radius: var(--radius-sm);
-      border: 1px solid rgba(30, 45, 72, 0.7);
-                 }
-                                 /* ==================== WALLET & DEPOSIT ==================== */
-    .wallet-top-grid {
+      padding: 11px;
+      font-size: 0.84rem;
+    }
+
+    .group-box {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.42);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.83rem;
+      color: #dcfce7;
+    }
+
+    .wallet-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-      margin-bottom: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
     }
 
-    .balance-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-top: 10px;
-    }
-
-    .balance-amount {
+    .balance-big {
       font-size: 2rem;
       font-weight: 900;
       color: #ffffff;
+      margin-top: 6px;
     }
 
-    .plus-deposit-btn {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #2563eb, #38bdf8);
-      color: #ffffff;
-      font-size: 1.75rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.45);
-    }
-
-    .method-selector {
+    .wallet-action-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin: 14px 0 18px;
+      gap: 10px;
+      margin-top: 14px;
     }
 
-    .method-option {
-      padding: 14px;
-      border-radius: var(--radius-md);
+    .method-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+
+    .method-btn {
+      padding: 12px;
+      border-radius: var(--radius-sm);
       background: var(--bg-input);
-      border: 2px solid var(--border-color);
+      border: 2px solid var(--border-fire);
       font-weight: 800;
-      font-size: 1rem;
-      text-align: center;
+      font-size: 0.95rem;
     }
 
-    .method-option.active-esewa {
-      border-color: #22c55e;
-      background: rgba(34, 197, 94, 0.12);
-      color: #86efac;
+    .method-btn.active {
+      border-color: var(--fire-orange);
+      background: rgba(249, 115, 22, 0.15);
+      color: #fed7aa;
     }
 
-    .method-option.active-khalti {
-      border-color: #a855f7;
-      background: rgba(168, 85, 247, 0.14);
-      color: #d8b4fe;
-    }
-
-    .esewa-number-box {
-      background: #061326;
-      border: 1.5px solid #22c55e;
+    .pay-number-card {
+      background: #140507;
+      border: 1.5px solid var(--fire-bright);
       border-radius: var(--radius-md);
-      padding: 18px 14px;
+      padding: 16px 12px;
       text-align: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .esewa-caption {
-      font-size: 0.85rem;
-      color: #86efac;
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    /* Large prominent eSewa number + Copy button directly underneath */
-    .esewa-big-number {
-      font-size: clamp(1.7rem, 6vw, 2.55rem);
+    .pay-big-num {
+      font-size: clamp(1.6rem, 6vw, 2.35rem);
       font-weight: 900;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: #ffffff;
       user-select: all;
-      margin-bottom: 12px;
+      margin: 6px 0 10px;
     }
 
-    .copy-btn {
-      padding: 9px 18px;
+    .copy-pill-btn {
+      padding: 8px 16px;
       border-radius: var(--radius-sm);
-      background: #16a34a;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
       color: #ffffff;
-      font-weight: 700;
-      font-size: 0.9rem;
+      font-weight: 800;
+      font-size: 0.86rem;
     }
 
-    .copy-btn:hover {
-      background: #15803d;
-    }
-
-    /* ==================== TABLES & LISTS ==================== */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-fire);
       border-radius: var(--radius-lg);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 620px;
+      min-width: 600px;
     }
 
     th, td {
-      padding: 13px 14px;
+      padding: 12px 14px;
       text-align: left;
-      border-bottom: 1px solid rgba(30, 45, 72, 0.65);
-      font-size: 0.89rem;
+      border-bottom: 1px solid rgba(71, 20, 25, 0.65);
+      font-size: 0.86rem;
     }
 
     th {
-      background: #101a2e;
-      color: #cbd5e1;
-      font-weight: 700;
+      background: #220b0e;
+      color: #fecaca;
+      font-weight: 800;
     }
 
-    .status-badge {
+    .status-pill {
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-size: 0.74rem;
+      font-weight: 800;
       display: inline-block;
     }
 
-    .status-pending {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fcd34d;
-    }
+    .st-pending { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .st-approved { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+    .st-rejected { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
 
-    .status-approved, .status-won {
-      background: rgba(34, 197, 94, 0.18);
-      color: #86efac;
-    }
-
-    .status-rejected, .status-lost {
-      background: rgba(239, 68, 68, 0.18);
-      color: #fca5a5;
-    }
-
-    .action-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-approve {
-      padding: 6px 12px;
+    .btn-sm-approve {
+      padding: 6px 10px;
       border-radius: 6px;
       background: #16a34a;
       color: #fff;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
+      margin-right: 6px;
     }
 
-    .btn-reject {
-      padding: 6px 12px;
+    .btn-sm-reject {
+      padding: 6px 10px;
       border-radius: 6px;
       background: #dc2626;
       color: #fff;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
     }
 
-    /* ==================== DRAGGABLE FLOATING SUPPORT BUTTON ==================== */
-    .floating-support-btn {
+    .floating-support {
       position: fixed;
-      right: 20px;
-      bottom: 22px;
+      right: 18px;
+      bottom: 20px;
       z-index: 80;
-      padding: 12px 18px;
+      padding: 11px 16px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      background: linear-gradient(135deg, #f97316, #dc2626);
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.92rem;
-      box-shadow: 0 10px 28px rgba(14, 165, 233, 0.45);
-      border: 1px solid rgba(224, 242, 254, 0.45);
+      font-size: 0.88rem;
+      box-shadow: 0 10px 26px rgba(220, 38, 38, 0.45);
+      border: 1px solid rgba(254, 215, 170, 0.45);
       touch-action: none;
       user-select: none;
       cursor: grab;
     }
 
-    .floating-support-btn:active {
-      cursor: grabbing;
-    }
-
-    .modal-backdrop {
+    .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 15, 0.76);
+      background: rgba(0, 0, 0, 0.75);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -695,1183 +674,1037 @@
       z-index: 90;
     }
 
-    .modal-card {
+    .modal-box {
       width: 100%;
-      max-width: 400px;
+      max-width: 390px;
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-fire);
       border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      padding: 20px;
     }
 
-    .support-link-card {
+    .support-item {
       display: block;
       text-decoration: none;
       background: var(--bg-input);
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-fire);
       border-radius: var(--radius-md);
-      padding: 14px;
-      margin-top: 12px;
-      color: #f8fafc;
-      transition: border-color 0.2s ease;
+      padding: 12px;
+      margin-top: 10px;
     }
 
-    .support-link-card:hover {
-      border-color: var(--accent-blue-bright);
-    }
+    .support-item:hover { border-color: var(--fire-bright); }
 
-    /* ==================== TOAST NOTIFICATION ==================== */
-    .toast-container {
+    .toasts {
       position: fixed;
-      top: 78px;
-      right: 16px;
+      top: 74px;
+      right: 14px;
       z-index: 100;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-width: 340px;
+      max-width: 320px;
     }
 
     .toast {
-      background: #0f1f38;
-      border: 1px solid #38bdf8;
-      color: #f8fafc;
-      padding: 12px 15px;
+      background: #24090c;
+      border: 1px solid var(--fire-bright);
+      color: #fff;
+      padding: 10px 14px;
       border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-      font-weight: 600;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
-    }
-
-    @media (max-width: 560px) {
-      .shining-profile-btn {
-        padding: 8px 14px;
-        font-size: 0.85rem;
-      }
-      .app-brand-name {
-        font-size: 0.98rem;
-      }
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
     }
   </style>
 </head>
 <body>
-  <!-- Toast Container -->
-  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <div id="toastWrap" class="toasts" aria-live="polite"></div>
 
-  <!-- ==================== 1. SIGN-IN / AUTH SCREEN (NO PROFILE BUTTON HERE) ==================== -->
-  <section id="authSection" class="auth-wrapper">
-    <div class="auth-card">
-      <div class="auth-brand">
-        <div class="brand-badge">AX</div>
+  <!-- ==================== AUTH SECTION (LOGIN & REGISTER TOGETHER) ==================== -->
+  <section id="authSection" class="auth-screen">
+    <div class="auth-box">
+      <div class="brand-row">
+        <div class="fire-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
+          </svg>
+        </div>
         <div>
-          <div class="auth-title">ArenaX Esports</div>
-          <div style="font-size:0.8rem;color:var(--text-muted);">Minecraft &amp; Free Fire Platform</div>
+          <div class="brand-title">FireArena</div>
+          <div class="brand-sub">Minecraft &amp; Free Fire Tournaments</div>
         </div>
       </div>
 
-      <p class="auth-subtitle">
-        टुर्नामेन्ट, वालेट, र प्रोफाइल प्रयोग गर्न कृपया आफ्नो इमेलबाट साइन इन गर्नुहोस्।
-      </p>
+      <div class="auth-switch-bar">
+        <button type="button" id="modeLoginBtn" class="auth-mode-btn active">Login</button>
+        <button type="button" id="modeRegisterBtn" class="auth-mode-btn">Register</button>
+      </div>
 
       <form id="loginForm">
-        <div class="form-group">
-          <label class="form-label" for="loginEmail">इमेल ठेगाना (Email Address)</label>
-          <input
-            type="email"
-            id="loginEmail"
-            class="form-control"
-            placeholder="example@gmail.com"
-            required
-          />
+        <div class="field">
+          <label for="loginEmail">Email ID</label>
+          <input type="email" id="loginEmail" class="input" placeholder="Enter your registered email" required />
         </div>
-
-        <div class="form-group">
-          <label class="form-label" for="loginPassword">पासवर्ड (Password)</label>
-          <input
-            type="password"
-            id="loginPassword"
-            class="form-control"
-            placeholder="••••••"
-            required
-          />
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" class="input" placeholder="Enter your password" required />
         </div>
+        <button type="submit" class="btn-red">Login</button>
+      </form>
 
-        <button type="submit" class="btn-primary">साइन इन गर्नुहोस् (Sign In)</button>
-        <button type="button" id="fillAdminBtn" class="btn-secondary">
-          Admin इमेल भर्नुहोस् (dattbhattram2@gmail.com)
-        </button>
+      <form id="registerForm" class="hidden">
+        <div class="field">
+          <label for="regName">Name</label>
+          <input type="text" id="regName" class="input" placeholder="Your full name" required />
+        </div>
+        <div class="field">
+          <label for="regEmail">Email ID</label>
+          <input type="email" id="regEmail" class="input" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" class="input" placeholder="Create password" required />
+        </div>
+        <div class="field">
+          <label for="regMinecraftId">Minecraft ID <span class="optional-tag">(Optional - leave blank if none)</span></label>
+          <input type="text" id="regMinecraftId" class="input" placeholder="e.g. SteveBlaze99" />
+        </div>
+        <div class="field">
+          <label for="regFreeFireId">Free Fire UID <span class="optional-tag">(Optional - leave blank if none)</span></label>
+          <input type="text" id="regFreeFireId" class="input" placeholder="e.g. 1234567890" />
+        </div>
+        <button type="submit" class="btn-red">Register</button>
       </form>
     </div>
   </section>
 
-  <!-- ==================== 2. MAIN POST-LOGIN APPLICATION ==================== -->
-  <div id="appShell" class="app-shell hidden">
-    <!-- Top Header -->
+  <!-- ==================== MAIN APP ==================== -->
+  <div id="mainApp" class="hidden">
     <header class="topbar">
       <div class="topbar-left">
-        <button type="button" id="threeDotBtn" class="three-dot-btn" aria-label="मेनु खोल्नुहोस्">
-          <span class="dot"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
+        <button type="button" id="openDrawerBtn" class="three-dot-btn" aria-label="Open menu">
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
+        <div class="fire-logo" style="width:34px;height:34px;border-radius:10px;" aria-hidden="true">
+          <svg viewBox="0 0 24 24" style="width:19px;height:19px;">
+            <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
+          </svg>
+        </div>
         <div>
-          <span class="app-brand-name">ArenaX</span>
-          <span id="roleBadge" class="role-pill">User</span>
+          <span class="topbar-title">FireArena</span>
+          <span id="roleTag" class="role-badge">Player</span>
         </div>
       </div>
 
-      <div class="topbar-right">
-        <!-- Bright glowing blue Profile button visible right after login -->
-        <button type="button" id="topProfileBtn" class="shining-profile-btn">
-          प्रोफाइल
-        </button>
-      </div>
+      <button type="button" id="topWalletChip" class="topbar-wallet-chip">
+        Balance: Rs. 0
+      </button>
     </header>
-        <!-- Sidebar Backdrop & Drawer -->
-    <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
-    <aside id="sidebarDrawer" class="sidebar" aria-label="मुख्य नेभिगेसन">
-      <div class="sidebar-header">
+
+    <div id="drawerBackdrop" class="backdrop hidden"></div>
+    <aside id="drawer" class="drawer" aria-label="Navigation Menu">
+      <div class="drawer-head">
         <div>
-          <div style="font-weight:800;font-size:1rem;">मेनु (Menu)</div>
-          <div id="sidebarUserEmail" style="font-size:0.78rem;color:var(--text-muted);word-break:break-all;"></div>
+          <div style="font-weight:900;font-size:0.98rem;">Menu</div>
+          <div id="drawerEmail" style="font-size:0.75rem;color:var(--text-muted);word-break:break-all;"></div>
         </div>
-        <button type="button" id="closeDrawerBtn" style="font-size:1.3rem;padding:4px 8px;">✕</button>
+        <button type="button" id="closeDrawerBtn" style="font-size:1.2rem;padding:4px 8px;">✕</button>
       </div>
 
-      <div class="sidebar-section-label">मुख्य खण्डहरू</div>
-      <button type="button" class="nav-item active" data-view="tournaments">
-        <span>टुर्नामेन्टहरू (Minecraft / Free Fire)</span>
-      </button>
-      <button type="button" class="nav-item" data-view="match-history">
-        <span>म्याच हिस्ट्री (Match History)</span>
-      </button>
-      <button type="button" class="nav-item" data-view="profile">
-        <span>प्रोफाइल (Profile)</span>
-      </button>
-      <button type="button" class="nav-item" data-view="wallet">
-        <span>वालेट (Wallet / Deposit / Withdraw)</span>
-      </button>
+      <div class="menu-label">Main</div>
+      <button type="button" class="drawer-btn active" data-page="home">Home</button>
+      <button type="button" class="drawer-btn" data-page="tournaments">Tournaments</button>
+      <button type="button" class="drawer-btn" data-page="profile">Profile</button>
+      <button type="button" class="drawer-btn" data-page="wallet">Wallet</button>
 
-      <!-- Admin-only buttons visible ONLY when signed in as dattbhattram2@gmail.com -->
-      <div id="adminNavGroup" class="hidden">
-        <div class="sidebar-section-label">एडमिन कन्ट्रोल (Admin Only)</div>
-        <button type="button" class="nav-item" data-view="admin-requests">
-          <span>रिक्वेस्टेज (Requests)</span>
-          <span id="pendingReqBadge" class="badge-count">0</span>
+      <div id="adminMenuBlock" class="hidden">
+        <div class="menu-label">Admin</div>
+        <button type="button" class="drawer-btn" data-page="admin-requests">
+          <span>Requests</span>
+          <span id="pendingBadge" class="count-pill">0</span>
         </button>
-        <button type="button" class="nav-item" data-view="admin-tournament">
-          <span>सेट टुर्नामेन्ट (Set Tournament)</span>
-        </button>
+        <button type="button" class="drawer-btn" data-page="admin-create">Create Tournament</button>
       </div>
 
-      <div style="margin-top:auto;padding-top:16px;border-top:1px solid var(--border-color);">
-        <button type="button" id="logoutBtn" class="btn-secondary" style="margin-top:0;color:#fca5a5;">
-          लगआउट गर्नुहोस् (Sign Out)
-        </button>
+      <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--border-fire);">
+        <button type="button" id="logoutBtn" class="btn-dark">Logout</button>
       </div>
     </aside>
-
-    <!-- Main View Area -->
-    <main class="main-container">
-      <!-- VIEW A: TOURNAMENTS -->
-      <section id="view-tournaments" class="app-view">
-        <div class="section-banner">
+        <main class="main">
+      <!-- HOME PAGE -->
+      <section id="page-home" class="page-view">
+        <div class="banner">
           <div>
-            <h1 class="section-title">सक्रिय टुर्नामेन्टहरू</h1>
-            <p class="section-desc">Minecraft र Free Fire टुर्नामेन्ट छान्नुहोस् र सहभागिता जनाउनुहोस्।</p>
+            <h1>Home — FireArena Esports</h1>
+            <p>Welcome, <strong id="homePlayerName">Player</strong>! Browse Minecraft &amp; Free Fire tournaments or open Wallet.</p>
           </div>
           <div style="text-align:right;">
-            <div style="font-size:0.8rem;color:var(--text-muted);">तपाईंको वालेट ब्यालेन्स</div>
-            <div id="bannerBalance" style="font-size:1.35rem;font-weight:800;color:#4ade80;">Rs. 0</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">Current Balance</div>
+            <div id="homeBalance" style="font-size:1.35rem;font-weight:900;color:#fdba74;">Rs. 0</div>
           </div>
         </div>
 
-        <div class="game-tabs">
-          <button type="button" class="tab-btn active" data-game-filter="ALL">सबै (All)</button>
-          <button type="button" class="tab-btn" data-game-filter="Minecraft">Minecraft</button>
-          <button type="button" class="tab-btn" data-game-filter="Free Fire">Free Fire</button>
+        <div class="game-choice-grid">
+          <button type="button" id="homeGoMinecraft" class="game-choice-btn active">
+            <div style="font-size:1.05rem;font-weight:900;color:#fca5a5;">Minecraft</div>
+            <div style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">Active &amp; Finished Tournaments</div>
+          </button>
+          <button type="button" id="homeGoFreeFire" class="game-choice-btn">
+            <div style="font-size:1.05rem;font-weight:900;color:#fdba74;">Free Fire</div>
+            <div style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">Active &amp; Finished Tournaments</div>
+          </button>
         </div>
 
-        <div id="tournamentsGrid" class="grid-cards"></div>
-      </section>
-
-      <!-- VIEW B: MATCH HISTORY -->
-      <section id="view-match-history" class="app-view hidden">
-        <div class="section-banner">
-          <div>
-            <h1 class="section-title">म्याच हिस्ट्री (Match History)</h1>
-            <p class="section-desc">तपाईंले खेलेका र दर्ता गरेका म्याचहरूको विवरण।</p>
+        <div class="card">
+          <h2 style="font-size:1.02rem;font-weight:800;margin-bottom:10px;">Your Player IDs</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:0.88rem;">
+            <div><strong>Minecraft ID:</strong> <span id="homeMcId">Not set</span></div>
+            <div><strong>Free Fire UID:</strong> <span id="homeFfId">Not set</span></div>
           </div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>टुर्नामेन्ट</th>
-                <th>गेम</th>
-                <th>मिति र समय</th>
-                <th>इन्ट्री / नतिजा</th>
-                <th>स्थिति</th>
-              </tr>
-            </thead>
-            <tbody id="matchHistoryBody"></tbody>
-          </table>
         </div>
       </section>
 
-      <!-- VIEW C: PROFILE (MINECRAFT NAME & GAME UID SELF-SAVE) -->
-      <section id="view-profile" class="app-view hidden">
-        <div class="section-banner">
+      <!-- TOURNAMENTS PAGE -->
+      <section id="page-tournaments" class="page-view hidden">
+        <div class="banner">
           <div>
-            <h1 class="section-title">खेलाडी प्रोफाइल (Player Profile)</h1>
-            <p class="section-desc">आफ्नो Minecraft Name र Game UID आफैं भरेर सेभ गर्नुहोस्।</p>
+            <h1>Tournaments</h1>
+            <p>Choose Minecraft or Free Fire, check Active &amp; Finished events, and join your match group after payment.</p>
+          </div>
+          <div style="font-weight:800;color:#fdba74;" id="tournamentsBalance">Balance: Rs. 0</div>
+        </div>
+
+        <div class="game-choice-grid">
+          <button type="button" id="tabGameMinecraft" class="game-choice-btn active">
+            <div style="font-size:1.05rem;font-weight:900;">Minecraft</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">Minecraft Tournaments</div>
+          </button>
+          <button type="button" id="tabGameFreeFire" class="game-choice-btn">
+            <div style="font-size:1.05rem;font-weight:900;">Free Fire</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">Free Fire Tournaments</div>
+          </button>
+        </div>
+
+        <div class="sub-tabs">
+          <button type="button" id="tabStatusActive" class="sub-tab active">Active Tournaments</button>
+          <button type="button" id="tabStatusFinished" class="sub-tab">Finished Tournaments</button>
+        </div>
+
+        <div id="tournamentListGrid" class="cards-grid"></div>
+      </section>
+
+      <!-- PROFILE PAGE -->
+      <section id="page-profile" class="page-view hidden">
+        <div class="banner">
+          <div>
+            <h1>Profile</h1>
+            <p>View or update your Name, Minecraft ID, and Free Fire UID.</p>
           </div>
         </div>
 
-        <div class="card" style="max-width:560px;">
-          <form id="profileForm">
-            <div class="form-group">
-              <label class="form-label" for="profileEmail">लगइन इमेल (Email)</label>
-              <input type="text" id="profileEmail" class="form-control" readonly />
+        <div class="card" style="max-width:540px;">
+          <form id="profileSaveForm">
+            <div class="field">
+              <label for="profEmail">Email ID</label>
+              <input type="text" id="profEmail" class="input" readonly />
             </div>
-
-            <div class="form-group">
-              <label class="form-label" for="minecraftNameInput">Minecraft Name</label>
-              <input
-                type="text"
-                id="minecraftNameInput"
-                class="form-control"
-                placeholder="आफ्नो Minecraft Username लेख्नुहोस्"
-                required
-              />
+            <div class="field">
+              <label for="profName">Name</label>
+              <input type="text" id="profName" class="input" required />
             </div>
-
-            <div class="form-group">
-              <label class="form-label" for="gameUidInput">Game UID (Minecraft / Free Fire UID)</label>
-              <input
-                type="text"
-                id="gameUidInput"
-                class="form-control"
-                placeholder="आफ्नो Game UID लेख्नुहोस्"
-                required
-              />
+            <div class="field">
+              <label for="profMcId">Minecraft ID <span class="optional-tag">(Optional)</span></label>
+              <input type="text" id="profMcId" class="input" placeholder="Leave blank if not playing" />
             </div>
-
-            <button type="submit" class="btn-primary">प्रोफाइल सेभ गर्नुहोस् (Save Profile)</button>
+            <div class="field">
+              <label for="profFfId">Free Fire UID <span class="optional-tag">(Optional)</span></label>
+              <input type="text" id="profFfId" class="input" placeholder="Leave blank if not playing" />
+            </div>
+            <button type="submit" class="btn-red">Save Profile</button>
           </form>
         </div>
       </section>
-
-      <!-- VIEW D: WALLET, DEPOSIT (eSewa & Khalti) & WITHDRAW -->
-      <section id="view-wallet" class="app-view hidden">
-        <div class="section-banner">
+            <!-- WALLET PAGE -->
+      <section id="page-wallet" class="page-view hidden">
+        <div class="banner">
           <div>
-            <h1 class="section-title">वालेट (Wallet)</h1>
-            <p class="section-desc">eSewa वा Khalti मार्फत डिपोजिट तथा विथड्र रिक्वेस्ट पठाउनुहोस्।</p>
+            <h1>Wallet</h1>
+            <p>Manage balance in Rs., submit Deposit or Withdraw requests.</p>
           </div>
         </div>
 
-        <div class="wallet-top-grid">
+        <div class="wallet-grid">
           <div class="card">
-            <div style="font-size:0.88rem;color:var(--text-muted);">हालको ब्यालेन्स (Current Balance)</div>
-            <div class="balance-box">
-              <div id="walletBalanceDisplay" class="balance-amount">Rs. 0</div>
-              <button
-                type="button"
-                id="walletPlusBtn"
-                class="plus-deposit-btn"
-                title="डिपोजिट फारम खोल्नुहोस्"
-                aria-label="डिपोजिट थप्नुहोस्"
-              >
-                +
-              </button>
+            <div style="font-size:0.84rem;color:var(--text-muted);">Wallet Balance</div>
+            <div id="walletBalBig" class="balance-big">Rs. 0</div>
+
+            <div class="wallet-action-row">
+              <button type="button" id="openDepositBtn" class="btn-red">Deposit</button>
+              <button type="button" id="openWithdrawBtn" class="btn-dark">Withdraw</button>
             </div>
-            <p style="font-size:0.82rem;color:var(--text-muted);margin-top:10px;">
-              डिपोजिट गर्न <strong>+</strong> बटन थिच्नुहोस् वा दायाँपट्टिको Deposit फारम भर्नुहोस्।
-            </p>
           </div>
 
           <div class="card">
-            <h2 style="font-size:1.08rem;font-weight:800;margin-bottom:10px;">Withdraw रिक्वेस्ट</h2>
-            <form id="withdrawForm">
-              <div class="form-group">
-                <label class="form-label" for="withdrawMethod">भुक्तानी माध्यम</label>
-                <select id="withdrawMethod" class="form-control">
-                  <option value="eSewa">eSewa</option>
-                  <option value="Khalti">Khalti</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="withdrawAccount">वालेट नम्बर / आईडी</label>
-                <input
-                  type="text"
-                  id="withdrawAccount"
-                  class="form-control"
-                  placeholder="98XXXXXXXX"
-                  required
-                />
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="withdrawAmount">रकम (Rs.)</label>
-                <input
-                  type="number"
-                  id="withdrawAmount"
-                  class="form-control"
-                  min="10"
-                  placeholder="न्यूनतम Rs. 10"
-                  required
-                />
-              </div>
-              <button type="submit" class="btn-secondary" style="margin-top:0;">
-                Withdraw रिक्वेस्ट पठाउनुहोस्
-              </button>
-            </form>
+            <h2 style="font-size:1rem;font-weight:800;margin-bottom:8px;">Summary (Rs.)</h2>
+            <div style="font-size:0.88rem;line-height:1.8;">
+              <div><strong>Approved Deposits:</strong> <span id="sumDeposits">Rs. 0</span></div>
+              <div><strong>Withdraw Requests:</strong> <span id="sumWithdraws">Rs. 0</span></div>
+              <div><strong>Current Balance:</strong> <span id="sumBalance">Rs. 0</span></div>
+            </div>
           </div>
         </div>
 
-        <!-- Deposit Panel -->
-        <div id="depositPanel" class="card" style="margin-bottom:22px;">
-          <h2 style="font-size:1.15rem;font-weight:800;">Deposit गर्नुहोस् (eSewa / Khalti)</h2>
-          <p style="font-size:0.86rem;color:var(--text-muted);margin-top:4px;">
-            भुक्तानी माध्यम रोज्नुहोस्, रकम भर्नुहोस्, र अनिवार्य रूपमा Transaction Code राख्नुहोस्।
-          </p>
+        <div id="depositBox" class="card" style="margin-bottom:18px;">
+          <h2 style="font-size:1.1rem;font-weight:900;">Deposit (eSewa / Khalti)</h2>
 
-          <div class="method-selector">
-            <button type="button" id="chooseEsewaBtn" class="method-option active-esewa">
-              eSewa
-            </button>
-            <button type="button" id="chooseKhaltiBtn" class="method-option">
-              Khalti
-            </button>
+          <div class="method-row">
+            <button type="button" id="payMethodEsewa" class="method-btn active">eSewa</button>
+            <button type="button" id="payMethodKhalti" class="method-btn">Khalti</button>
           </div>
 
-          <!-- eSewa Box: Large prominent number + Copy button directly underneath -->
-          <div id="esewaDetailsBox" class="esewa-number-box">
-            <div class="esewa-caption">eSewa मा रकम पठाउन यो नम्बर प्रयोग गर्नुहोस्:</div>
-            <div id="esewaTargetNumber" class="esewa-big-number">9747904676</div>
-            <button type="button" id="copyEsewaBtn" class="copy-btn">
-              नम्बर कपी गर्नुहोस् (Copy)
-            </button>
+          <div class="pay-number-card">
+            <div id="payNumberCaption" style="font-size:0.84rem;color:#fca5a5;font-weight:700;">
+              Send payment to eSewa Number:
+            </div>
+            <div id="payTargetNumber" class="pay-big-num">9747904676</div>
+            <button type="button" id="copyPayNumberBtn" class="copy-pill-btn">Copy Number</button>
           </div>
 
-          <!-- Khalti Box -->
-          <div id="khaltiDetailsBox" class="esewa-number-box hidden" style="border-color:#a855f7;">
-            <div class="esewa-caption" style="color:#d8b4fe;">Khalti भुक्तानी विवरण:</div>
-            <div style="font-size:1.35rem;font-weight:800;margin-bottom:6px;">9747904676</div>
-            <div style="font-size:0.84rem;color:#cbd5e1;">
-              Khalti बाट भुक्तानी गरेपछि प्राप्त Transaction Code तल भर्नुहोस्।
+          <form id="depositReqForm">
+            <div class="field">
+              <label for="depAmount">Amount (Rs.)</label>
+              <input type="number" id="depAmount" class="input" min="1" placeholder="e.g. 100" required />
             </div>
-          </div>
-
-          <form id="depositForm">
-            <div class="form-group">
-              <label class="form-label" for="depositSenderEmail">तपाईंको इमेल ठेगाना (Email Address)</label>
-              <input
-                type="email"
-                id="depositSenderEmail"
-                class="form-control"
-                required
-              />
+            <div class="field">
+              <label for="depTxCode">Transaction Code (Required)</label>
+              <input type="text" id="depTxCode" class="input" placeholder="Enter transaction code" required />
             </div>
-
-            <div class="form-group">
-              <label class="form-label" for="depositAmount">डिपोजिट रकम (Amount in Rs.)</label>
-              <input
-                type="number"
-                id="depositAmount"
-                class="form-control"
-                min="10"
-                placeholder="उदाहरण: 100"
-                required
-              />
-            </div>
-
-            <!-- Mandatory Transaction Code for BOTH eSewa and Khalti -->
-            <div class="form-group">
-              <label class="form-label" for="depositTxCode">
-                Transaction Code (अनिवार्य / Required)
-              </label>
-              <input
-                type="text"
-                id="depositTxCode"
-                class="form-control"
-                placeholder="eSewa वा Khalti को Transaction Code लेख्नुहोस्"
-                required
-              />
-            </div>
-
-            <button type="submit" class="btn-primary">Deposit रिक्वेस्ट पठाउनुहोस्</button>
+            <button type="submit" class="btn-red">Submit Deposit Request</button>
           </form>
         </div>
 
-        <!-- User Wallet Requests History -->
-        <h3 style="font-size:1.05rem;font-weight:800;margin-bottom:10px;">मेरा Deposit / Withdraw रिक्वेस्टहरू</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>प्रकार</th>
-                <th>माध्यम</th>
-                <th>रकम</th>
-                <th>Transaction Code / विवरण</th>
-                <th>स्थिति</th>
-              </tr>
-            </thead>
-            <tbody id="userRequestsBody"></tbody>
-          </table>
-        </div>
-      </section>
-            <!-- VIEW E: ADMIN REQUESTS (dattbhattram2@gmail.com ONLY) -->
-      <section id="view-admin-requests" class="app-view hidden">
-        <div class="section-banner">
-          <div>
-            <h1 class="section-title">एडमिन रिक्वेस्टेज (Deposit &amp; Withdraw Requests)</h1>
-            <p class="section-desc">खेलाडीहरूले पठाएका Deposit र Withdraw रिक्वेस्टहरू जाँच गरी Approve वा Reject गर्नुहोस्।</p>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>खेलाडी इमेल</th>
-                <th>प्रकार</th>
-                <th>माध्यम</th>
-                <th>रकम</th>
-                <th>Transaction Code / खाता</th>
-                <th>स्थिति</th>
-                <th>कारबाही</th>
-              </tr>
-            </thead>
-            <tbody id="adminRequestsBody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- VIEW F: ADMIN SET TOURNAMENT (dattbhattram2@gmail.com ONLY) -->
-      <section id="view-admin-tournament" class="app-view hidden">
-        <div class="section-banner">
-          <div>
-            <h1 class="section-title">सेट टुर्नामेन्ट (Set Tournament)</h1>
-            <p class="section-desc">नयाँ टुर्नामेन्टको गेम, समय, मिति, इन्ट्री शुल्क, पुरस्कार र अधिकतम खेलाडी संख्या सेट गर्नुहोस्।</p>
-          </div>
-        </div>
-
-        <div class="card" style="max-width:620px;">
-          <form id="setTournamentForm">
-            <div class="form-group">
-              <label class="form-label" for="tTitle">टुर्नामेन्टको नाम</label>
-              <input
-                type="text"
-                id="tTitle"
-                class="form-control"
-                placeholder="उदाहरण: Free Fire Solo Clash #12"
-                required
-              />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="tGame">गेम छान्नुहोस्</label>
-              <select id="tGame" class="form-control">
-                <option value="Minecraft">Minecraft</option>
-                <option value="Free Fire">Free Fire</option>
+        <div id="withdrawBox" class="card hidden" style="margin-bottom:18px;">
+          <h2 style="font-size:1.1rem;font-weight:900;margin-bottom:10px;">Withdraw (Rs.)</h2>
+          <form id="withdrawReqForm">
+            <div class="field">
+              <label for="wdMethod">Method</label>
+              <select id="wdMethod" class="input">
+                <option value="eSewa">eSewa</option>
+                <option value="Khalti">Khalti</option>
               </select>
             </div>
+            <div class="field">
+              <label for="wdAccount">Wallet Number / ID</label>
+              <input type="text" id="wdAccount" class="input" placeholder="98XXXXXXXX" required />
+            </div>
+            <div class="field">
+              <label for="wdAmount">Amount (Rs.)</label>
+              <input type="number" id="wdAmount" class="input" min="1" placeholder="Enter amount in Rs." required />
+            </div>
+            <button type="submit" class="btn-red">Submit Withdraw Request</button>
+          </form>
+        </div>
 
+        <h3 style="font-size:1rem;font-weight:800;margin-bottom:10px;">Your Deposit &amp; Withdraw Requests</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Method</th>
+                <th>Amount (Rs.)</th>
+                <th>Code / Account</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="myWalletRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ADMIN REQUESTS PAGE -->
+      <section id="page-admin-requests" class="page-view hidden">
+        <div class="banner">
+          <div>
+            <h1>Admin — Deposit &amp; Withdraw Requests</h1>
+            <p>Approve or reject player wallet requests.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Player Email</th>
+                <th>Type</th>
+                <th>Method</th>
+                <th>Amount (Rs.)</th>
+                <th>Code / Account</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminReqRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ADMIN CREATE TOURNAMENT PAGE -->
+      <section id="page-admin-create" class="page-view hidden">
+        <div class="banner">
+          <div>
+            <h1>Admin — Create Tournament</h1>
+            <p>Set game, duration/days, entry fee (Rs.), prize (Rs.), max players, and match group.</p>
+          </div>
+        </div>
+        <div class="card" style="max-width:600px;">
+          <form id="createTournamentForm">
+            <div class="field">
+              <label for="newTTitle">Tournament Title</label>
+              <input type="text" id="newTTitle" class="input" placeholder="e.g. Free Fire Firestorm Cup" required />
+            </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-              <div class="form-group">
-                <label class="form-label" for="tDate">मिति (Date)</label>
-                <input type="date" id="tDate" class="form-control" required />
+              <div class="field">
+                <label for="newTGame">Game</label>
+                <select id="newTGame" class="input">
+                  <option value="Free Fire">Free Fire</option>
+                  <option value="Minecraft">Minecraft</option>
+                </select>
               </div>
-              <div class="form-group">
-                <label class="form-label" for="tTime">समय (Time)</label>
-                <input type="time" id="tTime" class="form-control" required />
+              <div class="field">
+                <label for="newTStatus">Status</label>
+                <select id="newTStatus" class="input">
+                  <option value="Active">Active</option>
+                  <option value="Finished">Finished</option>
+                </select>
               </div>
             </div>
-
             <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
-              <div class="form-group">
-                <label class="form-label" for="tMaxPlayers">अधिकतम खेलाडी</label>
-                <input type="number" id="tMaxPlayers" class="form-control" min="2" value="48" required />
+              <div class="field">
+                <label for="newTDays">Duration (Days)</label>
+                <input type="number" id="newTDays" class="input" min="1" value="2" required />
               </div>
-              <div class="form-group">
-                <label class="form-label" for="tFee">इन्ट्री शुल्क (Rs.)</label>
-                <input type="number" id="tFee" class="form-control" min="0" value="50" required />
+              <div class="field">
+                <label for="newTFee">Entry Fee (Rs.)</label>
+                <input type="number" id="newTFee" class="input" min="0" value="50" required />
               </div>
-              <div class="form-group">
-                <label class="form-label" for="tPrize">पुरस्कार (Prize)</label>
-                <input type="text" id="tPrize" class="form-control" value="Rs. 1,500" required />
+              <div class="field">
+                <label for="newTMax">Max Players</label>
+                <input type="number" id="newTMax" class="input" min="2" value="48" required />
               </div>
             </div>
-
-            <button type="submit" class="btn-primary">टुर्नामेन्ट पब्लिस गर्नुहोस् (Publish Tournament)</button>
+            <div class="field">
+              <label for="newTPrize">Winning Prize (Rs.)</label>
+              <input type="text" id="newTPrize" class="input" value="Rs. 2,500" required />
+            </div>
+            <div class="field">
+              <label for="newTGroup">Match Group Link / Info (Shown after payment)</label>
+              <input type="text" id="newTGroup" class="input" placeholder="e.g. https://chat.whatsapp.com/..." required />
+            </div>
+            <button type="submit" class="btn-red">Publish Tournament</button>
           </form>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- ==================== 3. DRAGGABLE FLOATING SUPPORT BUTTON & MODAL ==================== -->
-  <button
-    type="button"
-    id="floatingSupportBtn"
-    class="floating-support-btn"
-    title="सार्न वा क्लिक गर्न मिल्ने सपोर्ट बटन"
-  >
-    सपोर्ट (Support)
-  </button>
+  <!-- SUPPORT FLOATING BUTTON & MODAL -->
+  <button type="button" id="supportBtn" class="floating-support">Support</button>
 
-  <div id="supportModal" class="modal-backdrop hidden">
-    <div class="modal-card">
+  <div id="supportModal" class="modal-bg hidden">
+    <div class="modal-box">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-        <h2 style="font-size:1.15rem;font-weight:800;">सपोर्ट सम्पर्क (Support)</h2>
-        <button type="button" id="closeSupportModalBtn" style="font-size:1.25rem;padding:2px 8px;">✕</button>
+        <h2 style="font-size:1.05rem;font-weight:900;">Support</h2>
+        <button type="button" id="closeSupportBtn" style="font-size:1.2rem;padding:2px 8px;">✕</button>
       </div>
-      <p style="font-size:0.88rem;color:var(--text-muted);">
-        तपाईंलाई कुनै समस्या वा सहयोग चाहिएमा तलका माध्यमबाट सिधै सम्पर्क गर्न सक्नुहुन्छ:
-      </p>
-
-      <!-- Direct WhatsApp Chat Link -->
-      <a
-        id="whatsappSupportLink"
-        href="https://wa.me/9779747904676"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="support-link-card"
-      >
-        <div style="font-weight:800;color:#4ade80;">WhatsApp च्याट खोल्नुहोस्</div>
-        <div style="font-size:0.84rem;color:#cbd5e1;margin-top:2px;">
-          सिधै WhatsApp मा च्याट गर्न यहाँ क्लिक गर्नुहोस् (+977 9747904676)
-        </div>
+      <p style="font-size:0.84rem;color:var(--text-muted);">Contact support directly:</p>
+      <a href="https://wa.me/9779747904676" target="_blank" rel="noopener noreferrer" class="support-item">
+        <div style="font-weight:800;color:#86efac;">WhatsApp Support</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);">+977 9747904676</div>
       </a>
-
-      <!-- Direct Email Link -->
-      <a
-        id="emailSupportLink"
-        href="mailto:dattbhattram2@gmail.com?subject=ArenaX%20Esports%20Support"
-        class="support-link-card"
-      >
-        <div style="font-weight:800;color:#60a5fa;">इमेल पठाउनुहोस् (Email Support)</div>
-        <div style="font-size:0.84rem;color:#cbd5e1;margin-top:2px;">
-          dattbhattram2@gmail.com
-        </div>
+      <a href="mailto:dattbhattram2@gmail.com?subject=FireArena%20Support" class="support-item">
+        <div style="font-weight:800;color:#fca5a5;">Email Support</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);">dattbhattram2@gmail.com</div>
       </a>
     </div>
   </div>
     <script>
     (function () {
       const ADMIN_EMAIL = "dattbhattram2@gmail.com";
-      const ESEWA_NUMBER = "9747904676";
-      const WHATSAPP_URL = "https://wa.me/9779747904676";
-      const STORAGE_KEY = "arenax_esports_state_v1";
+      const PAY_NUMBER = "9747904676";
+      const STORAGE_KEY = "firearena_esports_v3";
 
-      const defaultState = {
-        currentUser: null, // { email, role }
-        activeView: "tournaments",
-        gameFilter: "ALL",
-        depositMethod: "eSewa",
-        profiles: {
+      const initialData = {
+        currentUserEmail: null,
+        authMode: "login",
+        page: "home",
+        selectedGame: "Minecraft",
+        selectedStatus: "Active",
+        payMethod: "eSewa",
+        walletPanel: "deposit",
+        users: {
           [ADMIN_EMAIL]: {
-            minecraftName: "AdminMaster",
-            gameUid: "ADMIN-001"
+            name: "Admin",
+            email: ADMIN_EMAIL,
+            password: "admin",
+            minecraftId: "AdminFire",
+            freeFireId: "999888777"
           }
         },
-        wallets: {
+        balances: {
           [ADMIN_EMAIL]: 500
         },
         tournaments: [
           {
-            id: "t-101",
-            title: "Free Fire Squad Championship",
-            game: "Free Fire",
-            date: "2026-05-15",
-            time: "19:30",
-            maxPlayers: 48,
-            joinedCount: 24,
-            entryFee: 50,
-            prize: "Rs. 2,000",
-            joinedEmails: []
+            id: "mc-1",
+            title: "Minecraft BedWars Rush",
+            game: "Minecraft",
+            status: "Active",
+            days: 3,
+            entryFee: 40,
+            prize: "Rs. 1,500",
+            maxPlayers: 32,
+            joined: [],
+            groupLink: "https://chat.whatsapp.com/MCBedWarsGroup"
           },
           {
-            id: "t-102",
-            title: "Minecraft BedWars Duo Showdown",
+            id: "mc-old",
+            title: "Minecraft SkyWars Open",
             game: "Minecraft",
-            date: "2026-05-16",
-            time: "17:00",
-            maxPlayers: 32,
-            joinedCount: 14,
+            status: "Finished",
+            days: 2,
+            entryFee: 20,
+            prize: "Rs. 800",
+            maxPlayers: 24,
+            joined: [],
+            groupLink: "https://chat.whatsapp.com/MCSkyWarsGroup"
+          },
+          {
+            id: "ff-1",
+            title: "Free Fire Inferno Squad",
+            game: "Free Fire",
+            status: "Active",
+            days: 2,
+            entryFee: 50,
+            prize: "Rs. 2,500",
+            maxPlayers: 48,
+            joined: [],
+            groupLink: "https://chat.whatsapp.com/FFInfernoGroup"
+          },
+          {
+            id: "ff-old",
+            title: "Free Fire Clash Masters",
+            game: "Free Fire",
+            status: "Finished",
+            days: 1,
             entryFee: 30,
             prize: "Rs. 1,000",
-            joinedEmails: []
+            maxPlayers: 48,
+            joined: [],
+            groupLink: "https://chat.whatsapp.com/FFMastersGroup"
           }
         ],
-        requests: [
-          {
-            id: "req-1",
-            email: "shyam.player@gmail.com",
-            type: "Deposit",
-            method: "eSewa",
-            amount: 250,
-            codeOrAccount: "TXN-ESW-88421",
-            status: "Pending",
-            credited: false
-          }
-        ],
-        matchHistory: [
-          {
-            id: "mh-1",
-            email: "shyam.player@gmail.com",
-            tournament: "Free Fire Rush Cup",
-            game: "Free Fire",
-            dateTime: "2026-05-01 • 20:00",
-            detail: "Fee Rs. 50 / Rank #2",
-            status: "Won"
-          }
-        ]
+        requests: []
       };
 
-      function loadState() {
+      function loadStore() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return structuredClone(defaultState);
+          if (!raw) return structuredClone(initialData);
           const parsed = JSON.parse(raw);
           return {
-            ...structuredClone(defaultState),
+            ...structuredClone(initialData),
             ...parsed,
-            profiles: { ...defaultState.profiles, ...(parsed.profiles || {}) },
-            wallets: { ...defaultState.wallets, ...(parsed.wallets || {}) },
-            tournaments: Array.isArray(parsed.tournaments) ? parsed.tournaments : defaultState.tournaments,
-            requests: Array.isArray(parsed.requests) ? parsed.requests : defaultState.requests,
-            matchHistory: Array.isArray(parsed.matchHistory) ? parsed.matchHistory : defaultState.matchHistory
+            users: { ...initialData.users, ...(parsed.users || {}) },
+            balances: { ...initialData.balances, ...(parsed.balances || {}) }
           };
-        } catch (err) {
-          return structuredClone(defaultState);
+        } catch (e) {
+          return structuredClone(initialData);
         }
       }
 
-      let state = loadState();
+      let db = loadStore();
 
-      function saveState() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      function saveStore() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
       }
 
-      function showToast(message) {
-        const container = document.getElementById("toastContainer");
+      function toast(msg) {
+        const wrap = document.getElementById("toastWrap");
         const el = document.createElement("div");
         el.className = "toast";
-        el.textContent = message;
-        container.appendChild(el);
-        setTimeout(() => {
-          el.remove();
-        }, 3200);
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
       }
 
       function isAdmin() {
         return Boolean(
-          state.currentUser &&
-          state.currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()
+          db.currentUserEmail &&
+          db.currentUserEmail.toLowerCase() === ADMIN_EMAIL.toLowerCase()
         );
       }
 
-      function ensureUserAccount(email) {
-        if (!state.profiles[email]) {
-          state.profiles[email] = { minecraftName: "", gameUid: "" };
-        }
-        if (typeof state.wallets[email] !== "number") {
-          state.wallets[email] = 0;
-        }
+      function getCurrentUser() {
+        return db.currentUserEmail ? db.users[db.currentUserEmail] : null;
       }
 
-      // DOM References
-      const authSection = document.getElementById("authSection");
-      const appShell = document.getElementById("appShell");
+      function getBalance(email) {
+        return typeof db.balances[email] === "number" ? db.balances[email] : 0;
+      }
+
+      const modeLoginBtn = document.getElementById("modeLoginBtn");
+      const modeRegisterBtn = document.getElementById("modeRegisterBtn");
       const loginForm = document.getElementById("loginForm");
-      const loginEmailInput = document.getElementById("loginEmail");
-      const loginPasswordInput = document.getElementById("loginPassword");
-      const fillAdminBtn = document.getElementById("fillAdminBtn");
+      const registerForm = document.getElementById("registerForm");
 
-      const threeDotBtn = document.getElementById("threeDotBtn");
-      const closeDrawerBtn = document.getElementById("closeDrawerBtn");
-      const drawerBackdrop = document.getElementById("drawerBackdrop");
-      const sidebarDrawer = document.getElementById("sidebarDrawer");
-      const topProfileBtn = document.getElementById("topProfileBtn");
-      const logoutBtn = document.getElementById("logoutBtn");
+      function setAuthMode(mode) {
+        db.authMode = mode;
+        saveStore();
+        const isLogin = mode === "login";
+        modeLoginBtn.classList.toggle("active", isLogin);
+        modeRegisterBtn.classList.toggle("active", !isLogin);
+        loginForm.classList.toggle("hidden", !isLogin);
+        registerForm.classList.toggle("hidden", isLogin);
+      }
 
-      const roleBadge = document.getElementById("roleBadge");
-      const sidebarUserEmail = document.getElementById("sidebarUserEmail");
-      const adminNavGroup = document.getElementById("adminNavGroup");
-      const pendingReqBadge = document.getElementById("pendingReqBadge");
+      modeLoginBtn.addEventListener("click", () => setAuthMode("login"));
+      modeRegisterBtn.addEventListener("click", () => setAuthMode("register"));
 
-      // Auth Handlers
-      fillAdminBtn.addEventListener("click", () => {
-        loginEmailInput.value = ADMIN_EMAIL;
-        loginPasswordInput.value = "admin123";
-        showToast("Admin इमेल भरियो: " + ADMIN_EMAIL);
+      registerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("regName").value.trim();
+        const email = document.getElementById("regEmail").value.trim().toLowerCase();
+        const password = document.getElementById("regPassword").value;
+        const minecraftId = document.getElementById("regMinecraftId").value.trim();
+        const freeFireId = document.getElementById("regFreeFireId").value.trim();
+
+        if (!name || !email || !password) return;
+
+        if (db.users[email]) {
+          toast("This email is already registered. Please Login.");
+          setAuthMode("login");
+          document.getElementById("loginEmail").value = email;
+          return;
+        }
+
+        db.users[email] = { name, email, password, minecraftId, freeFireId };
+        if (typeof db.balances[email] !== "number") {
+          db.balances[email] = 0;
+        }
+        db.currentUserEmail = email;
+        db.page = "home";
+        saveStore();
+        registerForm.reset();
+        render();
+        toast("Registered and logged in!");
       });
 
       loginForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const email = loginEmailInput.value.trim().toLowerCase();
-        if (!email) return;
+        const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+        const password = document.getElementById("loginPassword").value;
 
-        ensureUserAccount(email);
-        const role = email === ADMIN_EMAIL.toLowerCase() ? "Admin" : "User";
-        state.currentUser = { email, role };
-        state.activeView = "tournaments";
-        saveState();
-        renderAll();
-        showToast(role === "Admin" ? "एडमिन लगइन सफल भयो।" : "साइन इन सफल भयो!");
+        const user = db.users[email];
+        if (!user || user.password !== password) {
+          toast("Invalid Email ID or Password.");
+          return;
+        }
+
+        db.currentUserEmail = email;
+        db.page = "home";
+        saveStore();
+        loginForm.reset();
+        render();
+        toast("Logged in!");
       });
 
-      logoutBtn.addEventListener("click", () => {
-        closeSidebar();
-        state.currentUser = null;
-        state.activeView = "tournaments";
-        saveState();
-        renderAll();
-        showToast("लगआउट भयो।");
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        closeDrawer();
+        db.currentUserEmail = null;
+        db.page = "home";
+        saveStore();
+        render();
+        toast("Logged out.");
       });
+            const drawer = document.getElementById("drawer");
+      const drawerBackdrop = document.getElementById("drawerBackdrop");
 
-      // Sidebar Drawer Handlers
-      function openSidebar() {
+      function openDrawer() {
+        drawer.classList.add("open");
         drawerBackdrop.classList.remove("hidden");
-        sidebarDrawer.classList.add("open");
       }
 
-      function closeSidebar() {
-        sidebarDrawer.classList.remove("open");
+      function closeDrawer() {
+        drawer.classList.remove("open");
         drawerBackdrop.classList.add("hidden");
       }
 
-      threeDotBtn.addEventListener("click", openSidebar);
-      closeDrawerBtn.addEventListener("click", closeSidebar);
-      drawerBackdrop.addEventListener("click", closeSidebar);
+      document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+      document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+      drawerBackdrop.addEventListener("click", closeDrawer);
 
-      // Top Shining Blue Profile Button
-      topProfileBtn.addEventListener("click", () => {
-        if (!state.currentUser) return;
-        state.activeView = "profile";
-        saveState();
-        renderAll();
-      });
-
-      // Navigation Items
-      document.querySelectorAll(".nav-item").forEach((btn) => {
+      document.querySelectorAll(".drawer-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const targetView = btn.getAttribute("data-view");
-          if ((targetView === "admin-requests" || targetView === "admin-tournament") && !isAdmin()) {
-            showToast("यो सुविधा Admin का लागि मात्र हो।");
+          const page = btn.getAttribute("data-page");
+          if ((page === "admin-requests" || page === "admin-create") && !isAdmin()) {
+            toast("Admin access only.");
             return;
           }
-          state.activeView = targetView;
-          saveState();
-          closeSidebar();
-          renderAll();
+          db.page = page;
+          saveStore();
+          closeDrawer();
+          render();
         });
       });
 
-      // Game Filter Tabs
-      document.querySelectorAll(".tab-btn").forEach((tab) => {
-        tab.addEventListener("click", () => {
-          state.gameFilter = tab.getAttribute("data-game-filter");
-          saveState();
-          renderTournaments();
-        });
+      document.getElementById("topWalletChip").addEventListener("click", () => {
+        db.page = "wallet";
+        saveStore();
+        render();
       });
 
-      // Profile Form (Self-save Minecraft Name & Game UID)
-      document.getElementById("profileForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        if (!state.currentUser) return;
-        const email = state.currentUser.email;
-        const mcName = document.getElementById("minecraftNameInput").value.trim();
-        const uid = document.getElementById("gameUidInput").value.trim();
-
-        state.profiles[email] = {
-          minecraftName: mcName,
-          gameUid: uid
-        };
-        saveState();
-        showToast("प्रोफाइल (Minecraft Name र Game UID) सेभ भयो।");
+      document.getElementById("homeGoMinecraft").addEventListener("click", () => {
+        db.selectedGame = "Minecraft";
+        db.selectedStatus = "Active";
+        db.page = "tournaments";
+        saveStore();
+        render();
       });
 
-      // Wallet Deposit Method Toggle (eSewa vs Khalti)
-      const chooseEsewaBtn = document.getElementById("chooseEsewaBtn");
-      const chooseKhaltiBtn = document.getElementById("chooseKhaltiBtn");
-      const esewaDetailsBox = document.getElementById("esewaDetailsBox");
-      const khaltiDetailsBox = document.getElementById("khaltiDetailsBox");
+      document.getElementById("homeGoFreeFire").addEventListener("click", () => {
+        db.selectedGame = "Free Fire";
+        db.selectedStatus = "Active";
+        db.page = "tournaments";
+        saveStore();
+        render();
+      });
 
-      function setDepositMethod(method) {
-        state.depositMethod = method;
-        saveState();
-        if (method === "eSewa") {
-          chooseEsewaBtn.classList.add("active-esewa");
-          chooseKhaltiBtn.classList.remove("active-khalti");
-          esewaDetailsBox.classList.remove("hidden");
-          khaltiDetailsBox.classList.add("hidden");
-        } else {
-          chooseKhaltiBtn.classList.add("active-khalti");
-          chooseEsewaBtn.classList.remove("active-esewa");
-          khaltiDetailsBox.classList.remove("hidden");
-          esewaDetailsBox.classList.add("hidden");
+      document.getElementById("tabGameMinecraft").addEventListener("click", () => {
+        db.selectedGame = "Minecraft";
+        saveStore();
+        renderTournaments();
+      });
+
+      document.getElementById("tabGameFreeFire").addEventListener("click", () => {
+        db.selectedGame = "Free Fire";
+        saveStore();
+        renderTournaments();
+      });
+
+      document.getElementById("tabStatusActive").addEventListener("click", () => {
+        db.selectedStatus = "Active";
+        saveStore();
+        renderTournaments();
+      });
+
+      document.getElementById("tabStatusFinished").addEventListener("click", () => {
+        db.selectedStatus = "Finished";
+        saveStore();
+        renderTournaments();
+      });
+
+      window.joinTournamentGroup = function (tId) {
+        const user = getCurrentUser();
+        if (!user) return;
+        const t = db.tournaments.find((item) => item.id === tId);
+        if (!t) return;
+
+        if (t.status !== "Active") {
+          toast("This tournament is already finished.");
+          return;
         }
+        if (t.joined.includes(user.email)) {
+          toast("You are already in this tournament group.");
+          return;
+        }
+        if (t.joined.length >= t.maxPlayers) {
+          toast("Tournament slots are full.");
+          return;
+        }
+        const bal = getBalance(user.email);
+        if (bal < t.entryFee) {
+          toast("Insufficient balance. Please Deposit first.");
+          return;
+        }
+
+        db.balances[user.email] = bal - t.entryFee;
+        t.joined.push(user.email);
+        saveStore();
+        render();
+        toast("Payment done! Added to tournament group.");
+      };
+
+      document.getElementById("profileSaveForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const user = getCurrentUser();
+        if (!user) return;
+        user.name = document.getElementById("profName").value.trim();
+        user.minecraftId = document.getElementById("profMcId").value.trim();
+        user.freeFireId = document.getElementById("profFfId").value.trim();
+        saveStore();
+        render();
+        toast("Profile saved.");
+      });
+
+      function setWalletPanel(panelName) {
+        db.walletPanel = panelName;
+        saveStore();
+        document.getElementById("depositBox").classList.toggle("hidden", panelName !== "deposit");
+        document.getElementById("withdrawBox").classList.toggle("hidden", panelName !== "withdraw");
       }
 
-      chooseEsewaBtn.addEventListener("click", () => setDepositMethod("eSewa"));
-      chooseKhaltiBtn.addEventListener("click", () => setDepositMethod("Khalti"));
+      document.getElementById("openDepositBtn").addEventListener("click", () => setWalletPanel("deposit"));
+      document.getElementById("openWithdrawBtn").addEventListener("click", () => setWalletPanel("withdraw"));
 
-      // "+" button in Wallet focuses / opens deposit form
-      document.getElementById("walletPlusBtn").addEventListener("click", () => {
-        const panel = document.getElementById("depositPanel");
-        panel.classList.remove("hidden");
-        panel.scrollIntoView({ behavior: "smooth", block: "start" });
-        document.getElementById("depositAmount").focus();
-      });
+      function setPayMethod(method) {
+        db.payMethod = method;
+        saveStore();
+        document.getElementById("payMethodEsewa").classList.toggle("active", method === "eSewa");
+        document.getElementById("payMethodKhalti").classList.toggle("active", method === "Khalti");
+        document.getElementById("payNumberCaption").textContent =
+          method === "eSewa" ? "Send payment to eSewa Number:" : "Send payment to Khalti Number:";
+        document.getElementById("payTargetNumber").textContent = PAY_NUMBER;
+      }
 
-      // Copy eSewa Number Button
-      document.getElementById("copyEsewaBtn").addEventListener("click", async () => {
+      document.getElementById("payMethodEsewa").addEventListener("click", () => setPayMethod("eSewa"));
+      document.getElementById("payMethodKhalti").addEventListener("click", () => setPayMethod("Khalti"));
+
+      document.getElementById("copyPayNumberBtn").addEventListener("click", async () => {
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(ESEWA_NUMBER);
+            await navigator.clipboard.writeText(PAY_NUMBER);
           } else {
             const temp = document.createElement("input");
-            temp.value = ESEWA_NUMBER;
+            temp.value = PAY_NUMBER;
             document.body.appendChild(temp);
             temp.select();
             document.execCommand("copy");
             temp.remove();
           }
-          showToast("eSewa नम्बर कपी भयो: " + ESEWA_NUMBER);
+          toast("Copied: " + PAY_NUMBER);
         } catch (err) {
-          showToast("नम्बर: " + ESEWA_NUMBER);
+          toast("Number: " + PAY_NUMBER);
         }
       });
 
-      // Deposit Form Submission
-      document.getElementById("depositForm").addEventListener("submit", (e) => {
+      document.getElementById("depositReqForm").addEventListener("submit", (e) => {
         e.preventDefault();
-        if (!state.currentUser) return;
+        const user = getCurrentUser();
+        if (!user) return;
+        const amount = Number(document.getElementById("depAmount").value);
+        const code = document.getElementById("depTxCode").value.trim();
+        if (!amount || amount <= 0 || !code) return;
 
-        const senderEmail = document.getElementById("depositSenderEmail").value.trim() || state.currentUser.email;
-        const amount = Number(document.getElementById("depositAmount").value);
-        const txCode = document.getElementById("depositTxCode").value.trim();
-
-        if (!amount || amount <= 0) {
-          showToast("कृपया मान्य रकम भर्नुहोस्।");
-          return;
-        }
-        if (!txCode) {
-          showToast("Transaction Code अनिवार्य छ।");
-          return;
-        }
-
-        state.requests.unshift({
-          id: "req-" + Date.now(),
-          email: senderEmail,
+        db.requests.unshift({
+          id: "r-" + Date.now(),
+          email: user.email,
           type: "Deposit",
-          method: state.depositMethod,
+          method: db.payMethod,
           amount,
-          codeOrAccount: txCode,
+          detail: code,
           status: "Pending",
           credited: false
         });
-
-        document.getElementById("depositAmount").value = "";
-        document.getElementById("depositTxCode").value = "";
-        saveState();
-        renderAll();
-        showToast(state.depositMethod + " Deposit रिक्वेस्ट पठाइयो। Admin स्वीकृतिको प्रतीक्षामा छ।");
+        document.getElementById("depAmount").value = "";
+        document.getElementById("depTxCode").value = "";
+        saveStore();
+        render();
+        toast("Deposit request submitted.");
       });
 
-      // Withdraw Form Submission
-      document.getElementById("withdrawForm").addEventListener("submit", (e) => {
+      document.getElementById("withdrawReqForm").addEventListener("submit", (e) => {
         e.preventDefault();
-        if (!state.currentUser) return;
-        const email = state.currentUser.email;
-        ensureUserAccount(email);
+        const user = getCurrentUser();
+        if (!user) return;
+        const method = document.getElementById("wdMethod").value;
+        const account = document.getElementById("wdAccount").value.trim();
+        const amount = Number(document.getElementById("wdAmount").value);
+        const bal = getBalance(user.email);
 
-        const method = document.getElementById("withdrawMethod").value;
-        const account = document.getElementById("withdrawAccount").value.trim();
-        const amount = Number(document.getElementById("withdrawAmount").value);
-
-        if (!account || !amount || amount <= 0) {
-          showToast("कृपया खाता र मान्य रकम भर्नुहोस्।");
-          return;
-        }
-        if (state.wallets[email] < amount) {
-          showToast("वालेटमा पर्याप्त ब्यालेन्स छैन।");
+        if (!account || !amount || amount <= 0) return;
+        if (bal < amount) {
+          toast("Not enough balance in wallet.");
           return;
         }
 
-        state.wallets[email] -= amount;
-        state.requests.unshift({
-          id: "req-" + Date.now(),
-          email,
+        db.balances[user.email] = bal - amount;
+        db.requests.unshift({
+          id: "r-" + Date.now(),
+          email: user.email,
           type: "Withdraw",
           method,
           amount,
-          codeOrAccount: account,
+          detail: account,
           status: "Pending",
           credited: false
         });
-
-        document.getElementById("withdrawAccount").value = "";
-        document.getElementById("withdrawAmount").value = "";
-        saveState();
-        renderAll();
-        showToast("Withdraw रिक्वेस्ट पठाइयो।");
+        document.getElementById("wdAccount").value = "";
+        document.getElementById("wdAmount").value = "";
+        saveStore();
+        render();
+        toast("Withdraw request submitted.");
       });
-
-      // Admin Set Tournament Form
-      document.getElementById("setTournamentForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        if (!isAdmin()) {
-          showToast("Admin अनुमति आवश्यक छ।");
-          return;
-        }
-
-        const title = document.getElementById("tTitle").value.trim();
-        const game = document.getElementById("tGame").value;
-        const date = document.getElementById("tDate").value;
-        const time = document.getElementById("tTime").value;
-        const maxPlayers = Number(document.getElementById("tMaxPlayers").value);
-        const entryFee = Number(document.getElementById("tFee").value);
-        const prize = document.getElementById("tPrize").value.trim();
-
-        state.tournaments.unshift({
-          id: "t-" + Date.now(),
-          title,
-          game,
-          date,
-          time,
-          maxPlayers,
-          joinedCount: 0,
-          entryFee,
-          prize,
-          joinedEmails: []
-        });
-
-        e.target.reset();
-        document.getElementById("tMaxPlayers").value = "48";
-        document.getElementById("tFee").value = "50";
-        document.getElementById("tPrize").value = "Rs. 1,500";
-        state.activeView = "tournaments";
-        saveState();
-        renderAll();
-        showToast("नयाँ टुर्नामेन्ट सेट गरियो।");
-      });
-                // Join Tournament Action
-      window.joinTournament = function (tournamentId) {
-        if (!state.currentUser) return;
-        const email = state.currentUser.email;
-        ensureUserAccount(email);
-
-        const t = state.tournaments.find((item) => item.id === tournamentId);
-        if (!t) return;
-
-        if (t.joinedEmails.includes(email)) {
-          showToast("तपाईं यो टुर्नामेन्टमा पहिले नै दर्ता हुनुहुन्छ।");
-          return;
-        }
-        if (t.joinedCount >= t.maxPlayers) {
-          showToast("यो टुर्नामेन्टमा खेलाडी सिट भरिसकेको छ।");
-          return;
-        }
-        if (state.wallets[email] < t.entryFee) {
-          showToast("इन्ट्री शुल्कका लागि वालेट ब्यालेन्स अपुग छ। कृपया Deposit गर्नुहोस्।");
-          return;
-        }
-
-        state.wallets[email] -= t.entryFee;
-        t.joinedCount += 1;
-        t.joinedEmails.push(email);
-
-        state.matchHistory.unshift({
-          id: "mh-" + Date.now(),
-          email,
-          tournament: t.title,
-          game: t.game,
-          dateTime: `${t.date} • ${t.time}`,
-          detail: `Fee Rs. ${t.entryFee} / Prize ${t.prize}`,
-          status: "Pending"
-        });
-
-        saveState();
-        renderAll();
-        showToast(t.title + " मा सफलतापूर्वक सहभागिता जनाइयो!");
-      };
-
-      // Admin Approve / Reject Request
-      window.handleAdminRequest = function (requestId, decision) {
+            window.decideRequest = function (reqId, status) {
         if (!isAdmin()) return;
-        const req = state.requests.find((r) => r.id === requestId);
-        if (!req) return;
+        const req = db.requests.find((item) => item.id === reqId);
+        if (!req || req.status !== "Pending") return;
 
-        ensureUserAccount(req.email);
-
-        if (decision === "Approved") {
+        if (status === "Approved") {
           req.status = "Approved";
           if (req.type === "Deposit" && !req.credited) {
-            state.wallets[req.email] += Number(req.amount);
+            db.balances[req.email] = getBalance(req.email) + Number(req.amount);
             req.credited = true;
           }
-        } else if (decision === "Rejected") {
-          if (req.type === "Withdraw" && req.status === "Pending") {
-            state.wallets[req.email] += Number(req.amount);
+        } else if (status === "Rejected") {
+          if (req.type === "Withdraw") {
+            db.balances[req.email] = getBalance(req.email) + Number(req.amount);
           }
           req.status = "Rejected";
         }
-
-        saveState();
-        renderAll();
-        showToast(`रिक्वेस्ट ${decision} गरियो।`);
+        saveStore();
+        render();
+        toast("Request " + status);
       };
 
-      // Render Functions
-      function renderTournaments() {
-        document.querySelectorAll(".tab-btn").forEach((btn) => {
-          btn.classList.toggle("active", btn.getAttribute("data-game-filter") === state.gameFilter);
+      document.getElementById("createTournamentForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!isAdmin()) return;
+
+        db.tournaments.unshift({
+          id: "t-" + Date.now(),
+          title: document.getElementById("newTTitle").value.trim(),
+          game: document.getElementById("newTGame").value,
+          status: document.getElementById("newTStatus").value,
+          days: Number(document.getElementById("newTDays").value),
+          entryFee: Number(document.getElementById("newTFee").value),
+          prize: document.getElementById("newTPrize").value.trim(),
+          maxPlayers: Number(document.getElementById("newTMax").value),
+          joined: [],
+          groupLink: document.getElementById("newTGroup").value.trim()
         });
 
-        const grid = document.getElementById("tournamentsGrid");
-        const list = state.tournaments.filter((t) =>
-          state.gameFilter === "ALL" ? true : t.game === state.gameFilter
+        e.target.reset();
+        db.selectedGame = db.tournaments[0].game;
+        db.selectedStatus = db.tournaments[0].status;
+        db.page = "tournaments";
+        saveStore();
+        render();
+        toast("Tournament published.");
+      });
+
+      function renderTournaments() {
+        document.getElementById("tabGameMinecraft").classList.toggle("active", db.selectedGame === "Minecraft");
+        document.getElementById("tabGameFreeFire").classList.toggle("active", db.selectedGame === "Free Fire");
+        document.getElementById("tabStatusActive").classList.toggle("active", db.selectedStatus === "Active");
+        document.getElementById("tabStatusFinished").classList.toggle("active", db.selectedStatus === "Finished");
+
+        const grid = document.getElementById("tournamentListGrid");
+        const items = db.tournaments.filter(
+          (t) => t.game === db.selectedGame && t.status === db.selectedStatus
         );
 
-        if (list.length === 0) {
-          grid.innerHTML = `<div class="card">हाल यो श्रेणीमा कुनै टुर्नामेन्ट छैन।</div>`;
+        if (items.length === 0) {
+          grid.innerHTML = `<div class="card">No ${db.selectedStatus.toLowerCase()} ${db.selectedGame} tournaments.</div>`;
           return;
         }
 
-        const currentEmail = state.currentUser ? state.currentUser.email : "";
+        const email = db.currentUserEmail || "";
 
-        grid.innerHTML = list
+        grid.innerHTML = items
           .map((t) => {
-            const alreadyJoined = t.joinedEmails.includes(currentEmail);
-            const isFull = t.joinedCount >= t.maxPlayers;
-            let btnLabel = `Join (Rs. ${t.entryFee})`;
-            let disabledAttr = "";
+            const isMember = t.joined.includes(email);
+            const isFull = t.joined.length >= t.maxPlayers;
 
-            if (alreadyJoined) {
-              btnLabel = "Joined ✓";
-              disabledAttr = "disabled style='opacity:0.7;cursor:default;'";
+            const groupSection = isMember
+              ? `
+                <div class="group-box">
+                  <div style="font-weight:800;margin-bottom:3px;">Joined — Tournament Group</div>
+                  <div style="word-break:break-all;">${t.groupLink}</div>
+                </div>
+              `
+              : `<div style="font-size:0.78rem;color:var(--text-muted);">Pay entry fee (Rs. ${t.entryFee}) to join the tournament group.</div>`;
+
+            let actionBtn = "";
+            if (t.status === "Finished") {
+              actionBtn = `<button type="button" class="btn-dark" disabled style="opacity:0.65;cursor:default;">Finished</button>`;
+            } else if (isMember) {
+              actionBtn = `<button type="button" class="btn-dark" disabled style="opacity:0.85;cursor:default;">In Group ✓</button>`;
             } else if (isFull) {
-              btnLabel = "Full";
-              disabledAttr = "disabled style='opacity:0.6;cursor:not-allowed;'";
+              actionBtn = `<button type="button" class="btn-dark" disabled style="opacity:0.65;cursor:not-allowed;">Full</button>`;
+            } else {
+              actionBtn = `<button type="button" class="btn-red" onclick="joinTournamentGroup('${t.id}')">Pay &amp; Join Group (Rs. ${t.entryFee})</button>`;
             }
 
             return `
-              <article class="card tournament-card">
+              <article class="card t-card">
                 <div>
-                  <div class="t-header">
-                    <span class="game-tag">${t.game}</span>
-                    <span class="prize-text">Prize: ${t.prize}</span>
+                  <div class="t-top">
+                    <span class="${t.status === "Active" ? "tag-red" : "tag-done"}">${t.game} • ${t.status}</span>
+                    <span class="prize-label">Prize: ${t.prize}</span>
                   </div>
-                  <h3 style="font-size:1.12rem;font-weight:800;margin-top:10px;">${t.title}</h3>
+                  <h3 style="font-size:1.05rem;font-weight:900;margin-top:10px;">${t.title}</h3>
                 </div>
 
-                <div class="meta-list">
-                  <div><strong>मिति:</strong> ${t.date}</div>
-                  <div><strong>समय:</strong> ${t.time}</div>
-                  <div><strong>खेलाडी:</strong> ${t.joinedCount} / ${t.maxPlayers}</div>
-                  <div><strong>इन्ट्री:</strong> Rs. ${t.entryFee}</div>
+                <div class="info-grid">
+                  <div><strong>Duration:</strong> ${t.days} Days</div>
+                  <div><strong>Entry Fee:</strong> Rs. ${t.entryFee}</div>
+                  <div><strong>Players:</strong> ${t.joined.length} / ${t.maxPlayers}</div>
+                  <div><strong>Status:</strong> ${t.status}</div>
                 </div>
 
-                <button
-                  type="button"
-                  class="btn-primary"
-                  onclick="joinTournament('${t.id}')"
-                  ${disabledAttr}
-                >
-                  ${btnLabel}
-                </button>
+                ${groupSection}
+                ${actionBtn}
               </article>
             `;
           })
           .join("");
       }
 
-      function renderMatchHistory() {
-        const tbody = document.getElementById("matchHistoryBody");
-        const email = state.currentUser ? state.currentUser.email : "";
-        const rows = isAdmin()
-          ? state.matchHistory
-          : state.matchHistory.filter((m) => m.email === email);
-
-        if (rows.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">कुनै म्याच हिस्ट्री भेटिएन।</td></tr>`;
-          return;
-        }
-
-        tbody.innerHTML = rows
-          .map((m) => {
-            const badgeClass =
-              m.status === "Won"
-                ? "status-won"
-                : m.status === "Lost"
-                ? "status-lost"
-                : "status-pending";
-            return `
-              <tr>
-                <td><strong>${m.tournament}</strong><div style="font-size:0.78rem;color:var(--text-muted);">${m.email}</div></td>
-                <td>${m.game}</td>
-                <td>${m.dateTime}</td>
-                <td>${m.detail}</td>
-                <td><span class="status-badge ${badgeClass}">${m.status}</span></td>
-              </tr>
-            `;
-          })
-          .join("");
-      }
-
-      function renderProfile() {
-        if (!state.currentUser) return;
-        const email = state.currentUser.email;
-        ensureUserAccount(email);
-        const prof = state.profiles[email];
-
-        document.getElementById("profileEmail").value = email;
-        document.getElementById("minecraftNameInput").value = prof.minecraftName || "";
-        document.getElementById("gameUidInput").value = prof.gameUid || "";
-      }
-
       function renderWallet() {
-        if (!state.currentUser) return;
-        const email = state.currentUser.email;
-        ensureUserAccount(email);
-        const bal = state.wallets[email];
+        const email = db.currentUserEmail;
+        if (!email) return;
+        const bal = getBalance(email);
 
-        document.getElementById("walletBalanceDisplay").textContent = `Rs. ${bal}`;
-        document.getElementById("bannerBalance").textContent = `Rs. ${bal}`;
-        document.getElementById("depositSenderEmail").value = email;
-        document.getElementById("esewaTargetNumber").textContent = ESEWA_NUMBER;
-        setDepositMethod(state.depositMethod);
+        const approvedDep = db.requests
+          .filter((r) => r.email === email && r.type === "Deposit" && r.status === "Approved")
+          .reduce((acc, r) => acc + Number(r.amount), 0);
 
-        const tbody = document.getElementById("userRequestsBody");
-        const myReqs = state.requests.filter((r) => r.email === email);
+        const totalWd = db.requests
+          .filter((r) => r.email === email && r.type === "Withdraw" && r.status !== "Rejected")
+          .reduce((acc, r) => acc + Number(r.amount), 0);
 
-        if (myReqs.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">अहिलेसम्म कुनै रिक्वेस्ट छैन।</td></tr>`;
+        document.getElementById("walletBalBig").textContent = `Rs. ${bal}`;
+        document.getElementById("sumDeposits").textContent = `Rs. ${approvedDep}`;
+        document.getElementById("sumWithdraws").textContent = `Rs. ${totalWd}`;
+        document.getElementById("sumBalance").textContent = `Rs. ${bal}`;
+        document.getElementById("topWalletChip").textContent = `Balance: Rs. ${bal}`;
+        document.getElementById("homeBalance").textContent = `Rs. ${bal}`;
+        document.getElementById("tournamentsBalance").textContent = `Balance: Rs. ${bal}`;
+
+        setWalletPanel(db.walletPanel);
+        setPayMethod(db.payMethod);
+
+        const tbody = document.getElementById("myWalletRows");
+        const mine = db.requests.filter((r) => r.email === email);
+        if (mine.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">No wallet requests yet.</td></tr>`;
           return;
         }
 
-        tbody.innerHTML = myReqs
+        tbody.innerHTML = mine
           .map((r) => {
-            const cls =
-              r.status === "Approved"
-                ? "status-approved"
-                : r.status === "Rejected"
-                ? "status-rejected"
-                : "status-pending";
+            const stClass =
+              r.status === "Approved" ? "st-approved" : r.status === "Rejected" ? "st-rejected" : "st-pending";
             return `
               <tr>
                 <td><strong>${r.type}</strong></td>
                 <td>${r.method}</td>
                 <td>Rs. ${r.amount}</td>
-                <td><code>${r.codeOrAccount}</code></td>
-                <td><span class="status-badge ${cls}">${r.status}</span></td>
+                <td><code>${r.detail}</code></td>
+                <td><span class="status-pill ${stClass}">${r.status}</span></td>
               </tr>
             `;
           })
@@ -1879,189 +1712,159 @@
       }
 
       function renderAdminRequests() {
-        const pendingCount = state.requests.filter((r) => r.status === "Pending").length;
-        pendingReqBadge.textContent = String(pendingCount);
+        const pending = db.requests.filter((r) => r.status === "Pending").length;
+        document.getElementById("pendingBadge").textContent = String(pending);
 
-        const tbody = document.getElementById("adminRequestsBody");
-        if (state.requests.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">कुनै रिक्वेस्ट आएको छैन।</td></tr>`;
+        const tbody = document.getElementById("adminReqRows");
+        if (db.requests.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">No requests found.</td></tr>`;
           return;
         }
 
-        tbody.innerHTML = state.requests
+        tbody.innerHTML = db.requests
           .map((r) => {
-            const cls =
-              r.status === "Approved"
-                ? "status-approved"
-                : r.status === "Rejected"
-                ? "status-rejected"
-                : "status-pending";
-
-            const actionHtml =
+            const stClass =
+              r.status === "Approved" ? "st-approved" : r.status === "Rejected" ? "st-rejected" : "st-pending";
+            const actions =
               r.status === "Pending"
                 ? `
-                  <div class="action-row">
-                    <button type="button" class="btn-approve" onclick="handleAdminRequest('${r.id}', 'Approved')">Approve</button>
-                    <button type="button" class="btn-reject" onclick="handleAdminRequest('${r.id}', 'Rejected')">Reject</button>
-                  </div>
+                  <button type="button" class="btn-sm-approve" onclick="decideRequest('${r.id}', 'Approved')">Approve</button>
+                  <button type="button" class="btn-sm-reject" onclick="decideRequest('${r.id}', 'Rejected')">Reject</button>
                 `
-                : `<span style="font-size:0.8rem;color:var(--text-muted);">सम्पन्न</span>`;
-
+                : `<span style="color:var(--text-muted);font-size:0.78rem;">Done</span>`;
             return `
               <tr>
                 <td>${r.email}</td>
                 <td><strong>${r.type}</strong></td>
                 <td>${r.method}</td>
                 <td>Rs. ${r.amount}</td>
-                <td><code>${r.codeOrAccount}</code></td>
-                <td><span class="status-badge ${cls}">${r.status}</span></td>
-                <td>${actionHtml}</td>
+                <td><code>${r.detail}</code></td>
+                <td><span class="status-pill ${stClass}">${r.status}</span></td>
+                <td>${actions}</td>
               </tr>
             `;
           })
           .join("");
       }
 
-      function renderActiveView() {
-        const adminOnly = ["admin-requests", "admin-tournament"];
-        if (adminOnly.includes(state.activeView) && !isAdmin()) {
-          state.activeView = "tournaments";
-        }
+      function render() {
+        const authSection = document.getElementById("authSection");
+        const mainApp = document.getElementById("mainApp");
+        const user = getCurrentUser();
 
-        document.querySelectorAll(".app-view").forEach((sec) => {
-          sec.classList.add("hidden");
-        });
-
-        const currentSec = document.getElementById("view-" + state.activeView);
-        if (currentSec) {
-          currentSec.classList.remove("hidden");
-        }
-
-        document.querySelectorAll(".nav-item").forEach((nav) => {
-          nav.classList.toggle("active", nav.getAttribute("data-view") === state.activeView);
-        });
-      }
-
-      function renderAll() {
-        if (!state.currentUser) {
+        if (!user) {
           authSection.classList.remove("hidden");
-          appShell.classList.add("hidden");
+          mainApp.classList.add("hidden");
+          setAuthMode(db.authMode);
           return;
         }
 
         authSection.classList.add("hidden");
-        appShell.classList.remove("hidden");
+        mainApp.classList.remove("hidden");
 
-        const adminMode = isAdmin();
-        roleBadge.textContent = adminMode ? "Admin" : "User";
-        roleBadge.classList.toggle("admin", adminMode);
-        sidebarUserEmail.textContent = state.currentUser.email;
-        adminNavGroup.classList.toggle("hidden", !adminMode);
+        const admin = isAdmin();
+        document.getElementById("roleTag").textContent = admin ? "Admin" : "Player";
+        document.getElementById("drawerEmail").textContent = user.email;
+        document.getElementById("adminMenuBlock").classList.toggle("hidden", !admin);
+
+        document.getElementById("homePlayerName").textContent = user.name || "Player";
+        document.getElementById("homeMcId").textContent = user.minecraftId || "Not set";
+        document.getElementById("homeFfId").textContent = user.freeFireId || "Not set";
+
+        document.getElementById("profEmail").value = user.email;
+        document.getElementById("profName").value = user.name || "";
+        document.getElementById("profMcId").value = user.minecraftId || "";
+        document.getElementById("profFfId").value = user.freeFireId || "";
+
+        if ((db.page === "admin-requests" || db.page === "admin-create") && !admin) {
+          db.page = "home";
+        }
+
+        document.querySelectorAll(".page-view").forEach((sec) => sec.classList.add("hidden"));
+        const activeSec = document.getElementById("page-" + db.page);
+        if (activeSec) activeSec.classList.remove("hidden");
+
+        document.querySelectorAll(".drawer-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-page") === db.page);
+        });
 
         renderTournaments();
-        renderMatchHistory();
-        renderProfile();
         renderWallet();
         renderAdminRequests();
-        renderActiveView();
       }
 
-      // ==================== DRAGGABLE FLOATING SUPPORT BUTTON ====================
-      const supportBtn = document.getElementById("floatingSupportBtn");
+      const supportBtn = document.getElementById("supportBtn");
       const supportModal = document.getElementById("supportModal");
-      const closeSupportModalBtn = document.getElementById("closeSupportModalBtn");
 
-      document.getElementById("whatsappSupportLink").href = WHATSAPP_URL;
-      document.getElementById("emailSupportLink").href =
-        "mailto:" + ADMIN_EMAIL + "?subject=ArenaX%20Esports%20Support";
+      let dragging = false;
+      let moved = false;
+      let dx = 0;
+      let dy = 0;
 
-      let isDragging = false;
-      let wasDragged = false;
-      let offsetX = 0;
-      let offsetY = 0;
-
-      function startDrag(clientX, clientY) {
+      function beginMove(x, y) {
         const rect = supportBtn.getBoundingClientRect();
         supportBtn.style.left = rect.left + "px";
         supportBtn.style.top = rect.top + "px";
         supportBtn.style.right = "auto";
         supportBtn.style.bottom = "auto";
-        offsetX = clientX - rect.left;
-        offsetY = clientY - rect.top;
-        isDragging = true;
-        wasDragged = false;
+        dx = x - rect.left;
+        dy = y - rect.top;
+        dragging = true;
+        moved = false;
       }
 
-      function moveDrag(clientX, clientY) {
-        if (!isDragging) return;
-        wasDragged = true;
+      function stepMove(x, y) {
+        if (!dragging) return;
+        moved = true;
         const maxX = window.innerWidth - supportBtn.offsetWidth - 8;
         const maxY = window.innerHeight - supportBtn.offsetHeight - 8;
-        const nextX = Math.min(Math.max(8, clientX - offsetX), maxX);
-        const nextY = Math.min(Math.max(8, clientY - offsetY), maxY);
-        supportBtn.style.left = nextX + "px";
-        supportBtn.style.top = nextY + "px";
+        supportBtn.style.left = Math.min(Math.max(8, x - dx), maxX) + "px";
+        supportBtn.style.top = Math.min(Math.max(8, y - dy), maxY) + "px";
       }
 
-      function endDrag() {
-        isDragging = false;
+      function stopMove() {
+        dragging = false;
       }
 
       supportBtn.addEventListener("mousedown", (e) => {
-        if (e.button !== 0) return;
-        startDrag(e.clientX, e.clientY);
+        if (e.button === 0) beginMove(e.clientX, e.clientY);
       });
-
-      window.addEventListener("mousemove", (e) => {
-        moveDrag(e.clientX, e.clientY);
-      });
-
-      window.addEventListener("mouseup", endDrag);
+      window.addEventListener("mousemove", (e) => stepMove(e.clientX, e.clientY));
+      window.addEventListener("mouseup", stopMove);
 
       supportBtn.addEventListener(
         "touchstart",
         (e) => {
-          if (e.touches.length !== 1) return;
-          const t = e.touches[0];
-          startDrag(t.clientX, t.clientY);
+          if (e.touches.length === 1) beginMove(e.touches[0].clientX, e.touches[0].clientY);
         },
         { passive: true }
       );
-
       window.addEventListener(
         "touchmove",
         (e) => {
-          if (!isDragging || e.touches.length !== 1) return;
-          const t = e.touches[0];
-          moveDrag(t.clientX, t.clientY);
+          if (e.touches.length === 1) stepMove(e.touches[0].clientX, e.touches[0].clientY);
         },
         { passive: true }
       );
-
-      window.addEventListener("touchend", endDrag);
+      window.addEventListener("touchend", stopMove);
 
       supportBtn.addEventListener("click", () => {
-        if (wasDragged) {
-          wasDragged = false;
+        if (moved) {
+          moved = false;
           return;
         }
         supportModal.classList.remove("hidden");
       });
 
-      closeSupportModalBtn.addEventListener("click", () => {
+      document.getElementById("closeSupportBtn").addEventListener("click", () => {
         supportModal.classList.add("hidden");
       });
-
       supportModal.addEventListener("click", (e) => {
-        if (e.target === supportModal) {
-          supportModal.classList.add("hidden");
-        }
+        if (e.target === supportModal) supportModal.classList.add("hidden");
       });
 
-      // Initial Boot
-      renderAll();
+      render();
     })();
   </script>
 </body>
 </html>
-
