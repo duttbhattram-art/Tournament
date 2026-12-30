@@ -1,195 +1,333 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- FireArena Esports Platform - Extended Edition - Part 1/10 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FireArena Esports — Minecraft & Free Fire</title>
+  <title>FireArena Esports — Minecraft & Free Fire Tournament Hub</title>
   <style>
+    /* ==========================================================================
+       1. FIRE ARENA DESIGN TOKENS (RED & FIRE AESTHETIC)
+       ========================================================================== */
     :root {
-      --bg-main: #0c0506;
-      --bg-card: #19090b;
-      --bg-card-soft: #260d10;
-      --bg-input: #120608;
-      --text-main: #fff7f7;
-      --text-muted: #c9a3a6;
-      --fire-red: #dc2626;
-      --fire-bright: #ef4444;
-      --fire-orange: #f97316;
-      --fire-glow: rgba(239, 68, 68, 0.45);
-      --border-fire: #471419;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
+      --fa-bg-obsidian: #090304;
+      --fa-bg-void: #0f0507;
+      --fa-bg-surface: #18080a;
+      --fa-bg-surface-alt: #230b0e;
+      --fa-bg-elevated: #2e0e13;
+      --fa-bg-input: #110406;
+
+      --fa-text-primary: #fff8f8;
+      --fa-text-secondary: #e2b8bc;
+      --fa-text-muted: #b3888d;
+      --fa-text-accent: #fdba74;
+
+      --fa-fire-crimson: #b91c1c;
+      --fa-fire-red: #dc2626;
+      --fa-fire-bright: #ef4444;
+      --fa-fire-ember: #f97316;
+      --fa-fire-flame: #fb923c;
+      --fa-fire-spark: #fde047;
+
+      --fa-gold-light: #fef08a;
+      --fa-gold-mid: #eab308;
+      --fa-gold-dark: #854d0e;
+
+      --fa-border-subtle: #3d1116;
+      --fa-border-fire: #6b1820;
+      --fa-border-glow: rgba(239, 68, 68, 0.55);
+
+      --fa-success: #22c55e;
+      --fa-warning: #f59e0b;
+      --fa-danger: #ef4444;
+
+      --fa-radius-xs: 6px;
+      --fa-radius-sm: 10px;
+      --fa-radius-md: 14px;
+      --fa-radius-lg: 18px;
+      --fa-radius-xl: 24px;
+      --fa-radius-pill: 9999px;
+
+      --fa-shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.45);
+      --fa-shadow-md: 0 12px 28px rgba(0, 0, 0, 0.62);
+      --fa-shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.78);
+      --fa-shadow-fire: 0 0 24px rgba(239, 68, 68, 0.38);
+      --fa-shadow-gold: 0 12px 32px rgba(234, 179, 8, 0.24);
+
+      --fa-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --fa-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --fa-transition-fast: 0.14s ease;
+      --fa-transition-base: 0.22s ease;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    html, body {
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    html,
+    body {
       min-height: 100%;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(220, 38, 38, 0.2), transparent 40%),
-        radial-gradient(circle at 85% 85%, rgba(249, 115, 22, 0.14), transparent 45%),
-        var(--bg-main);
-      color: var(--text-main);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.5;
+      width: 100%;
+      background-color: var(--fa-bg-obsidian);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(220, 38, 38, 0.24), transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(249, 115, 22, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(153, 27, 27, 0.22), transparent 50%);
+      color: var(--fa-text-primary);
+      font-family: var(--fa-font-sans);
+      line-height: 1.55;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    button, input, select { font-family: inherit; color: inherit; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+    }
 
     button {
       cursor: pointer;
       border: none;
       background: transparent;
-      transition: transform 0.12s ease, filter 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+      transition:
+        transform var(--fa-transition-fast),
+        filter var(--fa-transition-base),
+        background-color var(--fa-transition-base),
+        border-color var(--fa-transition-base),
+        box-shadow var(--fa-transition-base);
     }
 
-    button:active { transform: scale(0.98); }
-    .hidden { display: none !important; }
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
 
-    .auth-screen {
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+
+    code,
+    pre {
+      font-family: var(--fa-font-mono);
+    }
+
+    .fa-hidden {
+      display: none !important;
+    }
+        /* ==========================================================================
+       2. AUTHENTICATION SCREEN & FORM CONTROLS
+       ========================================================================== */
+    .fa-auth-screen {
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .auth-box {
       width: 100%;
-      max-width: 440px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-fire);
-      border-radius: var(--radius-lg);
-      padding: 26px 22px;
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65), 0 0 30px rgba(220, 38, 38, 0.15);
-    }
-
-    .brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-
-    .fire-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: linear-gradient(145deg, #f97316, #dc2626 65%, #7f1d1d);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 22px var(--fire-glow);
+      padding: 24px 16px;
+    }
+
+    .fa-auth-card {
+      width: 100%;
+      max-width: 460px;
+      background: linear-gradient(180deg, rgba(32, 10, 14, 0.98), rgba(20, 7, 9, 0.99));
+      border: 1px solid var(--fa-border-subtle);
+      border-radius: var(--fa-radius-xl);
+      padding: 28px 24px;
+      box-shadow: var(--fa-shadow-lg), var(--fa-shadow-fire);
+    }
+
+    .fa-brand-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .fa-flame-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--fa-radius-md);
+      background: linear-gradient(145deg, var(--fa-fire-flame), var(--fa-fire-red) 58%, var(--fa-fire-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--fa-shadow-fire);
       flex-shrink: 0;
     }
 
-    .fire-logo svg { width: 26px; height: 26px; fill: #fff7ed; }
-    .brand-title { font-size: 1.4rem; font-weight: 900; letter-spacing: -0.02em; }
-    .brand-sub { font-size: 0.8rem; color: var(--text-muted); }
+    .fa-flame-logo svg {
+      width: 28px;
+      height: 28px;
+      fill: #fff7ed;
+    }
 
-    .auth-switch-bar {
+    .fa-brand-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .fa-brand-subtitle {
+      font-size: 0.84rem;
+      color: var(--fa-text-muted);
+      margin-top: 2px;
+    }
+
+    .fa-auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin: 16px 0 20px;
-      background: var(--bg-input);
+      margin: 18px 0 22px;
       padding: 6px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-fire);
+      border-radius: var(--fa-radius-md);
+      background: var(--fa-bg-input);
+      border: 1px solid var(--fa-border-subtle);
     }
 
-    .auth-mode-btn {
-      padding: 11px 12px;
-      border-radius: var(--radius-sm);
-      font-weight: 800;
+    .fa-auth-tab {
+      padding: 11px 14px;
+      border-radius: var(--fa-radius-sm);
       font-size: 0.95rem;
-      color: var(--text-muted);
+      font-weight: 800;
+      color: var(--fa-text-muted);
     }
 
-    .auth-mode-btn.active {
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
+    .fa-auth-tab.is-active {
+      background: linear-gradient(135deg, var(--fa-fire-bright), var(--fa-fire-crimson));
       color: #ffffff;
-      box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4);
+      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.42);
     }
 
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 0.85rem; font-weight: 700; color: #fecaca; margin-bottom: 5px; }
-    .optional-tag { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+    .fa-field {
+      margin-bottom: 15px;
+    }
 
-    .input {
+    .fa-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fecaca;
+      margin-bottom: 6px;
+    }
+
+    .fa-optional {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--fa-text-muted);
+    }
+
+    .fa-input,
+    .fa-select {
       width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border-fire);
-      border-radius: var(--radius-sm);
-      padding: 11px 13px;
+      background: var(--fa-bg-input);
+      border: 1px solid var(--fa-border-subtle);
+      border-radius: var(--fa-radius-sm);
+      padding: 11px 14px;
       font-size: 0.95rem;
       outline: none;
     }
 
-    .input:focus {
-      border-color: var(--fire-bright);
-      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+    .fa-input:focus,
+    .fa-select:focus {
+      border-color: var(--fa-fire-bright);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22);
     }
 
-    .forgot-row {
+    .fa-forgot-row {
       display: flex;
       justify-content: flex-end;
-      margin-bottom: 12px;
+      margin-top: -4px;
+      margin-bottom: 14px;
     }
 
-    .forgot-btn {
+    .fa-forgot-btn {
       font-size: 0.83rem;
       font-weight: 700;
-      color: #fdba74;
+      color: var(--fa-text-accent);
     }
 
-    .forgot-btn:hover { text-decoration: underline; }
+    .fa-forgot-btn:hover {
+      text-decoration: underline;
+    }
 
-    .btn-red {
+    .fa-btn-fire {
       width: 100%;
       padding: 12px 16px;
-      border-radius: var(--radius-sm);
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      border-radius: var(--fa-radius-sm);
+      background: linear-gradient(135deg, var(--fa-fire-bright), var(--fa-fire-crimson));
       color: #ffffff;
-      font-weight: 800;
       font-size: 0.96rem;
-      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.35);
+      font-weight: 800;
+      box-shadow: var(--fa-shadow-fire);
     }
 
-    .btn-red:hover { filter: brightness(1.08); }
+    .fa-btn-fire:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
 
-    .btn-dark {
+    .fa-btn-surface {
       width: 100%;
       padding: 11px 16px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-card-soft);
-      border: 1px solid var(--border-fire);
+      border-radius: var(--fa-radius-sm);
+      background: var(--fa-bg-surface-alt);
+      border: 1px solid var(--fa-border-subtle);
       color: #fee2e2;
-      font-weight: 700;
       font-size: 0.9rem;
+      font-weight: 700;
     }
 
-    .btn-dark:hover { border-color: var(--fire-bright); }
-        .topbar {
+    .fa-btn-surface:hover:not(:disabled) {
+      border-color: var(--fa-fire-bright);
+      background: var(--fa-bg-elevated);
+    }
+        /* ==========================================================================
+       3. TOPBAR, THREE-DOT DRAWER, GOLDEN CARD & ATM WALLET CARD
+       ========================================================================== */
+    .fa-topbar {
       position: sticky;
       top: 0;
       z-index: 40;
       height: 64px;
       padding: 0 14px;
-      background: rgba(16, 6, 8, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-fire);
+      background: rgba(15, 5, 7, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--fa-border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .fa-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-    .three-dot-btn {
+    .fa-three-dot-btn {
       width: 42px;
       height: 42px;
-      border-radius: 10px;
-      background: var(--bg-card-soft);
-      border: 1px solid var(--border-fire);
+      border-radius: var(--fa-radius-sm);
+      background: var(--fa-bg-surface-alt);
+      border: 1px solid var(--fa-border-subtle);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -197,456 +335,785 @@
       gap: 4px;
     }
 
-    .three-dot-btn:hover { border-color: var(--fire-bright); }
-    .three-dot-btn span { width: 5px; height: 5px; border-radius: 50%; background: #fca5a5; }
-    .topbar-title { font-weight: 900; font-size: 1.05rem; }
+    .fa-three-dot-btn:hover {
+      border-color: var(--fa-fire-bright);
+    }
 
-    .role-badge {
+    .fa-three-dot-btn span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #fca5a5;
+    }
+
+    .fa-topbar-title {
+      font-weight: 900;
+      font-size: 1.06rem;
+    }
+
+    .fa-role-badge {
       font-size: 0.72rem;
       font-weight: 800;
       padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(239, 68, 68, 0.2);
+      border-radius: var(--fa-radius-pill);
+      background: rgba(239, 68, 68, 0.22);
       color: #fca5a5;
       border: 1px solid rgba(239, 68, 68, 0.45);
       margin-left: 6px;
     }
 
-    .topbar-wallet-chip {
-      background: var(--bg-card-soft);
-      border: 1px solid var(--border-fire);
+    .fa-wallet-chip {
+      background: var(--fa-bg-surface-alt);
+      border: 1px solid var(--fa-border-subtle);
       padding: 7px 12px;
-      border-radius: 999px;
+      border-radius: var(--fa-radius-pill);
       font-size: 0.85rem;
       font-weight: 800;
-      color: #fdba74;
+      color: var(--fa-text-accent);
     }
 
-    .backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 60; }
-
-    .drawer {
+    .fa-backdrop {
       position: fixed;
-      top: 0; left: 0; bottom: 0;
-      width: 280px; max-width: 85vw;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 60;
+    }
+
+    .fa-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 280px;
+      max-width: 85vw;
       background: #140709;
-      border-right: 1px solid var(--border-fire);
+      border-right: 1px solid var(--fa-border-subtle);
       z-index: 70;
       padding: 18px 14px;
-      display: flex; flex-direction: column; gap: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       transform: translateX(-100%);
-      transition: transform 0.22s ease;
+      transition: transform var(--fa-transition-base);
       overflow-y: auto;
     }
 
-    .drawer.open { transform: translateX(0); }
-
-    .drawer-head {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 12px; margin-bottom: 8px;
-      border-bottom: 1px solid var(--border-fire);
+    .fa-drawer.is-open {
+      transform: translateX(0);
     }
 
-    .menu-label {
-      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--text-muted); padding: 8px 10px 4px;
+    .fa-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--fa-border-subtle);
     }
 
-    .drawer-btn {
-      width: 100%; text-align: left; padding: 11px 12px;
-      border-radius: var(--radius-sm); font-weight: 700; font-size: 0.92rem;
-      color: #f5d0d3; display: flex; align-items: center; justify-content: space-between;
+    .fa-menu-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fa-text-muted);
+      padding: 8px 10px 4px;
     }
 
-    .drawer-btn:hover { background: var(--bg-card-soft); color: #ffffff; }
+    .fa-drawer-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: var(--fa-radius-sm);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #f5d0d3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-    .drawer-btn.active {
+    .fa-drawer-btn:hover {
+      background: var(--fa-bg-surface-alt);
+      color: #ffffff;
+    }
+
+    .fa-drawer-btn.is-active {
       background: linear-gradient(135deg, rgba(239, 68, 68, 0.28), rgba(185, 28, 28, 0.2));
       border: 1px solid rgba(239, 68, 68, 0.55);
       color: #ffffff;
     }
 
-    .count-pill {
-      background: var(--fire-bright); color: #fff;
-      font-size: 0.72rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    .fa-count-pill {
+      background: var(--fa-fire-bright);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: var(--fa-radius-pill);
     }
 
-    .main { width: 100%; max-width: 1040px; margin: 0 auto; padding: 20px 14px 96px; }
-
-    .banner {
-      background: linear-gradient(135deg, rgba(220, 38, 38, 0.2), rgba(25, 9, 11, 0.95));
-      border: 1px solid var(--border-fire); border-radius: var(--radius-lg);
-      padding: 18px; margin-bottom: 18px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    .fa-golden-card {
+      background: linear-gradient(135deg, #422006 0%, #854d0e 42%, #ca8a04 78%, #fef08a 100%);
+      color: #1c1003;
+      border-radius: var(--fa-radius-lg);
+      padding: 18px;
+      box-shadow: var(--fa-shadow-gold);
+      border: 1px solid rgba(254, 240, 138, 0.65);
+      min-width: 245px;
     }
 
-    .banner h1 { font-size: 1.3rem; font-weight: 900; }
-    .banner p { font-size: 0.88rem; color: var(--text-muted); margin-top: 2px; }
-
-    .card {
-      background: var(--bg-card); border: 1px solid var(--border-fire);
-      border-radius: var(--radius-lg); padding: 18px;
+    .fa-atm-card {
+      background: linear-gradient(145deg, #2a0a0e 0%, #450a0a 52%, #190507 100%);
+      border: 1.5px solid var(--fa-fire-bright);
+      border-radius: var(--fa-radius-lg);
+      padding: 18px;
+      box-shadow: var(--fa-shadow-md), var(--fa-shadow-fire);
     }
 
-    .game-choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
-
-    .game-choice-btn {
-      background: var(--bg-card); border: 2px solid var(--border-fire);
-      border-radius: var(--radius-lg); padding: 18px 14px; text-align: left;
+    .fa-atm-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(254, 202, 202, 0.18);
     }
 
-    .game-choice-btn.active {
-      border-color: var(--fire-bright);
-      background: linear-gradient(145deg, rgba(239, 68, 68, 0.2), var(--bg-card-soft));
-      box-shadow: 0 0 22px rgba(239, 68, 68, 0.22);
+    .fa-atm-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+        /* ==========================================================================
+       4. MAIN CONTAINER, GAME SHOWCASE CARDS, TABLES & SUPPORT
+       ========================================================================== */
+    .fa-main {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 14px 96px;
     }
 
-    .sub-tabs { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
-
-    .sub-tab {
-      padding: 9px 16px; border-radius: 999px; background: var(--bg-card);
-      border: 1px solid var(--border-fire); font-weight: 800; font-size: 0.88rem; color: var(--text-muted);
+    .fa-banner {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.22), rgba(24, 8, 10, 0.96));
+      border: 1px solid var(--fa-border-subtle);
+      border-radius: var(--fa-radius-lg);
+      padding: 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--fa-shadow-md);
     }
 
-    .sub-tab.active { background: var(--fire-bright); border-color: var(--fire-bright); color: #ffffff; }
-
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
-    .t-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-    .t-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-
-    .tag-red {
-      font-size: 0.74rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
-      background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4);
+    .fa-banner h1 {
+      font-size: 1.32rem;
+      font-weight: 900;
     }
 
-    .tag-done {
-      font-size: 0.74rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
-      background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35);
+    .fa-banner p {
+      font-size: 0.88rem;
+      color: var(--fa-text-muted);
+      margin-top: 2px;
     }
 
-    .prize-label { font-weight: 900; color: #fdba74; font-size: 0.92rem; }
-
-    .info-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      background: var(--bg-input); border: 1px solid rgba(71, 20, 25, 0.75);
-      border-radius: var(--radius-sm); padding: 11px; font-size: 0.84rem;
+    .fa-card {
+      background: var(--fa-bg-surface);
+      border: 1px solid var(--fa-border-subtle);
+      border-radius: var(--fa-radius-lg);
+      padding: 18px;
+      box-shadow: var(--fa-shadow-sm);
     }
 
-    .group-box {
-      background: rgba(34, 197, 94, 0.09); border: 1px solid rgba(34, 197, 94, 0.4);
-      border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.83rem; color: #dcfce7;
+    .fa-game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
     }
 
-    .wallet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin-bottom: 18px; }
-    .balance-big { font-size: 2rem; font-weight: 900; color: #ffffff; margin-top: 6px; }
-    .wallet-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
-    .method-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 14px; }
-
-    .method-btn {
-      padding: 12px; border-radius: var(--radius-sm); background: var(--bg-input);
-      border: 2px solid var(--border-fire); font-weight: 800; font-size: 0.95rem;
+    .fa-game-card {
+      background: var(--fa-bg-surface);
+      border: 2px solid var(--fa-border-subtle);
+      border-radius: var(--fa-radius-lg);
+      overflow: hidden;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
     }
 
-    .method-btn.active {
-      border-color: var(--fire-orange); background: rgba(249, 115, 22, 0.14); color: #fed7aa;
+    .fa-game-card.is-active,
+    .fa-game-card:hover {
+      border-color: var(--fa-fire-bright);
+      box-shadow: var(--fa-shadow-fire);
     }
 
-    .pay-number-card {
-      background: #140507; border: 1.5px solid var(--fire-bright);
-      border-radius: var(--radius-md); padding: 16px 12px; text-align: center; margin-bottom: 14px;
+    .fa-game-art {
+      height: 120px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    .pay-big-num {
-      font-size: clamp(1.6rem, 6vw, 2.35rem); font-weight: 900;
-      letter-spacing: 0.05em; color: #ffffff; user-select: all; margin: 6px 0 10px;
+    .fa-art-ff {
+      background: linear-gradient(135deg, #7f1d1d 0%, #dc2626 55%, #f97316 100%);
     }
 
-    .copy-pill-btn {
-      padding: 8px 16px; border-radius: var(--radius-sm);
-      background: linear-gradient(135deg, #ef4444, #b91c1c); color: #ffffff;
-      font-weight: 800; font-size: 0.86rem;
+    .fa-art-mc {
+      background: linear-gradient(135deg, #14532d 0%, #15803d 55%, #b91c1c 100%);
     }
 
-    .table-wrap {
-      width: 100%; overflow-x: auto; background: var(--bg-card);
-      border: 1px solid var(--border-fire); border-radius: var(--radius-lg);
+    .fa-sub-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
     }
 
-    table { width: 100%; border-collapse: collapse; min-width: 600px; }
-    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(71, 20, 25, 0.65); font-size: 0.86rem; }
-    th { background: #220b0e; color: #fecaca; font-weight: 800; }
+    .fa-sub-tab {
+      padding: 9px 16px;
+      border-radius: var(--fa-radius-pill);
+      background: var(--fa-bg-surface);
+      border: 1px solid var(--fa-border-subtle);
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--fa-text-muted);
+    }
 
-    .status-pill { padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; display: inline-block; }
-    .st-pending { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
-    .st-approved { background: rgba(34, 197, 94, 0.18); color: #86efac; }
-    .st-rejected { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+    .fa-sub-tab.is-active {
+      background: var(--fa-fire-bright);
+      border-color: var(--fa-fire-bright);
+      color: #ffffff;
+    }
 
-    .btn-sm-approve { padding: 6px 10px; border-radius: 6px; background: #16a34a; color: #fff; font-weight: 700; font-size: 0.78rem; margin-right: 6px; }
-    .btn-sm-reject { padding: 6px 10px; border-radius: 6px; background: #dc2626; color: #fff; font-weight: 700; font-size: 0.78rem; }
+    .fa-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
 
-    .floating-support {
-      position: fixed; right: 18px; bottom: 20px; z-index: 80;
-      padding: 11px 16px; border-radius: 999px;
-      background: linear-gradient(135deg, #f97316, #dc2626); color: #ffffff;
-      font-weight: 800; font-size: 0.88rem;
+    .fa-t-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .fa-t-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fa-tag-red {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: var(--fa-radius-pill);
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .fa-tag-done {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: var(--fa-radius-pill);
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .fa-prize-label {
+      font-weight: 900;
+      color: var(--fa-text-accent);
+      font-size: 0.92rem;
+    }
+
+    .fa-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--fa-bg-input);
+      border: 1px solid rgba(71, 20, 25, 0.75);
+      border-radius: var(--fa-radius-sm);
+      padding: 11px;
+      font-size: 0.84rem;
+    }
+
+    .fa-group-box {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.42);
+      border-radius: var(--fa-radius-sm);
+      padding: 10px 12px;
+      font-size: 0.83rem;
+      color: #dcfce7;
+    }
+
+    .fa-wallet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .fa-method-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+
+    .fa-method-btn {
+      padding: 12px;
+      border-radius: var(--fa-radius-sm);
+      background: var(--fa-bg-input);
+      border: 2px solid var(--fa-border-subtle);
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .fa-method-btn.is-active {
+      border-color: var(--fa-fire-ember);
+      background: rgba(249, 115, 22, 0.15);
+      color: #fed7aa;
+    }
+
+    .fa-pay-card {
+      background: #140507;
+      border: 1.5px solid var(--fa-fire-bright);
+      border-radius: var(--fa-radius-md);
+      padding: 16px 12px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .fa-pay-num {
+      font-size: clamp(1.6rem, 6vw, 2.35rem);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+      user-select: all;
+      margin: 6px 0 10px;
+    }
+
+    .fa-copy-btn {
+      padding: 8px 16px;
+      border-radius: var(--fa-radius-sm);
+      background: linear-gradient(135deg, var(--fa-fire-bright), var(--fa-fire-crimson));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .fa-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--fa-bg-surface);
+      border: 1px solid var(--fa-border-subtle);
+      border-radius: var(--fa-radius-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(71, 20, 25, 0.65);
+      font-size: 0.86rem;
+    }
+
+    th {
+      background: #220b0e;
+      color: #fecaca;
+      font-weight: 800;
+    }
+
+    .fa-status {
+      padding: 3px 9px;
+      border-radius: var(--fa-radius-pill);
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: inline-block;
+    }
+
+    .fa-st-pending { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .fa-st-approved { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+    .fa-st-rejected { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+
+    .fa-btn-approve {
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: #16a34a;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      margin-right: 6px;
+    }
+
+    .fa-btn-reject {
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: #dc2626;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .fa-floating-support {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 80;
+      padding: 11px 16px;
+      border-radius: var(--fa-radius-pill);
+      background: linear-gradient(135deg, var(--fa-fire-ember), var(--fa-fire-red));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.88rem;
       box-shadow: 0 10px 26px rgba(220, 38, 38, 0.45);
       border: 1px solid rgba(254, 215, 170, 0.45);
-      touch-action: none; user-select: none; cursor: grab;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
     }
 
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75);
-      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 90;
+    .fa-modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
     }
 
-    .modal-box {
-      width: 100%; max-width: 390px; background: var(--bg-card);
-      border: 1px solid var(--border-fire); border-radius: var(--radius-lg); padding: 20px;
+    .fa-modal-box {
+      width: 100%;
+      max-width: 390px;
+      background: var(--fa-bg-surface);
+      border: 1px solid var(--fa-border-subtle);
+      border-radius: var(--fa-radius-lg);
+      padding: 20px;
     }
 
-    .support-item {
-      display: block; text-decoration: none; background: var(--bg-input);
-      border: 1px solid var(--border-fire); border-radius: var(--radius-md); padding: 12px; margin-top: 10px;
+    .fa-support-item {
+      display: block;
+      background: var(--fa-bg-input);
+      border: 1px solid var(--fa-border-subtle);
+      border-radius: var(--fa-radius-md);
+      padding: 12px;
+      margin-top: 10px;
     }
 
-    .support-item:hover { border-color: var(--fire-bright); }
-
-    .toasts {
-      position: fixed; top: 74px; right: 14px; z-index: 100;
-      display: flex; flex-direction: column; gap: 8px; max-width: 320px;
+    .fa-support-item:hover {
+      border-color: var(--fa-fire-bright);
     }
 
-    .toast {
-      background: #24090c; border: 1px solid var(--fire-bright); color: #fff;
-      padding: 10px 14px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 700;
+    .fa-toasts {
+      position: fixed;
+      top: 74px;
+      right: 14px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 320px;
+    }
+
+    .fa-toast {
+      background: #24090c;
+      border: 1px solid var(--fa-fire-bright);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: var(--fa-radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
     }
   </style>
 </head>
 <body>
-  <div id="toastWrap" class="toasts" aria-live="polite"></div>
+  <div id="toastWrap" class="fa-toasts" aria-live="polite"></div>
 
-  <section id="authSection" class="auth-screen">
-    <div class="auth-box">
-      <div class="brand-row">
-        <div class="fire-logo" aria-hidden="true">
+  <!-- AUTHENTICATION SECTION -->
+  <section id="authSection" class="fa-auth-screen">
+    <div class="fa-auth-card">
+      <div class="fa-brand-header">
+        <div class="fa-flame-logo" aria-hidden="true">
           <svg viewBox="0 0 24 24">
             <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
           </svg>
         </div>
         <div>
-          <div class="brand-title">FireArena</div>
-          <div class="brand-sub">Minecraft &amp; Free Fire Tournaments</div>
+          <div class="fa-brand-title">FireArena</div>
+          <div class="fa-brand-subtitle">Minecraft &amp; Free Fire Tournaments</div>
         </div>
       </div>
 
-      <div class="auth-switch-bar">
-        <button type="button" id="modeLoginBtn" class="auth-mode-btn active">Login</button>
-        <button type="button" id="modeRegisterBtn" class="auth-mode-btn">Register</button>
+      <div class="fa-auth-tabs">
+        <button type="button" id="modeLoginBtn" class="fa-auth-tab is-active">Login</button>
+        <button type="button" id="modeRegisterBtn" class="fa-auth-tab">Register</button>
       </div>
 
       <form id="loginForm">
-        <div class="field">
-          <label for="loginEmail">Email ID</label>
-          <input type="email" id="loginEmail" class="input" placeholder="Enter your registered email" required />
+        <div class="fa-field">
+          <label for="loginEmail" class="fa-label">Email ID</label>
+          <input type="email" id="loginEmail" class="fa-input" placeholder="Enter your registered email" required />
         </div>
-        <div class="field">
-          <label for="loginPassword">Password</label>
-          <input type="password" id="loginPassword" class="input" placeholder="Enter your password" required />
+        <div class="fa-field">
+          <label for="loginPassword" class="fa-label">Password</label>
+          <input type="password" id="loginPassword" class="fa-input" placeholder="Enter your password" required />
         </div>
-        <div class="forgot-row">
-          <button type="button" id="forgotPasswordBtn" class="forgot-btn">Forgot Password?</button>
+        <div class="fa-forgot-row">
+          <button type="button" id="forgotPasswordBtn" class="fa-forgot-btn">Forgot Password?</button>
         </div>
-        <button type="submit" class="btn-red">Login</button>
+        <button type="submit" class="fa-btn-fire">Login</button>
       </form>
 
-      <form id="registerForm" class="hidden">
-        <div class="field">
-          <label for="regName">Name</label>
-          <input type="text" id="regName" class="input" placeholder="Your full name" required />
+      <form id="registerForm" class="fa-hidden">
+        <div class="fa-field">
+          <label for="regName" class="fa-label">Name</label>
+          <input type="text" id="regName" class="fa-input" placeholder="Your full name" required />
         </div>
-        <div class="field">
-          <label for="regEmail">Email ID</label>
-          <input type="email" id="regEmail" class="input" placeholder="you@example.com" required />
+        <div class="fa-field">
+          <label for="regEmail" class="fa-label">Email ID</label>
+          <input type="email" id="regEmail" class="fa-input" placeholder="you@example.com" required />
         </div>
-        <div class="field">
-          <label for="regPassword">Password</label>
-          <input type="password" id="regPassword" class="input" placeholder="Create password" required />
+        <div class="fa-field">
+          <label for="regPassword" class="fa-label">Password</label>
+          <input type="password" id="regPassword" class="fa-input" placeholder="Create password" required />
         </div>
-        <div class="field">
-          <label for="regMinecraftId">Minecraft ID <span class="optional-tag">(Optional - leave blank if none)</span></label>
-          <input type="text" id="regMinecraftId" class="input" placeholder="e.g. SteveBlaze99" />
+        <div class="fa-field">
+          <label for="regMinecraftId" class="fa-label">
+            Minecraft ID <span class="fa-optional">(Optional - leave blank if none)</span>
+          </label>
+          <input type="text" id="regMinecraftId" class="fa-input" placeholder="Leave blank until you have one" />
         </div>
-        <div class="field">
-          <label for="regFreeFireId">Free Fire UID <span class="optional-tag">(Optional - leave blank if none)</span></label>
-          <input type="text" id="regFreeFireId" class="input" placeholder="e.g. 1234567890" />
+        <div class="fa-field">
+          <label for="regFreeFireId" class="fa-label">
+            Free Fire UID <span class="fa-optional">(Optional - leave blank if none)</span>
+          </label>
+          <input type="text" id="regFreeFireId" class="fa-input" placeholder="Leave blank until you have one" />
         </div>
-        <button type="submit" class="btn-red">Register</button>
+        <button type="submit" class="fa-btn-fire">Register</button>
       </form>
     </div>
   </section>
 
-  <div id="mainApp" class="hidden">
-    <header class="topbar">
-      <div class="topbar-left">
-        <button type="button" id="openDrawerBtn" class="three-dot-btn" aria-label="Open menu">
+  <!-- MAIN APPLICATION -->
+  <div id="mainApp" class="fa-hidden">
+    <header class="fa-topbar">
+      <div class="fa-topbar-left">
+        <button type="button" id="openDrawerBtn" class="fa-three-dot-btn" aria-label="Open menu">
           <span></span><span></span><span></span>
         </button>
-        <div class="fire-logo" style="width:34px;height:34px;border-radius:10px;" aria-hidden="true">
+        <div class="fa-flame-logo" style="width:34px;height:34px;border-radius:10px;" aria-hidden="true">
           <svg viewBox="0 0 24 24" style="width:19px;height:19px;">
             <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
           </svg>
         </div>
         <div>
-          <span class="topbar-title">FireArena</span>
-          <span id="roleTag" class="role-badge">Player</span>
+          <span class="fa-topbar-title">FireArena</span>
+          <span id="roleTag" class="fa-role-badge">Player</span>
         </div>
       </div>
 
-      <button type="button" id="topWalletChip" class="topbar-wallet-chip">Balance: Rs. 0</button>
+      <button type="button" id="topWalletChip" class="fa-wallet-chip">Balance: Rs. 0</button>
     </header>
 
-    <div id="drawerBackdrop" class="backdrop hidden"></div>
-    <aside id="drawer" class="drawer" aria-label="Navigation Menu">
-      <div class="drawer-head">
+    <div id="drawerBackdrop" class="fa-backdrop fa-hidden"></div>
+    <aside id="drawer" class="fa-drawer" aria-label="Navigation Menu">
+      <div class="fa-drawer-head">
         <div>
           <div style="font-weight:900;font-size:0.98rem;">Menu</div>
-          <div id="drawerEmail" style="font-size:0.75rem;color:var(--text-muted);word-break:break-all;"></div>
+          <div id="drawerEmail" style="font-size:0.75rem;color:var(--fa-text-muted);word-break:break-all;"></div>
         </div>
         <button type="button" id="closeDrawerBtn" style="font-size:1.2rem;padding:4px 8px;">✕</button>
       </div>
 
-      <div class="menu-label">Main</div>
-      <button type="button" class="drawer-btn active" data-page="home">Home</button>
-      <button type="button" class="drawer-btn" data-page="tournaments">Tournaments</button>
-      <button type="button" class="drawer-btn" data-page="profile">Profile</button>
-      <button type="button" class="drawer-btn" data-page="wallet">Wallet</button>
+      <div class="fa-menu-label">Main</div>
+      <button type="button" class="fa-drawer-btn is-active" data-page="home">Home</button>
+      <button type="button" class="fa-drawer-btn" data-page="tournaments">Tournaments</button>
+      <button type="button" class="fa-drawer-btn" data-page="profile">Profile</button>
+      <button type="button" class="fa-drawer-btn" data-page="wallet">Wallet</button>
 
-      <div id="adminMenuBlock" class="hidden">
-        <div class="menu-label">Admin</div>
-        <button type="button" class="drawer-btn" data-page="admin-requests">
+      <div id="adminMenuBlock" class="fa-hidden">
+        <div class="fa-menu-label">Admin</div>
+        <button type="button" class="fa-drawer-btn" data-page="admin-requests">
           <span>Requests</span>
-          <span id="pendingBadge" class="count-pill">0</span>
+          <span id="pendingBadge" class="fa-count-pill">0</span>
         </button>
-        <button type="button" class="drawer-btn" data-page="admin-create">Create Tournament</button>
+        <button type="button" class="fa-drawer-btn" data-page="admin-create">Create Tournament</button>
       </div>
 
-      <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--border-fire);">
-        <button type="button" id="logoutBtn" class="btn-dark">Logout</button>
+      <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--fa-border-subtle);">
+        <button type="button" id="logoutBtn" class="fa-btn-surface">Logout</button>
       </div>
-    </aside>
-        <main class="main">
-      <section id="page-home" class="page-view">
-        <div class="banner">
+    </aside>    <main class="fa-main">
+      <!-- HOME PAGE -->
+      <section id="page-home" class="fa-page-view">
+        <div class="fa-banner">
           <div>
-            <h1>Home — FireArena Esports</h1>
-            <p>Welcome, <strong id="homePlayerName">Player</strong>! Browse Minecraft &amp; Free Fire tournaments or open Wallet.</p>
+            <h1>FireArena — Esports Battleground</h1>
+            <p>Welcome, <strong id="homePlayerName">Player</strong>! Jump into Free Fire or Minecraft tournaments.</p>
           </div>
-          <div style="text-align:right;">
-            <div style="font-size:0.78rem;color:var(--text-muted);">Current Balance</div>
-            <div id="homeBalance" style="font-size:1.35rem;font-weight:900;color:#fdba74;">Rs. 0</div>
+
+          <div class="fa-golden-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.72rem;font-weight:900;letter-spacing:0.08em;">
+              <span>GOLDEN CARD</span>
+              <span>FIARENA GOLD</span>
+            </div>
+            <div style="font-size:0.78rem;font-weight:700;margin-top:10px;opacity:0.85;">Arena Balance</div>
+            <div id="homeGoldenBalance" style="font-size:1.55rem;font-weight:900;">Rs. 0</div>
+            <div id="homeCardHolder" style="font-size:0.78rem;font-weight:800;margin-top:8px;text-transform:uppercase;">PLAYER</div>
           </div>
         </div>
 
-        <div class="game-choice-grid">
-          <button type="button" id="homeGoMinecraft" class="game-choice-btn active">
-            <div style="font-size:1.05rem;font-weight:900;color:#fca5a5;">Minecraft</div>
-            <div style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">Active &amp; Finished Tournaments</div>
+        <div class="fa-game-grid">
+          <button type="button" id="homeGoFreeFire" class="fa-game-card is-active">
+            <div class="fa-game-art fa-art-ff">
+              <span style="font-size:0.72rem;font-weight:900;background:rgba(0,0,0,0.45);padding:3px 9px;border-radius:999px;align-self:flex-start;">BATTLE ROYALE</span>
+              <span style="font-size:1.25rem;font-weight:900;color:#ffffff;">Free Fire</span>
+            </div>
+            <div style="padding:14px;">
+              <div style="font-size:0.84rem;color:var(--fa-text-muted);">Squad &amp; clash tournaments with entry fees, prizes, and match groups.</div>
+            </div>
           </button>
-          <button type="button" id="homeGoFreeFire" class="game-choice-btn">
-            <div style="font-size:1.05rem;font-weight:900;color:#fdba74;">Free Fire</div>
-            <div style="font-size:0.82rem;color:var(--text-muted);margin-top:4px;">Active &amp; Finished Tournaments</div>
+
+          <button type="button" id="homeGoMinecraft" class="fa-game-card">
+            <div class="fa-game-art fa-art-mc">
+              <span style="font-size:0.72rem;font-weight:900;background:rgba(0,0,0,0.45);padding:3px 9px;border-radius:999px;align-self:flex-start;">SANDBOX &amp; PVP</span>
+              <span style="font-size:1.25rem;font-weight:900;color:#ffffff;">Minecraft</span>
+            </div>
+            <div style="padding:14px;">
+              <div style="font-size:0.84rem;color:var(--fa-text-muted);">BedWars, SkyWars, and custom arena tournaments with instant group access.</div>
+            </div>
           </button>
         </div>
 
-        <div class="card">
-          <h2 style="font-size:1.02rem;font-weight:800;margin-bottom:10px;">Your Player IDs</h2>
+        <div id="homeGameIdsCard" class="fa-card fa-hidden">
+          <h2 style="font-size:1rem;font-weight:800;margin-bottom:10px;">Saved Game IDs</h2>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:0.88rem;">
-            <div><strong>Minecraft ID:</strong> <span id="homeMcId">Not set</span></div>
-            <div><strong>Free Fire UID:</strong> <span id="homeFfId">Not set</span></div>
+            <div id="homeMcWrap" class="fa-hidden"><strong>Minecraft ID:</strong> <span id="homeMcId"></span></div>
+            <div id="homeFfWrap" class="fa-hidden"><strong>Free Fire UID:</strong> <span id="homeFfId"></span></div>
           </div>
         </div>
       </section>
 
-      <section id="page-tournaments" class="page-view hidden">
-        <div class="banner">
+      <!-- TOURNAMENTS PAGE -->
+      <section id="page-tournaments" class="fa-page-view fa-hidden">
+        <div class="fa-banner">
           <div>
             <h1>Tournaments</h1>
-            <p>Choose Minecraft or Free Fire, check Active &amp; Finished events, and join your match group after payment.</p>
+            <p>Select Free Fire or Minecraft, switch Active &amp; Finished, and join the match group after payment.</p>
           </div>
-          <div style="font-weight:800;color:#fdba74;" id="tournamentsBalance">Balance: Rs. 0</div>
+          <div id="tournamentsBalance" style="font-weight:800;color:var(--fa-text-accent);">Balance: Rs. 0</div>
         </div>
 
-        <div class="game-choice-grid">
-          <button type="button" id="tabGameMinecraft" class="game-choice-btn active">
-            <div style="font-size:1.05rem;font-weight:900;">Minecraft</div>
-            <div style="font-size:0.8rem;color:var(--text-muted);">Minecraft Tournaments</div>
+        <div class="fa-game-grid">
+          <button type="button" id="tabGameFreeFire" class="fa-game-card is-active">
+            <div class="fa-game-art fa-art-ff" style="height:82px;">
+              <span style="font-size:1.1rem;font-weight:900;">Free Fire</span>
+            </div>
           </button>
-          <button type="button" id="tabGameFreeFire" class="game-choice-btn">
-            <div style="font-size:1.05rem;font-weight:900;">Free Fire</div>
-            <div style="font-size:0.8rem;color:var(--text-muted);">Free Fire Tournaments</div>
+          <button type="button" id="tabGameMinecraft" class="fa-game-card">
+            <div class="fa-game-art fa-art-mc" style="height:82px;">
+              <span style="font-size:1.1rem;font-weight:900;">Minecraft</span>
+            </div>
           </button>
         </div>
 
-        <div class="sub-tabs">
-          <button type="button" id="tabStatusActive" class="sub-tab active">Active Tournaments</button>
-          <button type="button" id="tabStatusFinished" class="sub-tab">Finished Tournaments</button>
+        <div class="fa-sub-tabs">
+          <button type="button" id="tabStatusActive" class="fa-sub-tab is-active">Active Tournaments</button>
+          <button type="button" id="tabStatusFinished" class="fa-sub-tab">Finished Tournaments</button>
         </div>
 
-        <div id="tournamentListGrid" class="cards-grid"></div>
+        <div id="tournamentListGrid" class="fa-cards-grid"></div>
       </section>
 
-      <section id="page-profile" class="page-view hidden">
-        <div class="banner">
+      <!-- PROFILE PAGE (EMPTY GAME IDS STAY HIDDEN UNTIL FILLED) -->
+      <section id="page-profile" class="fa-page-view fa-hidden">
+        <div class="fa-banner">
           <div>
-            <h1>Profile</h1>
-            <p>View or update your Name, Minecraft ID, and Free Fire UID.</p>
+            <h1>Player Profile</h1>
+            <p>Manage your account details. Game IDs appear only after you enter and save them.</p>
           </div>
         </div>
 
-        <div class="card" style="max-width:540px;">
+        <div class="fa-card" style="max-width:560px;">
+          <div id="profileSavedIdsBox" class="fa-hidden" style="background:var(--fa-bg-input);border:1px solid var(--fa-border-subtle);border-radius:var(--fa-radius-sm);padding:12px;margin-bottom:16px;font-size:0.88rem;">
+            <div style="font-weight:800;color:#fecaca;margin-bottom:6px;">Active Game IDs</div>
+            <div id="profShowMc" class="fa-hidden"><strong>Minecraft ID:</strong> <span></span></div>
+            <div id="profShowFf" class="fa-hidden"><strong>Free Fire UID:</strong> <span></span></div>
+          </div>
+
           <form id="profileSaveForm">
-            <div class="field">
-              <label for="profEmail">Email ID</label>
-              <input type="text" id="profEmail" class="input" readonly />
+            <div class="fa-field">
+              <label for="profEmail" class="fa-label">Email ID</label>
+              <input type="text" id="profEmail" class="fa-input" readonly />
             </div>
-            <div class="field">
-              <label for="profName">Name</label>
-              <input type="text" id="profName" class="input" required />
+            <div class="fa-field">
+              <label for="profName" class="fa-label">Name</label>
+              <input type="text" id="profName" class="fa-input" required />
             </div>
-            <div class="field">
-              <label for="profMcId">Minecraft ID <span class="optional-tag">(Optional)</span></label>
-              <input type="text" id="profMcId" class="input" placeholder="Leave blank if not playing" />
+            <div class="fa-field">
+              <label for="profMcId" class="fa-label">Minecraft ID <span class="fa-optional">(Optional)</span></label>
+              <input type="text" id="profMcId" class="fa-input" placeholder="Enter Minecraft ID if you play" />
             </div>
-            <div class="field">
-              <label for="profFfId">Free Fire UID <span class="optional-tag">(Optional)</span></label>
-              <input type="text" id="profFfId" class="input" placeholder="Leave blank if not playing" />
+            <div class="fa-field">
+              <label for="profFfId" class="fa-label">Free Fire UID <span class="fa-optional">(Optional)</span></label>
+              <input type="text" id="profFfId" class="fa-input" placeholder="Enter Free Fire UID if you play" />
             </div>
-            <button type="submit" class="btn-red">Save Profile</button>
+            <button type="submit" class="fa-btn-fire">Save Profile</button>
           </form>
         </div>
       </section>
-
-      <section id="page-wallet" class="page-view hidden">
-        <div class="banner">
+            <!-- WALLET PAGE -->
+      <section id="page-wallet" class="fa-page-view fa-hidden">
+        <div class="fa-banner">
           <div>
             <h1>Wallet</h1>
-            <p>Manage balance in Rs., submit Deposit or Withdraw requests.</p>
+            <p>Check your balance in Rs. at the top of the card and use Deposit or Withdraw.</p>
           </div>
         </div>
 
-        <div class="wallet-grid">
-          <div class="card">
-            <div style="font-size:0.84rem;color:var(--text-muted);">Wallet Balance</div>
-            <div id="walletBalBig" class="balance-big">Rs. 0</div>
-            <div class="wallet-action-row">
-              <button type="button" id="openDepositBtn" class="btn-red">Deposit</button>
-              <button type="button" id="openWithdrawBtn" class="btn-dark">Withdraw</button>
+        <div class="fa-wallet-grid">
+          <div class="fa-atm-card">
+            <div class="fa-atm-top">
+              <div>
+                <div style="font-size:0.74rem;font-weight:800;color:#fca5a5;text-transform:uppercase;letter-spacing:0.06em;">Wallet Balance</div>
+                <div id="walletBalTop" style="font-size:1.75rem;font-weight:900;color:#ffffff;">Rs. 0</div>
+              </div>
+              <span style="font-size:0.75rem;font-weight:900;background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:999px;">ATM WALLET</span>
+            </div>
+
+            <div style="font-size:0.8rem;color:var(--fa-text-muted);margin-bottom:6px;">
+              Cardholder: <strong id="atmHolderName" style="color:#ffffff;">PLAYER</strong>
+            </div>
+
+            <div class="fa-atm-controls">
+              <button type="button" id="openDepositBtn" class="fa-btn-fire">Deposit</button>
+              <button type="button" id="openWithdrawBtn" class="fa-btn-surface">Withdraw</button>
             </div>
           </div>
 
-          <div class="card">
-            <h2 style="font-size:1rem;font-weight:800;margin-bottom:8px;">Summary (Rs.)</h2>
-            <div style="font-size:0.88rem;line-height:1.8;">
+          <div class="fa-card">
+            <h2 style="font-size:1rem;font-weight:800;margin-bottom:8px;">Wallet Summary (Rs.)</h2>
+            <div style="font-size:0.88rem;line-height:1.85;">
               <div><strong>Approved Deposits:</strong> <span id="sumDeposits">Rs. 0</span></div>
               <div><strong>Withdraw Requests:</strong> <span id="sumWithdraws">Rs. 0</span></div>
               <div><strong>Current Balance:</strong> <span id="sumBalance">Rs. 0</span></div>
@@ -654,56 +1121,56 @@
           </div>
         </div>
 
-        <div id="depositBox" class="card" style="margin-bottom:18px;">
+        <div id="depositBox" class="fa-card" style="margin-bottom:18px;">
           <h2 style="font-size:1.1rem;font-weight:900;">Deposit (eSewa / Khalti)</h2>
-          <div class="method-row">
-            <button type="button" id="payMethodEsewa" class="method-btn active">eSewa</button>
-            <button type="button" id="payMethodKhalti" class="method-btn">Khalti</button>
+          <div class="fa-method-row">
+            <button type="button" id="payMethodEsewa" class="fa-method-btn is-active">eSewa</button>
+            <button type="button" id="payMethodKhalti" class="fa-method-btn">Khalti</button>
           </div>
-          <div class="pay-number-card">
+          <div class="fa-pay-card">
             <div id="payNumberCaption" style="font-size:0.84rem;color:#fca5a5;font-weight:700;">
               Send payment to eSewa Number:
             </div>
-            <div id="payTargetNumber" class="pay-big-num">9747904676</div>
-            <button type="button" id="copyPayNumberBtn" class="copy-pill-btn">Copy Number</button>
+            <div id="payTargetNumber" class="fa-pay-num">9747904676</div>
+            <button type="button" id="copyPayNumberBtn" class="fa-copy-btn">Copy Number</button>
           </div>
           <form id="depositReqForm">
-            <div class="field">
-              <label for="depAmount">Amount (Rs.)</label>
-              <input type="number" id="depAmount" class="input" min="1" placeholder="e.g. 100" required />
+            <div class="fa-field">
+              <label for="depAmount" class="fa-label">Amount (Rs.)</label>
+              <input type="number" id="depAmount" class="fa-input" min="1" placeholder="e.g. 100" required />
             </div>
-            <div class="field">
-              <label for="depTxCode">Transaction Code (Required)</label>
-              <input type="text" id="depTxCode" class="input" placeholder="Enter transaction code" required />
+            <div class="fa-field">
+              <label for="depTxCode" class="fa-label">Transaction Code (Required)</label>
+              <input type="text" id="depTxCode" class="fa-input" placeholder="Enter transaction code" required />
             </div>
-            <button type="submit" class="btn-red">Submit Deposit Request</button>
+            <button type="submit" class="fa-btn-fire">Submit Deposit Request</button>
           </form>
         </div>
 
-        <div id="withdrawBox" class="card hidden" style="margin-bottom:18px;">
+        <div id="withdrawBox" class="fa-card fa-hidden" style="margin-bottom:18px;">
           <h2 style="font-size:1.1rem;font-weight:900;margin-bottom:10px;">Withdraw (Rs.)</h2>
           <form id="withdrawReqForm">
-            <div class="field">
-              <label for="wdMethod">Method</label>
-              <select id="wdMethod" class="input">
+            <div class="fa-field">
+              <label for="wdMethod" class="fa-label">Method</label>
+              <select id="wdMethod" class="fa-select">
                 <option value="eSewa">eSewa</option>
                 <option value="Khalti">Khalti</option>
               </select>
             </div>
-            <div class="field">
-              <label for="wdAccount">Wallet Number / ID</label>
-              <input type="text" id="wdAccount" class="input" placeholder="98XXXXXXXX" required />
+            <div class="fa-field">
+              <label for="wdAccount" class="fa-label">Wallet Number / ID</label>
+              <input type="text" id="wdAccount" class="fa-input" placeholder="98XXXXXXXX" required />
             </div>
-            <div class="field">
-              <label for="wdAmount">Amount (Rs.)</label>
-              <input type="number" id="wdAmount" class="input" min="1" placeholder="Enter amount in Rs." required />
+            <div class="fa-field">
+              <label for="wdAmount" class="fa-label">Amount (Rs.)</label>
+              <input type="number" id="wdAmount" class="fa-input" min="1" placeholder="Enter amount in Rs." required />
             </div>
-            <button type="submit" class="btn-red">Submit Withdraw Request</button>
+            <button type="submit" class="fa-btn-fire">Submit Withdraw Request</button>
           </form>
         </div>
 
         <h3 style="font-size:1rem;font-weight:800;margin-bottom:10px;">Your Deposit &amp; Withdraw Requests</h3>
-        <div class="table-wrap">
+        <div class="fa-table-wrap">
           <table>
             <thead>
               <tr>
@@ -719,14 +1186,15 @@
         </div>
       </section>
 
-      <section id="page-admin-requests" class="page-view hidden">
-        <div class="banner">
+      <!-- ADMIN REQUESTS PAGE -->
+      <section id="page-admin-requests" class="fa-page-view fa-hidden">
+        <div class="fa-banner">
           <div>
             <h1>Admin — Deposit &amp; Withdraw Requests</h1>
             <p>Approve or reject player wallet requests.</p>
           </div>
         </div>
-        <div class="table-wrap">
+        <div class="fa-table-wrap">
           <table>
             <thead>
               <tr>
@@ -744,105 +1212,105 @@
         </div>
       </section>
 
-      <section id="page-admin-create" class="page-view hidden">
-        <div class="banner">
+      <!-- ADMIN CREATE TOURNAMENT PAGE -->
+      <section id="page-admin-create" class="fa-page-view fa-hidden">
+        <div class="fa-banner">
           <div>
             <h1>Admin — Create Tournament</h1>
             <p>Set game, duration/days, entry fee (Rs.), prize (Rs.), max players, and match group.</p>
           </div>
         </div>
-        <div class="card" style="max-width:600px;">
+        <div class="fa-card" style="max-width:600px;">
           <form id="createTournamentForm">
-            <div class="field">
-              <label for="newTTitle">Tournament Title</label>
-              <input type="text" id="newTTitle" class="input" placeholder="e.g. Free Fire Firestorm Cup" required />
+            <div class="fa-field">
+              <label for="newTTitle" class="fa-label">Tournament Title</label>
+              <input type="text" id="newTTitle" class="fa-input" placeholder="e.g. Free Fire Firestorm Cup" required />
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-              <div class="field">
-                <label for="newTGame">Game</label>
-                <select id="newTGame" class="input">
+              <div class="fa-field">
+                <label for="newTGame" class="fa-label">Game</label>
+                <select id="newTGame" class="fa-select">
                   <option value="Free Fire">Free Fire</option>
                   <option value="Minecraft">Minecraft</option>
                 </select>
               </div>
-              <div class="field">
-                <label for="newTStatus">Status</label>
-                <select id="newTStatus" class="input">
+              <div class="fa-field">
+                <label for="newTStatus" class="fa-label">Status</label>
+                <select id="newTStatus" class="fa-select">
                   <option value="Active">Active</option>
                   <option value="Finished">Finished</option>
                 </select>
               </div>
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
-              <div class="field">
-                <label for="newTDays">Duration (Days)</label>
-                <input type="number" id="newTDays" class="input" min="1" value="2" required />
+              <div class="fa-field">
+                <label for="newTDays" class="fa-label">Duration (Days)</label>
+                <input type="number" id="newTDays" class="fa-input" min="1" value="2" required />
               </div>
-              <div class="field">
-                <label for="newTFee">Entry Fee (Rs.)</label>
-                <input type="number" id="newTFee" class="input" min="0" value="50" required />
+              <div class="fa-field">
+                <label for="newTFee" class="fa-label">Entry Fee (Rs.)</label>
+                <input type="number" id="newTFee" class="fa-input" min="0" value="50" required />
               </div>
-              <div class="field">
-                <label for="newTMax">Max Players</label>
-                <input type="number" id="newTMax" class="input" min="2" value="48" required />
+              <div class="fa-field">
+                <label for="newTMax" class="fa-label">Max Players</label>
+                <input type="number" id="newTMax" class="fa-input" min="2" value="48" required />
               </div>
             </div>
-            <div class="field">
-              <label for="newTPrize">Winning Prize (Rs.)</label>
-              <input type="text" id="newTPrize" class="input" value="Rs. 2,500" required />
+            <div class="fa-field">
+              <label for="newTPrize" class="fa-label">Winning Prize (Rs.)</label>
+              <input type="text" id="newTPrize" class="fa-input" value="Rs. 2,500" required />
             </div>
-            <div class="field">
-              <label for="newTGroup">Match Group Link / Info (Shown after payment)</label>
-              <input type="text" id="newTGroup" class="input" placeholder="e.g. https://chat.whatsapp.com/..." required />
+            <div class="fa-field">
+              <label for="newTGroup" class="fa-label">Match Group Link / Info (Shown after payment)</label>
+              <input type="text" id="newTGroup" class="fa-input" placeholder="e.g. https://chat.whatsapp.com/..." required />
             </div>
-            <button type="submit" class="btn-red">Publish Tournament</button>
+            <button type="submit" class="fa-btn-fire">Publish Tournament</button>
           </form>
         </div>
       </section>
     </main>
   </div>
-
-  <!-- Forgot Password Modal -->
-  <div id="forgotModal" class="modal-bg hidden">
-    <div class="modal-box">
+    <!-- FORGOT PASSWORD MODAL -->
+  <div id="forgotModal" class="fa-modal-bg fa-hidden">
+    <div class="fa-modal-box">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
         <h2 style="font-size:1.05rem;font-weight:900;">Forgot Password</h2>
         <button type="button" id="closeForgotBtn" style="font-size:1.2rem;padding:2px 8px;">✕</button>
       </div>
-      <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:12px;">
-        Enter your registered email and set a new password.
+      <p style="font-size:0.84rem;color:var(--fa-text-muted);margin-bottom:12px;">
+        Enter your registered email ID and set a new password.
       </p>
       <form id="forgotPasswordForm">
-        <div class="field">
-          <label for="forgotEmail">Registered Email ID</label>
-          <input type="email" id="forgotEmail" class="input" placeholder="you@example.com" required />
+        <div class="fa-field">
+          <label for="forgotEmail" class="fa-label">Registered Email ID</label>
+          <input type="email" id="forgotEmail" class="fa-input" placeholder="you@example.com" required />
         </div>
-        <div class="field">
-          <label for="forgotNewPass">New Password</label>
-          <input type="password" id="forgotNewPass" class="input" placeholder="Enter new password" required />
+        <div class="fa-field">
+          <label for="forgotNewPass" class="fa-label">New Password</label>
+          <input type="password" id="forgotNewPass" class="fa-input" placeholder="Enter new password" required />
         </div>
-        <button type="submit" class="btn-red">Reset Password</button>
+        <button type="submit" class="fa-btn-fire">Reset Password</button>
       </form>
     </div>
   </div>
 
-  <!-- Support Modal -->
-  <button type="button" id="supportBtn" class="floating-support">Support</button>
+  <!-- FLOATING SUPPORT BUTTON & MODAL -->
+  <button type="button" id="supportBtn" class="fa-floating-support">Support</button>
 
-  <div id="supportModal" class="modal-bg hidden">
-    <div class="modal-box">
+  <div id="supportModal" class="fa-modal-bg fa-hidden">
+    <div class="fa-modal-box">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
         <h2 style="font-size:1.05rem;font-weight:900;">Support</h2>
         <button type="button" id="closeSupportBtn" style="font-size:1.2rem;padding:2px 8px;">✕</button>
       </div>
-      <p style="font-size:0.84rem;color:var(--text-muted);">Contact support directly:</p>
-      <a href="https://wa.me/9779747904676" target="_blank" rel="noopener noreferrer" class="support-item">
+      <p style="font-size:0.84rem;color:var(--fa-text-muted);">Need help with payments or tournaments?</p>
+      <a href="https://wa.me/9779747904676" target="_blank" rel="noopener noreferrer" class="fa-support-item">
         <div style="font-weight:800;color:#86efac;">WhatsApp Support</div>
-        <div style="font-size:0.8rem;color:var(--text-muted);">+977 9747904676</div>
+        <div style="font-size:0.8rem;color:var(--fa-text-muted);">+977 9747904676</div>
       </a>
-      <a href="mailto:dattbhattram2@gmail.com?subject=FireArena%20Support" class="support-item">
+      <a href="mailto:support@firearena.app?subject=FireArena%20Support" class="fa-support-item">
         <div style="font-weight:800;color:#fca5a5;">Email Support</div>
-        <div style="font-size:0.8rem;color:var(--text-muted);">dattbhattram2@gmail.com</div>
+        <div style="font-size:0.8rem;color:var(--fa-text-muted);">support@firearena.app</div>
       </a>
     </div>
   </div>
@@ -850,13 +1318,13 @@
     (function () {
       const ADMIN_EMAIL = "dattbhattram2@gmail.com";
       const PAY_NUMBER = "9747904676";
-      const STORAGE_KEY = "firearena_esports_forgot_v1";
+      const STORAGE_KEY = "firearena_esports_full_v1";
 
       const initialData = {
         currentUserEmail: null,
         authMode: "login",
         page: "home",
-        selectedGame: "Minecraft",
+        selectedGame: "Free Fire",
         selectedStatus: "Active",
         payMethod: "eSewa",
         walletPanel: "deposit",
@@ -865,31 +1333,61 @@
             name: "Admin",
             email: ADMIN_EMAIL,
             password: "admin",
-            minecraftId: "AdminFire",
-            freeFireId: "999888777"
+            minecraftId: "",
+            freeFireId: ""
           }
         },
-        balances: { [ADMIN_EMAIL]: 500 },
+        balances: {
+          [ADMIN_EMAIL]: 500
+        },
         tournaments: [
           {
-            id: "mc-1", title: "Minecraft BedWars Rush", game: "Minecraft", status: "Active",
-            days: 3, entryFee: 40, prize: "Rs. 1,500", maxPlayers: 32, joined: [],
-            groupLink: "https://chat.whatsapp.com/MCBedWarsGroup"
-          },
-          {
-            id: "mc-old", title: "Minecraft SkyWars Open", game: "Minecraft", status: "Finished",
-            days: 2, entryFee: 20, prize: "Rs. 800", maxPlayers: 24, joined: [],
-            groupLink: "https://chat.whatsapp.com/MCSkyWarsGroup"
-          },
-          {
-            id: "ff-1", title: "Free Fire Inferno Squad", game: "Free Fire", status: "Active",
-            days: 2, entryFee: 50, prize: "Rs. 2,500", maxPlayers: 48, joined: [],
+            id: "ff-1",
+            title: "Free Fire Inferno Squad",
+            game: "Free Fire",
+            status: "Active",
+            days: 2,
+            entryFee: 50,
+            prize: "Rs. 2,500",
+            maxPlayers: 48,
+            joined: [],
             groupLink: "https://chat.whatsapp.com/FFInfernoGroup"
           },
           {
-            id: "ff-old", title: "Free Fire Clash Masters", game: "Free Fire", status: "Finished",
-            days: 1, entryFee: 30, prize: "Rs. 1,000", maxPlayers: 48, joined: [],
+            id: "ff-old",
+            title: "Free Fire Clash Masters",
+            game: "Free Fire",
+            status: "Finished",
+            days: 1,
+            entryFee: 30,
+            prize: "Rs. 1,000",
+            maxPlayers: 48,
+            joined: [],
             groupLink: "https://chat.whatsapp.com/FFMastersGroup"
+          },
+          {
+            id: "mc-1",
+            title: "Minecraft BedWars Rush",
+            game: "Minecraft",
+            status: "Active",
+            days: 3,
+            entryFee: 40,
+            prize: "Rs. 1,500",
+            maxPlayers: 32,
+            joined: [],
+            groupLink: "https://chat.whatsapp.com/MCBedWarsGroup"
+          },
+          {
+            id: "mc-old",
+            title: "Minecraft SkyWars Open",
+            game: "Minecraft",
+            status: "Finished",
+            days: 2,
+            entryFee: 20,
+            prize: "Rs. 800",
+            maxPlayers: 24,
+            joined: [],
+            groupLink: "https://chat.whatsapp.com/MCSkyWarsGroup"
           }
         ],
         requests: []
@@ -906,30 +1404,40 @@
             users: { ...initialData.users, ...(parsed.users || {}) },
             balances: { ...initialData.balances, ...(parsed.balances || {}) }
           };
-        } catch (e) {
+        } catch (err) {
           return structuredClone(initialData);
         }
       }
 
       let db = loadStore();
 
-      function saveStore() { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
+      function saveStore() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      }
 
       function toast(msg) {
         const wrap = document.getElementById("toastWrap");
         const el = document.createElement("div");
-        el.className = "toast";
+        el.className = "fa-toast";
         el.textContent = msg;
         wrap.appendChild(el);
         setTimeout(() => el.remove(), 3000);
       }
 
       function isAdmin() {
-        return Boolean(db.currentUserEmail && db.currentUserEmail.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+        return Boolean(
+          db.currentUserEmail &&
+          db.currentUserEmail.toLowerCase() === ADMIN_EMAIL.toLowerCase()
+        );
       }
 
-      function getCurrentUser() { return db.currentUserEmail ? db.users[db.currentUserEmail] : null; }
-      function getBalance(email) { return typeof db.balances[email] === "number" ? db.balances[email] : 0; }
+      function getCurrentUser() {
+        return db.currentUserEmail ? db.users[db.currentUserEmail] : null;
+      }
+
+      function getBalance(email) {
+        return typeof db.balances[email] === "number" ? db.balances[email] : 0;
+      }
 
       const modeLoginBtn = document.getElementById("modeLoginBtn");
       const modeRegisterBtn = document.getElementById("modeRegisterBtn");
@@ -940,29 +1448,28 @@
         db.authMode = mode;
         saveStore();
         const isLogin = mode === "login";
-        modeLoginBtn.classList.toggle("active", isLogin);
-        modeRegisterBtn.classList.toggle("active", !isLogin);
-        loginForm.classList.toggle("hidden", !isLogin);
-        registerForm.classList.toggle("hidden", isLogin);
+        modeLoginBtn.classList.toggle("is-active", isLogin);
+        modeRegisterBtn.classList.toggle("is-active", !isLogin);
+        loginForm.classList.toggle("fa-hidden", !isLogin);
+        registerForm.classList.toggle("fa-hidden", isLogin);
       }
 
       modeLoginBtn.addEventListener("click", () => setAuthMode("login"));
       modeRegisterBtn.addEventListener("click", () => setAuthMode("register"));
 
-      // Forgot Password Modal Handlers
       const forgotModal = document.getElementById("forgotModal");
       document.getElementById("forgotPasswordBtn").addEventListener("click", () => {
         const currentLoginEmail = document.getElementById("loginEmail").value.trim();
         if (currentLoginEmail) document.getElementById("forgotEmail").value = currentLoginEmail;
-        forgotModal.classList.remove("hidden");
+        forgotModal.classList.remove("fa-hidden");
       });
 
       document.getElementById("closeForgotBtn").addEventListener("click", () => {
-        forgotModal.classList.add("hidden");
+        forgotModal.classList.add("fa-hidden");
       });
 
       forgotModal.addEventListener("click", (e) => {
-        if (e.target === forgotModal) forgotModal.classList.add("hidden");
+        if (e.target === forgotModal) forgotModal.classList.add("fa-hidden");
       });
 
       document.getElementById("forgotPasswordForm").addEventListener("submit", (e) => {
@@ -975,10 +1482,10 @@
         }
         db.users[email].password = newPass;
         saveStore();
-        forgotModal.classList.add("hidden");
+        forgotModal.classList.add("fa-hidden");
         document.getElementById("forgotPasswordForm").reset();
         document.getElementById("loginEmail").value = email;
-        toast("Password updated! Please login.");
+        toast("Password reset successful. Please Login.");
       });
 
       registerForm.addEventListener("submit", (e) => {
@@ -991,7 +1498,7 @@
         if (!name || !email || !password) return;
 
         if (db.users[email]) {
-          toast("This email is already registered. Please Login.");
+          toast("Email already registered. Please Login.");
           setAuthMode("login");
           document.getElementById("loginEmail").value = email;
           return;
@@ -1036,8 +1543,15 @@
       const drawer = document.getElementById("drawer");
       const drawerBackdrop = document.getElementById("drawerBackdrop");
 
-      function openDrawer() { drawer.classList.add("open"); drawerBackdrop.classList.remove("hidden"); }
-      function closeDrawer() { drawer.classList.remove("open"); drawerBackdrop.classList.add("hidden"); }
+      function openDrawer() {
+        drawer.classList.add("is-open");
+        drawerBackdrop.classList.remove("fa-hidden");
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove("is-open");
+        drawerBackdrop.classList.add("fa-hidden");
+      }
 
       document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
       document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
@@ -1058,31 +1572,48 @@
       });
 
       document.getElementById("topWalletChip").addEventListener("click", () => {
-        db.page = "wallet"; saveStore(); render();
-      });
-
-      document.getElementById("homeGoMinecraft").addEventListener("click", () => {
-        db.selectedGame = "Minecraft"; db.selectedStatus = "Active"; db.page = "tournaments"; saveStore(); render();
+        db.page = "wallet";
+        saveStore();
+        render();
       });
 
       document.getElementById("homeGoFreeFire").addEventListener("click", () => {
-        db.selectedGame = "Free Fire"; db.selectedStatus = "Active"; db.page = "tournaments"; saveStore(); render();
+        db.selectedGame = "Free Fire";
+        db.selectedStatus = "Active";
+        db.page = "tournaments";
+        saveStore();
+        render();
+      });
+
+      document.getElementById("homeGoMinecraft").addEventListener("click", () => {
+        db.selectedGame = "Minecraft";
+        db.selectedStatus = "Active";
+        db.page = "tournaments";
+        saveStore();
+        render();
+      });
+            document.getElementById("tabGameFreeFire").addEventListener("click", () => {
+        db.selectedGame = "Free Fire";
+        saveStore();
+        renderTournaments();
       });
 
       document.getElementById("tabGameMinecraft").addEventListener("click", () => {
-        db.selectedGame = "Minecraft"; saveStore(); renderTournaments();
-      });
-
-      document.getElementById("tabGameFreeFire").addEventListener("click", () => {
-        db.selectedGame = "Free Fire"; saveStore(); renderTournaments();
+        db.selectedGame = "Minecraft";
+        saveStore();
+        renderTournaments();
       });
 
       document.getElementById("tabStatusActive").addEventListener("click", () => {
-        db.selectedStatus = "Active"; saveStore(); renderTournaments();
+        db.selectedStatus = "Active";
+        saveStore();
+        renderTournaments();
       });
 
       document.getElementById("tabStatusFinished").addEventListener("click", () => {
-        db.selectedStatus = "Finished"; saveStore(); renderTournaments();
+        db.selectedStatus = "Finished";
+        saveStore();
+        renderTournaments();
       });
 
       window.joinTournamentGroup = function (tId) {
@@ -1090,17 +1621,29 @@
         if (!user) return;
         const t = db.tournaments.find((item) => item.id === tId);
         if (!t) return;
-        if (t.status !== "Active") { toast("This tournament is already finished."); return; }
-        if (t.joined.includes(user.email)) { toast("You are already in this tournament group."); return; }
-        if (t.joined.length >= t.maxPlayers) { toast("Tournament slots are full."); return; }
+        if (t.status !== "Active") {
+          toast("This tournament is already finished.");
+          return;
+        }
+        if (t.joined.includes(user.email)) {
+          toast("You are already in this tournament group.");
+          return;
+        }
+        if (t.joined.length >= t.maxPlayers) {
+          toast("Tournament slots are full.");
+          return;
+        }
         const bal = getBalance(user.email);
-        if (bal < t.entryFee) { toast("Insufficient balance. Please Deposit first."); return; }
+        if (bal < t.entryFee) {
+          toast("Insufficient balance. Please Deposit first.");
+          return;
+        }
 
         db.balances[user.email] = bal - t.entryFee;
         t.joined.push(user.email);
         saveStore();
         render();
-        toast("Payment done! Added to tournament group.");
+        toast("Payment completed! Added to tournament group.");
       };
 
       document.getElementById("profileSaveForm").addEventListener("submit", (e) => {
@@ -1118,8 +1661,8 @@
       function setWalletPanel(panelName) {
         db.walletPanel = panelName;
         saveStore();
-        document.getElementById("depositBox").classList.toggle("hidden", panelName !== "deposit");
-        document.getElementById("withdrawBox").classList.toggle("hidden", panelName !== "withdraw");
+        document.getElementById("depositBox").classList.toggle("fa-hidden", panelName !== "deposit");
+        document.getElementById("withdrawBox").classList.toggle("fa-hidden", panelName !== "withdraw");
       }
 
       document.getElementById("openDepositBtn").addEventListener("click", () => setWalletPanel("deposit"));
@@ -1128,8 +1671,8 @@
       function setPayMethod(method) {
         db.payMethod = method;
         saveStore();
-        document.getElementById("payMethodEsewa").classList.toggle("active", method === "eSewa");
-        document.getElementById("payMethodKhalti").classList.toggle("active", method === "Khalti");
+        document.getElementById("payMethodEsewa").classList.toggle("is-active", method === "eSewa");
+        document.getElementById("payMethodKhalti").classList.toggle("is-active", method === "Khalti");
         document.getElementById("payNumberCaption").textContent =
           method === "eSewa" ? "Send payment to eSewa Number:" : "Send payment to Khalti Number:";
         document.getElementById("payTargetNumber").textContent = PAY_NUMBER;
@@ -1165,8 +1708,14 @@
         if (!amount || amount <= 0 || !code) return;
 
         db.requests.unshift({
-          id: "r-" + Date.now(), email: user.email, type: "Deposit", method: db.payMethod,
-          amount, detail: code, status: "Pending", credited: false
+          id: "r-" + Date.now(),
+          email: user.email,
+          type: "Deposit",
+          method: db.payMethod,
+          amount,
+          detail: code,
+          status: "Pending",
+          credited: false
         });
         document.getElementById("depAmount").value = "";
         document.getElementById("depTxCode").value = "";
@@ -1184,12 +1733,21 @@
         const amount = Number(document.getElementById("wdAmount").value);
         const bal = getBalance(user.email);
         if (!account || !amount || amount <= 0) return;
-        if (bal < amount) { toast("Not enough balance in wallet."); return; }
+        if (bal < amount) {
+          toast("Not enough balance in wallet.");
+          return;
+        }
 
         db.balances[user.email] = bal - amount;
         db.requests.unshift({
-          id: "r-" + Date.now(), email: user.email, type: "Withdraw", method,
-          amount, detail: account, status: "Pending", credited: false
+          id: "r-" + Date.now(),
+          email: user.email,
+          type: "Withdraw",
+          method,
+          amount,
+          detail: account,
+          status: "Pending",
+          credited: false
         });
         document.getElementById("wdAccount").value = "";
         document.getElementById("wdAmount").value = "";
@@ -1210,7 +1768,9 @@
             req.credited = true;
           }
         } else if (status === "Rejected") {
-          if (req.type === "Withdraw") db.balances[req.email] = getBalance(req.email) + Number(req.amount);
+          if (req.type === "Withdraw") {
+            db.balances[req.email] = getBalance(req.email) + Number(req.amount);
+          }
           req.status = "Rejected";
         }
         saveStore();
@@ -1245,16 +1805,18 @@
       });
 
       function renderTournaments() {
-        document.getElementById("tabGameMinecraft").classList.toggle("active", db.selectedGame === "Minecraft");
-        document.getElementById("tabGameFreeFire").classList.toggle("active", db.selectedGame === "Free Fire");
-        document.getElementById("tabStatusActive").classList.toggle("active", db.selectedStatus === "Active");
-        document.getElementById("tabStatusFinished").classList.toggle("active", db.selectedStatus === "Finished");
+        document.getElementById("tabGameFreeFire").classList.toggle("is-active", db.selectedGame === "Free Fire");
+        document.getElementById("tabGameMinecraft").classList.toggle("is-active", db.selectedGame === "Minecraft");
+        document.getElementById("tabStatusActive").classList.toggle("is-active", db.selectedStatus === "Active");
+        document.getElementById("tabStatusFinished").classList.toggle("is-active", db.selectedStatus === "Finished");
 
         const grid = document.getElementById("tournamentListGrid");
-        const items = db.tournaments.filter((t) => t.game === db.selectedGame && t.status === db.selectedStatus);
+        const items = db.tournaments.filter(
+          (t) => t.game === db.selectedGame && t.status === db.selectedStatus
+        );
 
         if (items.length === 0) {
-          grid.innerHTML = `<div class="card">No ${db.selectedStatus.toLowerCase()} ${db.selectedGame} tournaments.</div>`;
+          grid.innerHTML = `<div class="fa-card">No ${db.selectedStatus.toLowerCase()} ${db.selectedGame} tournaments.</div>`;
           return;
         }
 
@@ -1264,30 +1826,30 @@
           const isFull = t.joined.length >= t.maxPlayers;
 
           const groupSection = isMember
-            ? `<div class="group-box"><div style="font-weight:800;margin-bottom:3px;">Joined — Tournament Group</div><div style="word-break:break-all;">${t.groupLink}</div></div>`
-            : `<div style="font-size:0.78rem;color:var(--text-muted);">Pay entry fee (Rs. ${t.entryFee}) to join the tournament group.</div>`;
+            ? `<div class="fa-group-box"><div style="font-weight:800;margin-bottom:3px;">Joined — Tournament Group</div><div style="word-break:break-all;">${t.groupLink}</div></div>`
+            : `<div style="font-size:0.78rem;color:var(--fa-text-muted);">Pay entry fee (Rs. ${t.entryFee}) to join the tournament group.</div>`;
 
           let actionBtn = "";
           if (t.status === "Finished") {
-            actionBtn = `<button type="button" class="btn-dark" disabled style="opacity:0.65;cursor:default;">Finished</button>`;
+            actionBtn = `<button type="button" class="fa-btn-surface" disabled>Finished</button>`;
           } else if (isMember) {
-            actionBtn = `<button type="button" class="btn-dark" disabled style="opacity:0.85;cursor:default;">In Group ✓</button>`;
+            actionBtn = `<button type="button" class="fa-btn-surface" disabled>In Group ✓</button>`;
           } else if (isFull) {
-            actionBtn = `<button type="button" class="btn-dark" disabled style="opacity:0.65;cursor:not-allowed;">Full</button>`;
+            actionBtn = `<button type="button" class="fa-btn-surface" disabled>Full</button>`;
           } else {
-            actionBtn = `<button type="button" class="btn-red" onclick="joinTournamentGroup('${t.id}')">Pay &amp; Join Group (Rs. ${t.entryFee})</button>`;
+            actionBtn = `<button type="button" class="fa-btn-fire" onclick="joinTournamentGroup('${t.id}')">Pay &amp; Join Group (Rs. ${t.entryFee})</button>`;
           }
 
           return `
-            <article class="card t-card">
+            <article class="fa-card fa-t-card">
               <div>
-                <div class="t-top">
-                  <span class="${t.status === "Active" ? "tag-red" : "tag-done"}">${t.game} • ${t.status}</span>
-                  <span class="prize-label">Prize: ${t.prize}</span>
+                <div class="fa-t-top">
+                  <span class="${t.status === "Active" ? "fa-tag-red" : "fa-tag-done"}">${t.game} • ${t.status}</span>
+                  <span class="fa-prize-label">Prize: ${t.prize}</span>
                 </div>
                 <h3 style="font-size:1.05rem;font-weight:900;margin-top:10px;">${t.title}</h3>
               </div>
-              <div class="info-grid">
+              <div class="fa-info-grid">
                 <div><strong>Duration:</strong> ${t.days} Days</div>
                 <div><strong>Entry Fee:</strong> Rs. ${t.entryFee}</div>
                 <div><strong>Players:</strong> ${t.joined.length} / ${t.maxPlayers}</div>
@@ -1299,10 +1861,12 @@
           `;
         }).join("");
       }
-function renderWallet() {
+
+      function renderWallet() {
         const email = db.currentUserEmail;
         if (!email) return;
         const bal = getBalance(email);
+        const user = getCurrentUser();
 
         const approvedDep = db.requests
           .filter((r) => r.email === email && r.type === "Deposit" && r.status === "Approved")
@@ -1312,12 +1876,13 @@ function renderWallet() {
           .filter((r) => r.email === email && r.type === "Withdraw" && r.status !== "Rejected")
           .reduce((acc, r) => acc + Number(r.amount), 0);
 
-        document.getElementById("walletBalBig").textContent = `Rs. ${bal}`;
+        document.getElementById("walletBalTop").textContent = `Rs. ${bal}`;
+        document.getElementById("atmHolderName").textContent = (user && user.name) || "PLAYER";
         document.getElementById("sumDeposits").textContent = `Rs. ${approvedDep}`;
         document.getElementById("sumWithdraws").textContent = `Rs. ${totalWd}`;
         document.getElementById("sumBalance").textContent = `Rs. ${bal}`;
         document.getElementById("topWalletChip").textContent = `Balance: Rs. ${bal}`;
-        document.getElementById("homeBalance").textContent = `Rs. ${bal}`;
+        document.getElementById("homeGoldenBalance").textContent = `Rs. ${bal}`;
         document.getElementById("tournamentsBalance").textContent = `Balance: Rs. ${bal}`;
 
         setWalletPanel(db.walletPanel);
@@ -1326,19 +1891,20 @@ function renderWallet() {
         const tbody = document.getElementById("myWalletRows");
         const mine = db.requests.filter((r) => r.email === email);
         if (mine.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">No wallet requests yet.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--fa-text-muted);">No wallet requests yet.</td></tr>`;
           return;
         }
 
         tbody.innerHTML = mine.map((r) => {
-          const stClass = r.status === "Approved" ? "st-approved" : r.status === "Rejected" ? "st-rejected" : "st-pending";
+          const stClass =
+            r.status === "Approved" ? "fa-st-approved" : r.status === "Rejected" ? "fa-st-rejected" : "fa-st-pending";
           return `
             <tr>
               <td><strong>${r.type}</strong></td>
               <td>${r.method}</td>
               <td>Rs. ${r.amount}</td>
               <td><code>${r.detail}</code></td>
-              <td><span class="status-pill ${stClass}">${r.status}</span></td>
+              <td><span class="fa-status ${stClass}">${r.status}</span></td>
             </tr>
           `;
         }).join("");
@@ -1350,15 +1916,16 @@ function renderWallet() {
 
         const tbody = document.getElementById("adminReqRows");
         if (db.requests.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">No requests found.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--fa-text-muted);">No requests found.</td></tr>`;
           return;
         }
 
         tbody.innerHTML = db.requests.map((r) => {
-          const stClass = r.status === "Approved" ? "st-approved" : r.status === "Rejected" ? "st-rejected" : "st-pending";
+          const stClass =
+            r.status === "Approved" ? "fa-st-approved" : r.status === "Rejected" ? "fa-st-rejected" : "fa-st-pending";
           const actions = r.status === "Pending"
-            ? `<button type="button" class="btn-sm-approve" onclick="decideRequest('${r.id}', 'Approved')">Approve</button><button type="button" class="btn-sm-reject" onclick="decideRequest('${r.id}', 'Rejected')">Reject</button>`
-            : `<span style="color:var(--text-muted);font-size:0.78rem;">Done</span>`;
+            ? `<button type="button" class="fa-btn-approve" onclick="decideRequest('${r.id}', 'Approved')">Approve</button><button type="button" class="fa-btn-reject" onclick="decideRequest('${r.id}', 'Rejected')">Reject</button>`
+            : `<span style="color:var(--fa-text-muted);font-size:0.78rem;">Done</span>`;
           return `
             <tr>
               <td>${r.email}</td>
@@ -1366,7 +1933,7 @@ function renderWallet() {
               <td>${r.method}</td>
               <td>Rs. ${r.amount}</td>
               <td><code>${r.detail}</code></td>
-              <td><span class="status-pill ${stClass}">${r.status}</span></td>
+              <td><span class="fa-status ${stClass}">${r.status}</span></td>
               <td>${actions}</td>
             </tr>
           `;
@@ -1379,37 +1946,58 @@ function renderWallet() {
         const user = getCurrentUser();
 
         if (!user) {
-          authSection.classList.remove("hidden");
-          mainApp.classList.add("hidden");
+          authSection.classList.remove("fa-hidden");
+          mainApp.classList.add("fa-hidden");
           setAuthMode(db.authMode);
           return;
         }
 
-        authSection.classList.add("hidden");
-        mainApp.classList.remove("hidden");
+        authSection.classList.add("fa-hidden");
+        mainApp.classList.remove("fa-hidden");
 
         const admin = isAdmin();
         document.getElementById("roleTag").textContent = admin ? "Admin" : "Player";
         document.getElementById("drawerEmail").textContent = user.email;
-        document.getElementById("adminMenuBlock").classList.toggle("hidden", !admin);
+        document.getElementById("adminMenuBlock").classList.toggle("fa-hidden", !admin);
 
-        document.getElementById("homePlayerName").textContent = user.name || "Player";
-        document.getElementById("homeMcId").textContent = user.minecraftId || "Not set";
-        document.getElementById("homeFfId").textContent = user.freeFireId || "Not set";
+        const safeName = user.name || "Player";
+        const mcVal = (user.minecraftId || "").trim();
+        const ffVal = (user.freeFireId || "").trim();
+
+        document.getElementById("homePlayerName").textContent = safeName;
+        document.getElementById("homeCardHolder").textContent = safeName;
+
+        const homeMcWrap = document.getElementById("homeMcWrap");
+        const homeFfWrap = document.getElementById("homeFfWrap");
+        homeMcWrap.classList.toggle("fa-hidden", !mcVal);
+        homeFfWrap.classList.toggle("fa-hidden", !ffVal);
+        document.getElementById("homeMcId").textContent = mcVal;
+        document.getElementById("homeFfId").textContent = ffVal;
+        document.getElementById("homeGameIdsCard").classList.toggle("fa-hidden", !mcVal && !ffVal);
+
+        const profShowMc = document.getElementById("profShowMc");
+        const profShowFf = document.getElementById("profShowFf");
+        profShowMc.classList.toggle("fa-hidden", !mcVal);
+        profShowFf.classList.toggle("fa-hidden", !ffVal);
+        profShowMc.querySelector("span").textContent = mcVal;
+        profShowFf.querySelector("span").textContent = ffVal;
+        document.getElementById("profileSavedIdsBox").classList.toggle("fa-hidden", !mcVal && !ffVal);
 
         document.getElementById("profEmail").value = user.email;
-        document.getElementById("profName").value = user.name || "";
-        document.getElementById("profMcId").value = user.minecraftId || "";
-        document.getElementById("profFfId").value = user.freeFireId || "";
+        document.getElementById("profName").value = safeName;
+        document.getElementById("profMcId").value = mcVal;
+        document.getElementById("profFfId").value = ffVal;
 
-        if ((db.page === "admin-requests" || db.page === "admin-create") && !admin) db.page = "home";
+        if ((db.page === "admin-requests" || db.page === "admin-create") && !admin) {
+          db.page = "home";
+        }
 
-        document.querySelectorAll(".page-view").forEach((sec) => sec.classList.add("hidden"));
+        document.querySelectorAll(".fa-page-view").forEach((sec) => sec.classList.add("fa-hidden"));
         const activeSec = document.getElementById("page-" + db.page);
-        if (activeSec) activeSec.classList.remove("hidden");
+        if (activeSec) activeSec.classList.remove("fa-hidden");
 
-        document.querySelectorAll(".drawer-btn").forEach((btn) => {
-          btn.classList.toggle("active", btn.getAttribute("data-page") === db.page);
+        document.querySelectorAll(".fa-drawer-btn").forEach((btn) => {
+          btn.classList.toggle("is-active", btn.getAttribute("data-page") === db.page);
         });
 
         renderTournaments();
@@ -1427,8 +2015,10 @@ function renderWallet() {
         supportBtn.style.top = rect.top + "px";
         supportBtn.style.right = "auto";
         supportBtn.style.bottom = "auto";
-        dx = x - rect.left; dy = y - rect.top;
-        dragging = true; moved = false;
+        dx = x - rect.left;
+        dy = y - rect.top;
+        dragging = true;
+        moved = false;
       }
 
       function stepMove(x, y) {
@@ -1440,26 +2030,51 @@ function renderWallet() {
         supportBtn.style.top = Math.min(Math.max(8, y - dy), maxY) + "px";
       }
 
-      function stopMove() { dragging = false; }
+      function stopMove() {
+        dragging = false;
+      }
 
-      supportBtn.addEventListener("mousedown", (e) => { if (e.button === 0) beginMove(e.clientX, e.clientY); });
+      supportBtn.addEventListener("mousedown", (e) => {
+        if (e.button === 0) beginMove(e.clientX, e.clientY);
+      });
       window.addEventListener("mousemove", (e) => stepMove(e.clientX, e.clientY));
       window.addEventListener("mouseup", stopMove);
 
-      supportBtn.addEventListener("touchstart", (e) => { if (e.touches.length === 1) beginMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-      window.addEventListener("touchmove", (e) => { if (e.touches.length === 1) stepMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      supportBtn.addEventListener(
+        "touchstart",
+        (e) => {
+          if (e.touches.length === 1) beginMove(e.touches[0].clientX, e.touches[0].clientY);
+        },
+        { passive: true }
+      );
+      window.addEventListener(
+        "touchmove",
+        (e) => {
+          if (e.touches.length === 1) stepMove(e.touches[0].clientX, e.touches[0].clientY);
+        },
+        { passive: true }
+      );
       window.addEventListener("touchend", stopMove);
 
       supportBtn.addEventListener("click", () => {
-        if (moved) { moved = false; return; }
-        supportModal.classList.remove("hidden");
+        if (moved) {
+          moved = false;
+          return;
+        }
+        supportModal.classList.remove("fa-hidden");
       });
 
-      document.getElementById("closeSupportBtn").addEventListener("click", () => supportModal.classList.add("hidden"));
-      supportModal.addEventListener("click", (e) => { if (e.target === supportModal) supportModal.classList.add("hidden"); });
+      document.getElementById("closeSupportBtn").addEventListener("click", () => {
+        supportModal.classList.add("fa-hidden");
+      });
+      supportModal.addEventListener("click", (e) => {
+        if (e.target === supportModal) supportModal.classList.add("fa-hidden");
+      });
 
       render();
     })();
   </script>
 </body>
 </html>
+
+    
